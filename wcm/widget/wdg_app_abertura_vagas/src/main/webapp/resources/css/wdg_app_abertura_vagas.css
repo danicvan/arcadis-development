@@ -1,0 +1,417 @@
+.divTitulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.titulo {
+    text-align: center;
+    flex-grow: 0;
+    margin: 0;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+    margin-left: 10px;
+}
+
+.radio {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap;
+}
+
+.panel-group .panel-body p {
+    line-height: 20px !important;
+}
+
+.panel-heading h4 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px !important;
+}
+
+.panel-heading .panel-title i {
+    color: #eb5900;
+}
+
+.panel-heading .panel-title a {
+    text-decoration: none;
+}
+
+.panel-heading .panel-title a:hover {
+    color: #eb5900;
+    text-decoration: underline;
+}
+
+#divCabecalho,
+#divDadosSolicitante,
+#divDadosGerais,
+#divDadosVaga,
+#divDadosAdicionais,
+#divPerfilCandidato,
+#divLocalTrabalho,
+#divDadosContratacao,
+#divJustificativaVaga,
+#divPerfilVaga,
+#divCompetencias,
+#divRequisitos,
+#divInfoAdicionais,
+[id^="divAcompanhamento_"] {
+    border-top: 2px solid #eb5900;
+}
+
+.wdg-app-abertura-vagas .wdg-btn-bar .btn {
+    margin-right: 6px;
+}
+
+.wdg-app-abertura-vagas .wdg-readonly input,
+.wdg-app-abertura-vagas .wdg-readonly select,
+.wdg-app-abertura-vagas .wdg-readonly textarea {
+    background-color: #f5f5f5;
+}
+
+.wdg-app-abertura-vagas .panel-group {
+    margin-bottom: 15px;
+}
+
+.wdg-workflow-current {
+    border-left: 4px solid #1ab394;
+    background: #f8fafb;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.wdg-workflow-current .wdg-current-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+}
+
+.wdg-workflow-current .wdg-current-subtitle {
+    color: #666;
+    margin-top: 4px;
+}
+
+.wdg-workflow-timeline {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 22px 5px 12px 5px;
+    margin-top: 10px;
+    white-space: nowrap;
+}
+
+.wdg-timeline-track {
+    display: flex;
+    align-items: flex-start;
+    min-width: 1100px;
+    position: relative;
+}
+
+.wdg-timeline-step {
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+}
+
+.wdg-timeline-step:before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background: #d9dee3;
+    z-index: 1;
+}
+
+.wdg-timeline-step:after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 0;
+    width: 50%;
+    height: 3px;
+    background: #d9dee3;
+    z-index: 1;
+}
+
+.wdg-timeline-step:first-child:before {
+    display: none;
+}
+
+.wdg-timeline-step:last-child:after {
+    display: none;
+}
+
+.wdg-timeline-circle {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #d9dee3;
+    line-height: 32px;
+    font-weight: bold;
+    color: #999;
+}
+
+.wdg-timeline-label {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    white-space: normal;
+    line-height: 15px;
+    padding: 0 5px;
+}
+
+.wdg-timeline-detail {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #888;
+    white-space: normal;
+    line-height: 14px;
+    padding: 0 6px;
+}
+
+.wdg-timeline-step.is-done:before,
+.wdg-timeline-step.is-done:after {
+    background: #1ab394;
+}
+
+.wdg-timeline-step.is-done .wdg-timeline-circle {
+    background: #1ab394;
+    border-color: #1ab394;
+    color: #fff;
+}
+
+.wdg-timeline-step.is-active:before {
+    background: #1ab394;
+}
+
+.wdg-timeline-step.is-active .wdg-timeline-circle {
+    background: #f8ac59;
+    border-color: #f8ac59;
+    color: #fff;
+    box-shadow: 0 0 0 5px rgba(248, 172, 89, 0.18);
+}
+
+.wdg-timeline-step.is-active .wdg-timeline-label {
+    color: #222;
+}
+
+.wdg-timeline-step.is-future .wdg-timeline-circle {
+    background: #fff;
+    border-color: #d9dee3;
+    color: #aaa;
+}
+
+.wdg-timeline-step.is-optional .wdg-timeline-circle {
+    border-style: dashed;
+}
+
+.wdg-timeline-badge {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+    background: #eee;
+    color: #777;
+}
+
+.wdg-timeline-step.is-done .wdg-timeline-badge {
+    background: #e5f6f1;
+    color: #1ab394;
+}
+
+.wdg-timeline-step.is-active .wdg-timeline-badge {
+    background: #fff3df;
+    color: #bf7508;
+}
+
+.wdg-timeline-empty {
+    padding: 15px;
+    background: #f8fafb;
+    border: 1px dashed #ccd3d8;
+    color: #777;
+    border-radius: 4px;
+}
+
+.wdg-history-header {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.wdg-workflow-history {
+    margin-top: 10px;
+}
+
+.wdg-history-list {
+    border-left: 3px solid #d9dee3;
+    margin-left: 12px;
+    padding-left: 18px;
+}
+
+.wdg-history-item {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e7eaec;
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.wdg-history-item:before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 14px;
+    width: 13px;
+    height: 13px;
+    background: #1ab394;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.wdg-history-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.wdg-history-meta {
+    font-size: 11px;
+    color: #777;
+    margin-top: 3px;
+}
+
+.wdg-history-comment {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #555;
+}
+
+/* Ajuste compacto dos textos da timeline */
+
+.wdg-workflow-timeline {
+    padding-top: 22px;
+}
+
+.wdg-timeline-track {
+    display: flex !important;
+    align-items: flex-start !important;
+    min-width: 1500px;
+}
+
+.wdg-timeline-step {
+    flex: 0 0 145px !important;
+    min-width: 145px;
+    max-width: 145px;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.wdg-timeline-label {
+    min-height: 32px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.wdg-timeline-detail {
+    margin-top: 5px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 14px;
+    color: #777;
+    white-space: normal;
+    text-align: center;
+}
+
+.wdg-timeline-detail-line {
+    display: block;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wdg-timeline-detail-line.is-sla-ok {
+    color: #1ab394;
+    font-weight: 600;
+}
+
+.wdg-timeline-detail-line.is-sla-warning {
+    color: #bf7508;
+    font-weight: 600;
+}
+
+.wdg-timeline-detail-line.is-sla-danger {
+    color: #c9302c;
+    font-weight: 600;
+}
+
+.wdg-timeline-badge {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.wdg-timeline-status-area {
+    margin-top: 4px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 14px;
+    color: #666;
+    text-align: center;
+}
+
+.wdg-timeline-meta,
+.wdg-timeline-sla,
+.wdg-timeline-sla-due {
+    display: block;
+    max-width: 135px;
+    margin: 1px auto 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wdg-timeline-meta {
+    color: #666;
+}
+
+.wdg-timeline-sla {
+    font-weight: 600;
+}
+
+.wdg-timeline-sla.is-ok {
+    color: #1ab394;
+}
+
+.wdg-timeline-sla.is-late {
+    color: #c9302c;
+}
+
+.wdg-timeline-sla.is-neutral {
+    color: #888;
+    font-weight: normal;
+}
+
+.wdg-timeline-sla-due {
+    color: #777;
+}
+
+.wdg-timeline-badge {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}

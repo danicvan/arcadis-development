@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="1.8.0_462" class="java.beans.XMLDecoder">
+ <object class="java.util.HashMap">
+  <void method="put">
+   <string>volume</string>
+   <array class="java.lang.String" length="1">
+    <void index="0">
+     <string>Default</string>
+    </void>
+   </array>
+  </void>
+  <void method="put">
+   <string>mecanismoGrupo</string>
+   <object class="java.util.ArrayList">
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>ACOMPANHAMENTO_DE_LIMINARES</string>
+      </void>
+      <void property="groupId">
+       <string>ACOMPANHAMENTO_DE_LIMINARES</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>INGRESSO_COOPERADO</string>
+      </void>
+      <void property="groupId">
+       <string>INGRESSO_COOPERADO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>GESTAO_DO_PORTAL</string>
+      </void>
+      <void property="groupId">
+       <string>GESTAO_DO_PORTAL</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>REQUISITANTE_NOTIFICACAO_REMUNERACAO_VARIAVEL</string>
+      </void>
+      <void property="groupId">
+       <string>REQUISITANTE_NOTIFICACAO_REMUNERACAO_VARIAVEL</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Gestão Liminares</string>
+      </void>
+      <void property="groupId">
+       <string>gestao_liminares</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>NORMAS_TECNICAS_CT</string>
+      </void>
+      <void property="groupId">
+       <string>NORMAS_TECNICAS_CT</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>NORMAS_TECNICAS_GVS</string>
+      </void>
+      <void property="groupId">
+       <string>NORMAS_TECNICAS_GVS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Jurídico</string>
+      </void>
+      <void property="groupId">
+       <string>g_JURIDICO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Análise de Relacionamento com o Cooperado</string>
+      </void>
+      <void property="groupId">
+       <string>g_ANALISE_REL_COOPERADO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Conselho Técnico</string>
+      </void>
+      <void property="groupId">
+       <string>g_CONSELHO_TECNICO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Núcleo de Desenvolvimento Humano</string>
+      </void>
+      <void property="groupId">
+       <string>g_NUCLEO_DESENV_HUMANO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Fiscal</string>
+      </void>
+      <void property="groupId">
+       <string>g_FISCAL_CONTABIL</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Suporte TI</string>
+      </void>
+      <void property="groupId">
+       <string>g_SUPORTE_TI</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários com permissão para iniciar uma solicitação de Due Diligence</string>
+      </void>
+      <void property="groupId">
+       <string>g_INICIA_DUE_DILIGENCE</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários com permissão para iniciar uma solicitação de Cadastro de Fornecedores</string>
+      </void>
+      <void property="groupId">
+       <string>g_CADASTRO_FORNECEDORES</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Financeiro</string>
+      </void>
+      <void property="groupId">
+       <string>g_FINANCEIRO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários com permissão para iniciar uma solicitação de Importação de Medicamentos / Liminar</string>
+      </void>
+      <void property="groupId">
+       <string>g_IMPORT_MEDIC_LIMINAR</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Fiscal</string>
+      </void>
+      <void property="groupId">
+       <string>g_FISCAL</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Contábil</string>
+      </void>
+      <void property="groupId">
+       <string>g_CONTABIL</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa do Almoxarifado</string>
+      </void>
+      <void property="groupId">
+       <string>g_ALMOXARIFADO</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa da Controladoria</string>
+      </void>
+      <void property="groupId">
+       <string>g_CONTROLADORIA</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários com permissão para iniciar uma solicitação de Cadastro de Clientes</string>
+      </void>
+      <void property="groupId">
+       <string>g_CADASTRO_CLIENTES</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Validação do Item para Compra</string>
+      </void>
+      <void property="groupId">
+       <string>g_GS_COMPRAS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários responsáveis pela etapa de Complemento de Informações MV</string>
+      </void>
+      <void property="groupId">
+       <string>g_GS_CADASTRO_MV</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Usuários com permissão para iniciar uma solicitação de Cadastro de Produtos</string>
+      </void>
+      <void property="groupId">
+       <string>g_CADASTRO_PRODUTOS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Secretaria DMS</string>
+      </void>
+      <void property="groupId">
+       <string>SEC-DMS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Diretoria DMS</string>
+      </void>
+      <void property="groupId">
+       <string>DIR-DMS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>NDH</string>
+      </void>
+      <void property="groupId">
+       <string>NDH</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Secretaria NDH</string>
+      </void>
+      <void property="groupId">
+       <string>SEC-NDH</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Assessoria DMS</string>
+      </void>
+      <void property="groupId">
+       <string>ASS-DMS</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Aprovadores da Liminar Nível 1</string>
+      </void>
+      <void property="groupId">
+       <string>g_APROV_LIMINAR_1</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Aprovadores da Liminar Nível 2</string>
+      </void>
+      <void property="groupId">
+       <string>g_APROV_LIMINAR_2</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Aprovadores da Liminar Nível 3</string>
+      </void>
+      <void property="groupId">
+       <string>g_APROV_LIMINAR_3</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Aprovadores da Liminar Nível 4</string>
+      </void>
+      <void property="groupId">
+       <string>g_APROV_LIMINAR_4</string>
+      </void>
+     </object>
+    </void>
+    <void method="add">
+     <object class="com.totvs.tds.ecm.foundation.ws.GroupDto">
+      <void property="groupDescription">
+       <string>Aprovadores da Liminar Nível 5</string>
+      </void>
+      <void property="groupId">
+       <string>g_APROV_LIMINAR_5</string>
+      </void>
+     </object>
+    </void>
+   </object>
+  </void>
+  <void method="put">
+   <string>expediente</string>
+   <array class="java.lang.String" length="2">
+    <void index="0">
+     <string>24 Horas</string>
+    </void>
+    <void index="1">
+     <string>Default</string>
+    </void>
+   </array>
+  </void>
+  <void method="put">
+   <string>mecanismo</string>
+   <array class="[Ljava.lang.Object;" length="9">
+    <void index="0">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Associação</string>
+      </void>
+      <void index="1">
+       <string>Associado</string>
+      </void>
+     </array>
+    </void>
+    <void index="1">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Campo de Formulário</string>
+      </void>
+      <void index="1">
+       <string>Campo Formulário</string>
+      </void>
+     </array>
+    </void>
+    <void index="2">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Executor de Atividade</string>
+      </void>
+      <void index="1">
+       <string>Executor Atividade</string>
+      </void>
+     </array>
+    </void>
+    <void index="3">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Grupo</string>
+      </void>
+      <void index="1">
+       <string>Grupo</string>
+      </void>
+     </array>
+    </void>
+    <void index="4">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Grupos do Colaborador</string>
+      </void>
+      <void index="1">
+       <string>Grupos Colaborador</string>
+      </void>
+     </array>
+    </void>
+    <void index="5">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Papel</string>
+      </void>
+      <void index="1">
+       <string>Papel</string>
+      </void>
+     </array>
+    </void>
+    <void index="6">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição para um Grupo</string>
+      </void>
+      <void index="1">
+       <string>Pool Grupo</string>
+      </void>
+     </array>
+    </void>
+    <void index="7">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição para um Papel</string>
+      </void>
+      <void index="1">
+       <string>Pool Papel</string>
+      </void>
+     </array>
+    </void>
+    <void index="8">
+     <array class="java.lang.Object" length="2">
+      <void index="0">
+       <string>Atribuição por Usuário</string>
+      </void>
+      <void index="1">
+       <string>Usuário</string>
+      </void>
+     </array>
+    </void>
+   </array>
+  </void>
+ </object>
+</java>

@@ -1,0 +1,90 @@
+.divTitulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.titulo {
+    text-align: center;
+    flex-grow: 0;
+    margin: 0;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+    margin-left: 10px;
+}
+
+.radio {
+    display: flex !important;
+    gap: 10px !important;
+}
+
+.panel-group .panel-body p {
+    line-height: 20px !important;
+}
+
+.panel-heading h4 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px !important;
+}
+
+.panel-heading .panel-title i {
+    color: #eb5900;
+}
+
+.panel-heading .panel-title a {
+    color: #eb5900;
+    text-decoration: none;
+}
+
+.panel-heading .panel-title a:hover {
+    color: #eb5900;
+    text-decoration: underline;
+}
+
+.subtitulo {
+    color: #eb5900 !important;
+}
+
+#divCabecalho,
+#divDadosSolicitante,
+#divDadosGerais,
+#divDadosVaga,
+#divDadosAdicionais,
+#divPerfilCandidato,
+#divLocalTrabalho,
+#divDadosContratacao,
+#divJustificativaVaga,
+#divPerfilVaga,
+#divCompetencias,
+#divRequisitos,
+#divInfoAdicionais,
+#divAceiteCartaProposta,
+#divAdmissao,
+#divAdmissaoDevolucao,
+#divCartaProposta,
+#divAdmissaoUniformeEpi,
+#divAdmissaoExportar,
+#divAdmissaoFinalizar,
+#divKitsAdmissionais,
+#divAdmissaoChecklist,
+#divAdmissaoAsoBradesco {
+    border-top: 2px solid #eb5900;
+}
+
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px 60px;
+    margin-bottom: 30px;
+}
+
+.field {
+    min-height: 60px;
+}

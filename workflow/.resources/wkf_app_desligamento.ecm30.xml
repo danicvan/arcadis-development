@@ -1,0 +1,3952 @@
+<list>
+  <ProcessDefinition>
+    <processDefinitionPK>
+      <companyId>1</companyId>
+      <processId>wkf_app_desligamento</processId>
+    </processDefinitionPK>
+    <processDescription>Solicitação de Rescisão</processDescription>
+    <instruction></instruction>
+    <active>true</active>
+    <publicProcess>false</publicProcess>
+    <volumeId>Default</volumeId>
+    <categoryId>Pessoas</categoryId>
+    <managerEngineAllocationId>Papel</managerEngineAllocationId>
+    <managerEngineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Role&gt;p_dp&lt;/Role&gt;&lt;/AssignmentController&gt;</managerEngineAllocationConfiguration>
+    <snapshotFrequency>0</snapshotFrequency>
+    <baseDay>0</baseDay>
+    <baseMonth>0</baseMonth>
+    <periodId>Default</periodId>
+    <uniqueCardVersion>false</uniqueCardVersion>
+    <keyWord></keyWord>
+    <complementsLevel>1</complementsLevel>
+    <notifyRequisitionerComplements>true</notifyRequisitionerComplements>
+    <notifyManagerComplements>false</notifyManagerComplements>
+    <deadlineTime>0</deadlineTime>
+    <warningDeadlineTime>0</warningDeadlineTime>
+    <notifyAuthorityComplements>true</notifyAuthorityComplements>
+  </ProcessDefinition>
+  <ProcessDefinitionVersion>
+    <processDefinitionVersionPK>
+      <companyId>1</companyId>
+      <processId>Solicitação de Rescisão</processId>
+      <version>48</version>
+    </processDefinitionVersionPK>
+    <versionDescription></versionDescription>
+    <formId>391</formId>
+    <editionMode>true</editionMode>
+    <updateAttachmentsVersion>false</updateAttachmentsVersion>
+    <controlsAttachmentsSecurity>false</controlsAttachmentsSecurity>
+    <active>true</active>
+    <blockedVersion>false</blockedVersion>
+    <counterSign>false</counterSign>
+    <openInstances>0</openInstances>
+    <bpmnVersion>2</bpmnVersion>
+    <processStates/>
+    <favorito>false</favorito>
+    <inheritFormSecurity>false</inheritFormSecurity>
+    <mobileReady>false</mobileReady>
+  </ProcessDefinitionVersion>
+  <list>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>4</sequence>
+      </processStatePK>
+      <stateName>Início</stateName>
+      <stateDescription>Início</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_app_desligamento&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>true</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>false</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>90</positionX>
+      <positionY>281</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>10</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>5</sequence>
+      </processStatePK>
+      <stateName>Equipe de Rescisão Realiza Checklist</stateName>
+      <stateDescription>Equipe de Rescisão Realiza Checklist</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_dp&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>170</positionX>
+      <positionY>237</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>9</sequence>
+      </processStatePK>
+      <stateName>Acervo Técnico</stateName>
+      <stateDescription>Acervo Técnico</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_acervo_tecnico&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>420</positionX>
+      <positionY>150</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>11</sequence>
+      </processStatePK>
+      <stateName>Financeiro</stateName>
+      <stateDescription>Financeiro</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_financeiro&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>420</positionX>
+      <positionY>266</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>13</sequence>
+      </processStatePK>
+      <stateName>Telefonia</stateName>
+      <stateDescription>Telefonia</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_telefonia&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>420</positionX>
+      <positionY>392</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>21</sequence>
+      </processStatePK>
+      <stateName>Equipe de Rescisão Emite Carta de Rescisão</stateName>
+      <stateDescription>Equipe de Rescisão Emite Carta de Rescisão</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_dp&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>840</positionX>
+      <positionY>229</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>23</sequence>
+      </processStatePK>
+      <stateName>Integração com RM</stateName>
+      <stateDescription>Integração com RM</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1560</positionX>
+      <positionY>259</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>82</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>1</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>29</sequence>
+      </processStatePK>
+      <stateName>Tratamento de Erro</stateName>
+      <stateDescription>Tratamento de Erro</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_ti&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1560</positionX>
+      <positionY>382</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>33</sequence>
+      </processStatePK>
+      <stateName>Carta e Integração com GED</stateName>
+      <stateDescription>Carta e Integração com GED</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>990</positionX>
+      <positionY>248</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>82</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>1</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>37</sequence>
+      </processStatePK>
+      <stateName>Tratamento de Erro</stateName>
+      <stateDescription>Tratamento de Erro</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_ti&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>990</positionX>
+      <positionY>383</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>41</sequence>
+      </processStatePK>
+      <stateName>Administrativo</stateName>
+      <stateDescription>Administrativo</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_administrativo&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>420</positionX>
+      <positionY>30</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>43</sequence>
+      </processStatePK>
+      <stateName>T.I.</stateName>
+      <stateDescription>T.I.</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_ti&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>420</positionX>
+      <positionY>480</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>55</sequence>
+      </processStatePK>
+      <stateName>T.I. Verifica Devoluções</stateName>
+      <stateDescription>T.I. Verifica Devoluções</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_ti&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1320</positionX>
+      <positionY>140</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>57</sequence>
+      </processStatePK>
+      <stateName>Telefonia Verifica Devoluções</stateName>
+      <stateDescription>Telefonia Verifica Devoluções</stateDescription>
+      <instruction></instruction>
+      <deadlineTime>0</deadlineTime>
+      <deadlineFieldName></deadlineFieldName>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId>Pool Grupo</engineAllocationId>
+      <engineAllocationConfiguration>&lt;AssignmentController&gt;&lt;Group&gt;g_telefonia&lt;/Group&gt;&lt;/AssignmentController&gt;</engineAllocationConfiguration>
+      <selectColleague>1</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>3600</allowanceAuthorityTime>
+      <frequenceAuthorityTime>3600</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1320</positionX>
+      <positionY>364</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>80</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <noticeExpirationAuthorityTime>0</noticeExpirationAuthorityTime>
+      <noticeExpirationRequisitionerTime>0</noticeExpirationRequisitionerTime>
+      <noticeExpirationManagerTime>0</noticeExpirationManagerTime>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <executionType>0</executionType>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>47</sequence>
+      </processStatePK>
+      <stateName>Intermediário</stateName>
+      <stateDescription>Intermediário</stateDescription>
+      <instruction>Evento intermediário do processo</instruction>
+      <deadlineTime>0</deadlineTime>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId></engineAllocationId>
+      <engineAllocationConfiguration></engineAllocationConfiguration>
+      <selectColleague>0</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>1</allowanceAuthorityTime>
+      <frequenceAuthorityTime>1</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1080</positionX>
+      <positionY>328</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>43</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <parentSequence>33</parentSequence>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>49</sequence>
+      </processStatePK>
+      <stateName>Intermediário</stateName>
+      <stateDescription>Intermediário</stateDescription>
+      <instruction>Evento intermediário do processo</instruction>
+      <deadlineTime>0</deadlineTime>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId></engineAllocationId>
+      <engineAllocationConfiguration></engineAllocationConfiguration>
+      <selectColleague>0</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>1</allowanceAuthorityTime>
+      <frequenceAuthorityTime>1</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>true</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1650</positionX>
+      <positionY>329</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>0</stateType>
+      <bpmnType>43</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+      <parentSequence>23</parentSequence>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>7</sequence>
+      </processStatePK>
+      <stateName>Envia</stateName>
+      <stateDescription>Envia</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>false</automatic>
+      <positionX>320</positionX>
+      <positionY>250</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>3</stateType>
+      <bpmnType>126</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>15</sequence>
+      </processStatePK>
+      <stateName>Recebe</stateName>
+      <stateDescription>Recebe</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>false</automatic>
+      <positionX>580</positionX>
+      <positionY>241</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>4</stateType>
+      <bpmnType>127</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>25</sequence>
+      </processStatePK>
+      <stateName>Integração com Sucesso?</stateName>
+      <stateDescription>Integração com Sucesso?</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>true</automatic>
+      <positionX>1700</positionX>
+      <positionY>233</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>1</stateType>
+      <bpmnType>120</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>35</sequence>
+      </processStatePK>
+      <stateName>Integração com Sucesso?</stateName>
+      <stateDescription>Integração com Sucesso?</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>true</automatic>
+      <positionX>1140</positionX>
+      <positionY>233</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>1</stateType>
+      <bpmnType>120</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>51</sequence>
+      </processStatePK>
+      <stateName>Envia</stateName>
+      <stateDescription>Envia</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>false</automatic>
+      <positionX>1240</positionX>
+      <positionY>252</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>3</stateType>
+      <bpmnType>126</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>53</sequence>
+      </processStatePK>
+      <stateName>Recebe</stateName>
+      <stateDescription>Recebe</stateDescription>
+      <joint>false</joint>
+      <initialState>false</initialState>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <automatic>false</automatic>
+      <positionX>1440</positionX>
+      <positionY>243</positionY>
+      <inhibitTransfer>false</inhibitTransfer>
+      <stateType>4</stateType>
+      <bpmnType>127</bpmnType>
+      <signalId>0</signalId>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+    <ProcessState>
+      <processStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>27</sequence>
+      </processStatePK>
+      <stateName>Fim</stateName>
+      <stateDescription>Fim</stateDescription>
+      <instruction>Atividade final do processo</instruction>
+      <deadlineTime>0</deadlineTime>
+      <joint>false</joint>
+      <agreementPercentage>0</agreementPercentage>
+      <engineAllocationId></engineAllocationId>
+      <engineAllocationConfiguration></engineAllocationConfiguration>
+      <selectColleague>0</selectColleague>
+      <initialState>false</initialState>
+      <notifyAuthorityDelay>true</notifyAuthorityDelay>
+      <notifyRequisitionerDelay>false</notifyRequisitionerDelay>
+      <allowanceAuthorityTime>0</allowanceAuthorityTime>
+      <frequenceAuthorityTime>1</frequenceAuthorityTime>
+      <allowanceRequisitionerTime>0</allowanceRequisitionerTime>
+      <frequenceRequisitionerTime>0</frequenceRequisitionerTime>
+      <transferAttachments>false</transferAttachments>
+      <subProcessId></subProcessId>
+      <formFolder>0</formFolder>
+      <notifyAuthorityFollowUp>false</notifyAuthorityFollowUp>
+      <notifyRequisitionerFollowUp>false</notifyRequisitionerFollowUp>
+      <automatic>false</automatic>
+      <positionX>1800</positionX>
+      <positionY>284</positionY>
+      <forecastedEffortType>0</forecastedEffortType>
+      <forecastedEffort>0</forecastedEffort>
+      <notifyManagerFollowUp>false</notifyManagerFollowUp>
+      <notifyManagerDelay>false</notifyManagerDelay>
+      <allowanceManagerTime>0</allowanceManagerTime>
+      <frequenceManagerTime>0</frequenceManagerTime>
+      <inhibitTransfer>false</inhibitTransfer>
+      <periodId></periodId>
+      <stateType>6</stateType>
+      <bpmnType>60</bpmnType>
+      <signalId>0</signalId>
+      <counterSign>false</counterSign>
+      <openInstances>0</openInstances>
+      <destinationStates/>
+      <digitalSignature>false</digitalSignature>
+    </ProcessState>
+  </list>
+  <list>
+    <ConditionProcessState>
+      <conditionProcessStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <expressionOrder>1</expressionOrder>
+        <version>48</version>
+        <sequence>25</sequence>
+      </conditionProcessStatePK>
+      <condition>hAPI.getCardValue(&quot;hd_status_integracao_rm&quot;) == &quot;SUCESSO&quot;</condition>
+      <destinationSequenceId>27</destinationSequenceId>
+      <conditionType>0</conditionType>
+    </ConditionProcessState>
+    <ConditionProcessState>
+      <conditionProcessStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <expressionOrder>2</expressionOrder>
+        <version>48</version>
+        <sequence>25</sequence>
+      </conditionProcessStatePK>
+      <condition>hAPI.getCardValue(&quot;hd_status_integracao_rm&quot;) != &quot;SUCESSO&quot;</condition>
+      <destinationSequenceId>29</destinationSequenceId>
+      <conditionType>0</conditionType>
+    </ConditionProcessState>
+    <ConditionProcessState>
+      <conditionProcessStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <expressionOrder>1</expressionOrder>
+        <version>48</version>
+        <sequence>35</sequence>
+      </conditionProcessStatePK>
+      <condition>hAPI.getCardValue(&quot;hd_status_geracao_carta&quot;) == &quot;SUCESSO&quot;</condition>
+      <destinationSequenceId>51</destinationSequenceId>
+      <conditionType>0</conditionType>
+    </ConditionProcessState>
+    <ConditionProcessState>
+      <conditionProcessStatePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <expressionOrder>2</expressionOrder>
+        <version>48</version>
+        <sequence>35</sequence>
+      </conditionProcessStatePK>
+      <condition>hAPI.getCardValue(&quot;hd_status_geracao_carta&quot;) != &quot;SUCESSO&quot;</condition>
+      <destinationSequenceId>37</destinationSequenceId>
+      <conditionType>0</conditionType>
+    </ConditionProcessState>
+  </list>
+  <list>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>6</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>4</initialStateSequence>
+      <finalStateSequence>5</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>8</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>5</initialStateSequence>
+      <finalStateSequence>7</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>10</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>7</initialStateSequence>
+      <finalStateSequence>9</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>12</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>7</initialStateSequence>
+      <finalStateSequence>11</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>14</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>7</initialStateSequence>
+      <finalStateSequence>13</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>16</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>11</initialStateSequence>
+      <finalStateSequence>15</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>17</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>9</initialStateSequence>
+      <finalStateSequence>15</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>18</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>13</initialStateSequence>
+      <finalStateSequence>15</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>26</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>23</initialStateSequence>
+      <finalStateSequence>25</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>28</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>25</initialStateSequence>
+      <finalStateSequence>27</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>31</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>25</initialStateSequence>
+      <finalStateSequence>29</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>32</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>29</initialStateSequence>
+      <finalStateSequence>23</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>34</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>21</initialStateSequence>
+      <finalStateSequence>33</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>36</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>33</initialStateSequence>
+      <finalStateSequence>35</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>38</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>35</initialStateSequence>
+      <finalStateSequence>37</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>39</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>37</initialStateSequence>
+      <finalStateSequence>33</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>42</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>7</initialStateSequence>
+      <finalStateSequence>41</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>44</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>7</initialStateSequence>
+      <finalStateSequence>43</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>45</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>41</initialStateSequence>
+      <finalStateSequence>15</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>46</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>43</initialStateSequence>
+      <finalStateSequence>15</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>48</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>47</initialStateSequence>
+      <finalStateSequence>37</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>50</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>49</initialStateSequence>
+      <finalStateSequence>29</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>52</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>35</initialStateSequence>
+      <finalStateSequence>51</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>54</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>53</initialStateSequence>
+      <finalStateSequence>23</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>56</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>51</initialStateSequence>
+      <finalStateSequence>55</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>58</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>51</initialStateSequence>
+      <finalStateSequence>57</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>59</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>55</initialStateSequence>
+      <finalStateSequence>53</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>60</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>57</initialStateSequence>
+      <finalStateSequence>53</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+    <ProcessLink>
+      <processLinkPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <linkSequence>61</linkSequence>
+      </processLinkPK>
+      <actionLabel></actionLabel>
+      <returnPermited>false</returnPermited>
+      <initialStateSequence>15</initialStateSequence>
+      <finalStateSequence>21</finalStateSequence>
+      <returnLabel></returnLabel>
+      <name></name>
+      <automaticLink>false</automaticLink>
+      <defaultLink>false</defaultLink>
+      <type>0</type>
+    </ProcessLink>
+  </list>
+  <list/>
+  <list>
+    <WorkflowProcessEvent>
+      <workflowProcessEventPK>
+        <companyId>1</companyId>
+        <eventId>beforeTaskSave</eventId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+      </workflowProcessEventPK>
+      <eventDescription>function beforeTaskSave(colleagueId, nextSequenceId, userList) {&#xd;
+    log.info(&quot;[beforeTaskSave] Entrou no beforeTaskSave...&quot;);&#xd;
+&#xd;
+    var numState = getValue(&quot;WKNumState&quot;);&#xd;
+&#xd;
+    log.info(&quot;[beforeTaskSave] Atividade atual: &quot; + numState);&#xd;
+    log.info(&quot;[beforeTaskSave] Próxima atividade: &quot; + nextSequenceId);&#xd;
+&#xd;
+    if (numState == 37) {&#xd;
+        validateAttachments();&#xd;
+    }&#xd;
+&#xd;
+    if (nextSequenceId == 51) {&#xd;
+        attachGeneratedDocuments();&#xd;
+    }&#xd;
+&#xd;
+    log.info(&quot;[beforeTaskSave] Saindo do beforeTaskSave...&quot;);&#xd;
+}&#xd;
+&#xd;
+function validateAttachments() {&#xd;
+    log.info(&quot;[validateAttachments] Validando anexos...&quot;);&#xd;
+&#xd;
+    var tipoDesligamento = hAPI.getCardValue(&quot;sl_tipo_desligamento_final&quot;);&#xd;
+    var possuiEstabilidade = hAPI.getCardValue(&quot;hd_possui_estabilidade&quot;);&#xd;
+&#xd;
+    var attachments = hAPI.listAttachments();&#xd;
+    var totalAnexos = attachments.size();&#xd;
+&#xd;
+    log.info(&quot;[validateAttachments] Tipo desligamento final: &quot; + tipoDesligamento);&#xd;
+    log.info(&quot;[validateAttachments] Possui estabilidade: &quot; + possuiEstabilidade);&#xd;
+    log.info(&quot;[validateAttachments] Número de anexos: &quot; + totalAnexos);&#xd;
+&#xd;
+    if (possuiEstabilidade == &quot;sim&quot; &amp;&amp; tipoDesligamento == &quot;pedido_demissao&quot;) {&#xd;
+        if (totalAnexos &lt; 2) {&#xd;
+            throw &quot;\nATENÇÃO!\n\n&quot; +&#xd;
+                &quot;O Arcadiane selecionado possui estabilidade Comissão de Empregados.\n\n&quot; +&#xd;
+                &quot;Para continuar com a solicitação de Pedido de Demissão, é necessário anexar:\n\n&quot; +&#xd;
+                &quot;- Carta de Renúncia da estabilidade\n&quot; +&#xd;
+                &quot;- Carta de demissão&quot;;&#xd;
+        }&#xd;
+    }&#xd;
+&#xd;
+    if (possuiEstabilidade == &quot;sim&quot; &amp;&amp; tipoDesligamento == &quot;comum_acordo&quot;) {&#xd;
+        if (totalAnexos &lt; 2) {&#xd;
+            throw &quot;\nATENÇÃO!\n\n&quot; +&#xd;
+                &quot;O Arcadiane selecionado possui estabilidade Comissão de Empregados.\n\n&quot; +&#xd;
+                &quot;Para continuar com a solicitação de Comum Acordo, é necessário anexar:\n\n&quot; +&#xd;
+                &quot;- Carta de Renúncia da estabilidade\n&quot; +&#xd;
+                &quot;- Carta de comum acordo&quot;;&#xd;
+        }&#xd;
+    }&#xd;
+&#xd;
+    log.info(&quot;[validateAttachments] Validação de anexos concluída.&quot;);&#xd;
+}&#xd;
+&#xd;
+function attachGeneratedDocuments() {&#xd;
+    log.info(&quot;[attachGeneratedDocuments] Início&quot;);&#xd;
+&#xd;
+    var docs = hAPI.getCardValue(&quot;hd_docs_carta_gerados&quot;);&#xd;
+&#xd;
+    log.info(&quot;[attachGeneratedDocuments] Valor campo hd_docs_carta_gerados: &quot; + docs);&#xd;
+&#xd;
+    if (!docs || String(docs).trim() == &quot;&quot;) {&#xd;
+        log.info(&quot;[attachGeneratedDocuments] Nenhum documento gerado para anexar.&quot;);&#xd;
+        return;&#xd;
+    }&#xd;
+&#xd;
+    var attachments = hAPI.listAttachments();&#xd;
+    var attachedMap = {};&#xd;
+&#xd;
+    log.info(&quot;[attachGeneratedDocuments] Total de anexos atuais: &quot; + attachments.size());&#xd;
+&#xd;
+    for (var a = 0; a &lt; attachments.size(); a++) {&#xd;
+        var attachment = attachments.get(a);&#xd;
+        var attachedDocumentId = String(attachment.getDocumentId());&#xd;
+&#xd;
+        attachedMap[attachedDocumentId] = true;&#xd;
+&#xd;
+        log.info(&quot;[attachGeneratedDocuments] Documento já anexado: &quot; + attachedDocumentId);&#xd;
+    }&#xd;
+&#xd;
+    var documentIds = String(docs).split(&quot;,&quot;);&#xd;
+&#xd;
+    for (var i = 0; i &lt; documentIds.length; i++) {&#xd;
+        var documentId = String(documentIds[i]).trim();&#xd;
+&#xd;
+        if (documentId == &quot;&quot;) {&#xd;
+            continue;&#xd;
+        }&#xd;
+&#xd;
+        if (attachedMap[documentId]) {&#xd;
+            log.info(&quot;[attachGeneratedDocuments] Documento ignorado, já estava anexado: &quot; + documentId);&#xd;
+            continue;&#xd;
+        }&#xd;
+&#xd;
+        log.info(&quot;[attachGeneratedDocuments] Anexando documento GED: &quot; + documentId);&#xd;
+&#xd;
+        hAPI.attachDocument(parseInt(documentId, 10));&#xd;
+&#xd;
+        log.info(&quot;[attachGeneratedDocuments] Documento anexado com sucesso: &quot; + documentId);&#xd;
+    }&#xd;
+&#xd;
+    log.info(&quot;[attachGeneratedDocuments] Fim&quot;);&#xd;
+}</eventDescription>
+    </WorkflowProcessEvent>
+    <WorkflowProcessEvent>
+      <workflowProcessEventPK>
+        <companyId>1</companyId>
+        <eventId>servicetask33</eventId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+      </workflowProcessEventPK>
+      <eventDescription>function servicetask33(attempt, message) {
+    log.info(&quot;[servicetask33] INÍCIO geração carta/e-mail aviso&quot;);
+
+    hAPI.setCardValue(&quot;hd_status_geracao_carta&quot;, &quot;PROCESSANDO&quot;);
+    hAPI.setCardValue(&quot;hd_erro_geracao_carta&quot;, &quot;&quot;);
+    hAPI.setCardValue(&quot;hd_status_envio_email_carta&quot;, &quot;NAO_ENVIADO&quot;);
+    hAPI.setCardValue(&quot;hd_erro_envio_email_carta&quot;, &quot;&quot;);
+    hAPI.setCardValue(&quot;hd_status_envio_email_aviso&quot;, &quot;NAO_ENVIADO&quot;);
+    hAPI.setCardValue(&quot;hd_erro_envio_email_aviso&quot;, &quot;&quot;);
+
+    var folderDocumentosGerados = &quot;415&quot;;
+    var requestNumber = getValue(&quot;WKNumProces&quot;);
+
+    var letterCode = hAPI.getCardValue(&quot;sl_localizar_itens_carta&quot;);
+    var templateDocumentId = hAPI.getCardValue(&quot;txt_template_document_id&quot;);
+
+    if (isEmpty(letterCode)) {
+        return setGenerationError(&quot;Tipo não informado no campo sl_localizar_itens_carta.&quot;);
+    }
+
+    var letterName = normalizeLetterName(letterCode);
+    var colaborador = getFirstCardValue([&quot;txt_colaborador_selecionado&quot;]);
+
+    var shouldGenerateLetter = !isLetterGenerationOptional(letterCode);
+
+    if (shouldGenerateLetter) {
+        if (isEmpty(templateDocumentId)) {
+            return setGenerationError(&quot;ID do template da carta não informado no campo txt_template_document_id.&quot;);
+        }
+
+        var letterConfig = getLetterConfig(letterCode, templateDocumentId);
+
+        if (!letterConfig.success) {
+            return setGenerationError(letterConfig.message);
+        }
+
+        var letterFileName = &quot;CARTA DESLIGAMENTO - &quot;
+            + sanitizeFileName(letterConfig.data.name)
+            + &quot; - &quot;
+            + sanitizeFileName(colaborador)
+            + &quot; - &quot;
+            + requestNumber
+            + &quot;.docx&quot;;
+
+        var letterGenerated = generateDocxFromGedTemplate(
+            letterConfig.data.templateDocumentId,
+            letterFileName,
+            letterConfig.data.variables
+        );
+
+        if (!letterGenerated.success) {
+            return setGenerationError(letterGenerated.message);
+        }
+
+        var gedResult = saveDocumentToGED(
+            folderDocumentosGerados,
+            letterGenerated.data.fileName,
+            letterGenerated.data.base64,
+            letterGenerated.data.fileName
+        );
+
+        if (!gedResult.success) {
+            return setGenerationError(gedResult.message);
+        }
+
+        var appendResult = appendGeneratedDocument(gedResult.data);
+
+        if (!appendResult.success) {
+            return setGenerationError(appendResult.message);
+        }
+
+        hAPI.setCardValue(&quot;hd_status_geracao_carta&quot;, &quot;SUCESSO&quot;);
+        hAPI.setCardValue(&quot;hd_erro_geracao_carta&quot;, &quot;&quot;);
+        hAPI.setCardValue(&quot;hd_documento_carta_gerada&quot;, String(gedResult.data.documentId));
+        hAPI.setCardValue(&quot;hd_tipo_carta_gerada&quot;, String(letterCode));
+        hAPI.setCardValue(&quot;hd_nome_carta_gerada&quot;, String(letterConfig.data.name));
+
+        sendGeneratedLetterEmailSafe(gedResult.data, letterGenerated.data.base64, letterCode);
+     } else {
+        hAPI.setCardValue(&quot;hd_status_geracao_carta&quot;, &quot;NAO_APLICAVEL&quot;);
+        hAPI.setCardValue(&quot;hd_erro_geracao_carta&quot;, &quot;&quot;);
+        log.info(&quot;[servicetask33] Tipo não gera carta: &quot; + letterName);
+
+        sendGeneratedLetterEmailSafe({}, &quot;&quot;, letterCode);
+    }
+
+    log.info(&quot;[servicetask33] PROCESSO FINALIZADO&quot;);
+
+    return;
+}
+
+function getLetterConfig(letterCode, templateDocumentId) {
+    var code = String(letterCode || &quot;&quot;).trim();
+
+    var colaborador = getFirstCardValue([&quot;txt_colaborador_selecionado&quot;]);
+
+    var secao = getFirstCardValue([
+        &quot;txt_secao_colaborador&quot;,
+        &quot;txt_secao&quot;
+    ]);
+
+    var dataAdmissao = getFirstCardValue([
+        &quot;hd_admissao_colab&quot;
+    ]);
+
+    var configs = {
+        AVISO_INDENIZADO: {
+            name: &quot;AVISO INDENIZADO&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_ai_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ])))
+            }
+        },
+
+        AVISO_TRABALHADO: {
+            name: &quot;AVISO TRABALHADO&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_at_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ]))),
+                DATA_COMUNICACAO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_at_inicio_aviso&quot;
+                ])))
+            }
+        },
+
+        DISPENSA_CONTRATO_DETERMINADO: {
+            name: &quot;DISPENSA DURANTE CONTRATO DETERMINADO&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_dcd_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ]))),
+                DATA_FIM_CONTRATO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_dcd_fim_contrato&quot;
+                ])))
+            }
+        },
+
+        DISPENSA_EXPERIENCIA: {
+            name: &quot;DISPENSA DURANTE EXPERIÊNCIA&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_de_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ]))),
+                DATA_FIM_CONTRATO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_de_fim_contrato&quot;
+                ])))
+            }
+        },
+
+        TERMINO_EXPERIENCIA: {
+            name: &quot;TÉRMINO EXPERIÊNCIA&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_ADMISSAO: String(formatDateBR(dataAdmissao || &quot;&quot;)),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_te_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ]))),
+                PRAZO_CONTRATO: String(getFirstCardValue([
+                    &quot;nr_carta_te_prazo_contrato&quot;
+                ]) || &quot;&quot;)
+            }
+        },
+
+        TERMINO_PRAZO_DETERMINADO: {
+            name: &quot;TÉRMINO PRAZO DETERMINADO&quot;,
+            templateDocumentId: templateDocumentId,
+            variables: {
+                NOME_COLABORADOR: String(colaborador || &quot;&quot;),
+                SECAO: String(secao || &quot;&quot;),
+                DATA_ADMISSAO: String(formatDateBR(dataAdmissao || &quot;&quot;)),
+                DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+                    &quot;dt_carta_tpd_desligamento&quot;,
+                    &quot;dt_previsao_desligamento&quot;
+                ]))),
+                PRAZO_CONTRATO: String(getFirstCardValue([
+                    &quot;nr_carta_tpd_prazo_contrato&quot;
+                ]) || &quot;&quot;)
+            }
+        }
+    };
+
+    if (!configs[code]) {
+        return errorResult(&quot;Configuração da carta não encontrada para o código: &quot; + code);
+    }
+
+    return {
+        success: true,
+        data: configs[code]
+    };
+}
+
+function getNoticeEmailVariables() {
+    return {
+        SOLICITANTE: String(getFirstCardValue([
+            &quot;txt_dados_nome_solicit&quot;,
+            &quot;txt_solicitante&quot;,
+            &quot;solicitante&quot;
+        ]) || &quot;&quot;),
+
+        NOME_SOLICITANTE: String(getFirstCardValue([
+            &quot;txt_dados_nome_solicit&quot;,
+            &quot;txt_solicitante&quot;,
+            &quot;solicitante&quot;
+        ]) || &quot;&quot;),
+
+        COLABORADOR: String(getFirstCardValue([
+            &quot;txt_colaborador_selecionado&quot;
+        ]) || &quot;&quot;),
+
+        NOME_COLABORADOR: String(getFirstCardValue([
+            &quot;txt_colaborador_selecionado&quot;
+        ]) || &quot;&quot;),
+
+        PROCESSO: String(getValue(&quot;WKNumProces&quot;) || &quot;&quot;),
+
+        DATA_DESLIGAMENTO: String(formatDateBR(getFirstCardValue([
+            &quot;dt_previsao_desligamento&quot;,
+            &quot;dt_carta_ai_desligamento&quot;,
+            &quot;dt_carta_at_desligamento&quot;
+        ])))
+    };
+}
+
+function generateDocxFromGedTemplate(templateDocumentId, fileName, variables) {
+    var templateResult = getTemplateBase64FromGed(templateDocumentId);
+
+    if (!templateResult.success) {
+        return errorResult(templateResult.message);
+    }
+
+    var payload = {
+        fileName: fileName,
+        templateBase64: String(templateResult.base64),
+        variables: variables
+    };
+
+    hAPI.setCardValue(&quot;hd_payload_ultima_geracao_docx&quot;, JSONUtil.toJSON(payload));
+
+    var apiResult = callWordBase64Api(payload);
+
+    if (!apiResult.success) {
+        return errorResult(apiResult.message);
+    }
+
+    return {
+        success: true,
+        data: {
+            fileName: apiResult.data.fileName || fileName,
+            base64: apiResult.data.base64
+        }
+    };
+}
+
+function getTemplateBase64FromGed(documentId) {
+    try {
+        var constraints = [];
+
+        constraints.push(DatasetFactory.createConstraint(
+            &quot;documentId&quot;,
+            documentId,
+            documentId,
+            ConstraintType.MUST
+        ));
+
+        var ds = DatasetFactory.getDataset(
+            &quot;ds_get_ged_file_base64&quot;,
+            null,
+            constraints,
+            null
+        );
+
+        if (!ds) {
+            return errorResult(&quot;Dataset ds_get_ged_file_base64 retornou null.&quot;);
+        }
+
+        if (ds.rowsCount == 0) {
+            return errorResult(&quot;Dataset ds_get_ged_file_base64 não retornou dados.&quot;);
+        }
+
+        var status = ds.getValue(0, &quot;status&quot;);
+        var message = ds.getValue(0, &quot;message&quot;);
+
+        if (status &amp;&amp; status != &quot;SUCCESS&quot; &amp;&amp; status != &quot;success&quot;) {
+            return errorResult(&quot;Erro ao buscar template no GED: &quot; + message);
+        }
+
+        var base64 = ds.getValue(0, &quot;base64&quot;);
+
+        if (isEmpty(base64)) {
+            return errorResult(&quot;Dataset ds_get_ged_file_base64 não retornou base64.&quot;);
+        }
+
+        return {
+            success: true,
+            base64: base64
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em getTemplateBase64FromGed: &quot; + String(e));
+    }
+}
+
+function callWordBase64Api(payload) {
+    try {
+        var clientService = fluigAPI.getAuthorizeClientService();
+
+        var data = {
+            companyId: String(getValue(&quot;WKCompany&quot;)),
+            serviceCode: &quot;API_FLUIG&quot;,
+            endpoint: &quot;/fluig-integrator/word-base64/generate&quot;,
+            method: &quot;post&quot;,
+            timeoutService: &quot;120&quot;,
+            headers: {
+                &quot;Content-Type&quot;: &quot;application/json&quot;
+            },
+            params: payload
+        };
+
+        var response = clientService.invoke(JSONUtil.toJSON(data));
+
+        if (!response) {
+            return errorResult(&quot;clientService.invoke retornou null.&quot;);
+        }
+
+        if (!response.getResult()) {
+            return errorResult(&quot;Sem resposta da API Spring.&quot;);
+        }
+
+        var result = String(response.getResult());
+
+        if (result.indexOf(&quot;&lt;html&quot;) &gt;= 0 || result.indexOf(&quot;&lt;!DOCTYPE&quot;) &gt;= 0) {
+            return errorResult(&quot;API retornou HTML em vez de JSON. Retorno: &quot; + result);
+        }
+
+        var parsed = JSON.parse(result);
+
+        if (parsed.status &amp;&amp; parsed.status == &quot;ERROR&quot;) {
+            return errorResult(parsed.message || &quot;Erro retornado pela API Spring.&quot;);
+        }
+
+        if (!parsed.base64) {
+            return errorResult(&quot;API não retornou base64 do documento.&quot;);
+        }
+
+        return {
+            success: true,
+            data: parsed
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em callWordBase64Api: &quot; + String(e));
+    }
+}
+
+function getGedDocumentByName(folderId, documentName) {
+    try {
+        var constraints = [
+            DatasetFactory.createConstraint(&quot;DOC_PAI&quot;, folderId, folderId, ConstraintType.MUST),
+            DatasetFactory.createConstraint(&quot;NOME_DOC&quot;, documentName, documentName, ConstraintType.MUST)
+        ];
+
+        var ds = DatasetFactory.getDataset(&quot;dts_getDocumento&quot;, null, constraints, null);
+
+        if (!ds || ds.rowsCount == 0) {
+            return errorResult(&quot;Documento não encontrado no GED. Pasta: &quot; + folderId + &quot; | Nome: &quot; + documentName);
+        }
+
+        var documentId = ds.getValue(0, &quot;NR_DOCUMENTO&quot;);
+        var documentNameGed = ds.getValue(0, &quot;DS_PRINCIPAL_DOCUMENTO&quot;);
+
+        if (isEmpty(documentId)) {
+            return errorResult(&quot;Documento encontrado, mas NR_DOCUMENTO está vazio. Nome: &quot; + documentName);
+        }
+
+        return {
+            success: true,
+            data: {
+                documentId: documentId,
+                documentName: documentNameGed
+            }
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em getGedDocumentByName: &quot; + String(e));
+    }
+}
+
+function saveDocumentToGED(parentFolder, fileName, base64, description) {
+    try {
+        var constraints = [];
+
+        constraints.push(DatasetFactory.createConstraint(&quot;parentFolder&quot;, parentFolder, parentFolder, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;fileName&quot;, fileName, fileName, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;base64&quot;, base64, base64, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;description&quot;, description, description, ConstraintType.MUST));
+
+        var ds = DatasetFactory.getDataset(&quot;dts_salva_doc_ged&quot;, null, constraints, null);
+
+        if (!ds) {
+            return errorResult(&quot;Dataset dts_salva_doc_ged retornou null.&quot;);
+        }
+
+        if (ds.rowsCount == 0) {
+            return errorResult(&quot;Dataset dts_salva_doc_ged não retornou dados.&quot;);
+        }
+
+        var status = ds.getValue(0, &quot;status&quot;);
+        var message = ds.getValue(0, &quot;message&quot;);
+
+        if (status != &quot;success&quot; &amp;&amp; status != &quot;SUCCESS&quot;) {
+            return errorResult(&quot;Erro ao salvar no GED: &quot; + message);
+        }
+
+        return {
+            success: true,
+            data: {
+                documentId: ds.getValue(0, &quot;documentId&quot;),
+                version: ds.getValue(0, &quot;version&quot;),
+                fileName: ds.getValue(0, &quot;fileName&quot;)
+            }
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em saveDocumentToGED: &quot; + String(e));
+    }
+}
+
+function appendGeneratedDocument(documentResult) {
+    try {
+        if (!documentResult || !documentResult.documentId) {
+            return errorResult(&quot;appendGeneratedDocument: documentId não encontrado no retorno do GED.&quot;);
+        }
+
+        var currentValue = hAPI.getCardValue(&quot;hd_docs_carta_gerados&quot;);
+        var documentId = String(documentResult.documentId);
+
+        if (!currentValue || String(currentValue).trim() == &quot;&quot;) {
+            hAPI.setCardValue(&quot;hd_docs_carta_gerados&quot;, documentId);
+        } else {
+            hAPI.setCardValue(&quot;hd_docs_carta_gerados&quot;, currentValue + &quot;,&quot; + documentId);
+        }
+
+        return {
+            success: true
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em appendGeneratedDocument: &quot; + String(e));
+    }
+}
+
+function sendGeneratedLetterEmailSafe(documentResult, documentBase64, letterCode) {
+    var result = sendGeneratedLetterEmail(documentResult, documentBase64, letterCode);
+
+    if (result.success) {
+        hAPI.setCardValue(&quot;hd_status_envio_email_carta&quot;, &quot;SUCESSO&quot;);
+        hAPI.setCardValue(&quot;hd_erro_envio_email_carta&quot;, &quot;&quot;);
+        return;
+    }
+
+    hAPI.setCardValue(&quot;hd_status_envio_email_carta&quot;, &quot;ERRO&quot;);
+    hAPI.setCardValue(&quot;hd_erro_envio_email_carta&quot;, result.message);
+
+    log.error(&quot;[sendGeneratedLetterEmailSafe] Erro ao enviar e-mail:&quot;);
+    log.error(result.message);
+}
+
+function sendGeneratedLetterEmail(documentResult, documentBase64, letterCode) {
+    try {
+        log.info(&quot;[sendGeneratedLetterEmail] INÍCIO&quot;);
+
+        var destinatario = hAPI.getCardValue(&quot;txt_dados_email_solicit&quot;);
+        var colaborador = hAPI.getCardValue(&quot;txt_colaborador_selecionado&quot;);
+        var processo = getValue(&quot;WKNumProces&quot;);
+        var nomeCarta = hAPI.getCardValue(&quot;hd_nome_carta_gerada&quot;);
+
+        if (isEmpty(destinatario)) {
+            return errorResult(&quot;E-mail do gestor não informado no campo txt_dados_email_solicit.&quot;);
+        }
+
+        var assunto = &quot;Carta de Rescisão - &quot; + String(colaborador || &quot;&quot;);
+
+        var html = &quot;&quot;;
+
+        html += &quot;&lt;html&gt;&quot;;
+        html += &quot;&lt;body style=&apos;margin:0; padding:0; background:#ffffff; font-family:Arial, Helvetica, sans-serif; color:#000000;&apos;&gt;&quot;;
+        html += &quot;&lt;table width=&apos;650&apos; align=&apos;center&apos; cellpadding=&apos;0&apos; cellspacing=&apos;0&apos; style=&apos;background:#ffffff;&apos;&gt;&quot;;
+        html += &quot;&lt;tr&gt;&quot;;
+        html += &quot;&lt;td style=&apos;border-top:2px solid #f58220; padding:20px 20px 15px 20px; text-align:left;&apos;&gt;&quot;;
+        html += &quot;&lt;img src=&apos;https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Arcadis_logo.svg/512px-Arcadis_logo.svg.png&apos; style=&apos;height:70px;&apos; /&gt;&quot;;
+        html += &quot;&lt;/td&gt;&quot;;
+        html += &quot;&lt;/tr&gt;&quot;;
+        html += &quot;&lt;tr&gt;&quot;;
+        html += &quot;&lt;td style=&apos;border-top:2px solid #f58220; padding:50px 20px 20px 20px;&apos;&gt;&quot;;
+        html += &quot;&lt;h2 style=&apos;margin:0 0 35px 0; text-align:center; color:#f58220; font-size:26px;&apos;&gt;Rescisão de Contrato&lt;/h2&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0 0 20px 0;&apos;&gt;Olá,&lt;/p&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0 0 20px 0;&apos;&gt;&quot;;
+        html += &quot;A carta de rescisão &lt;strong&gt;&quot; + String(nomeCarta || &quot;&quot;) + &quot;&lt;/strong&gt; referente ao colaborador &lt;strong&gt;&quot; + String(colaborador || &quot;&quot;) + &quot;&lt;/strong&gt; foi gerada.&quot;;
+        html += &quot;&lt;/p&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0 0 20px 0;&apos;&gt;&quot;;
+        html += &quot;Processo Fluig: &lt;strong&gt;&quot; + String(processo || &quot;&quot;) + &quot;&lt;/strong&gt;&quot;;
+        html += &quot;&lt;/p&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0 0 25px 0;&apos;&gt;Segue o documento em anexo.&lt;/p&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0 0 15px 0;&apos;&gt;Atenciosamente,&lt;/p&gt;&quot;;
+        html += &quot;&lt;p style=&apos;font-size:16px; line-height:22px; margin:0;&apos;&gt;&lt;strong&gt;Time de Pessoas - Arcadis Brasil&lt;/strong&gt;&lt;/p&gt;&quot;;
+        html += &quot;&lt;/td&gt;&quot;;
+        html += &quot;&lt;/tr&gt;&quot;;
+        html += &quot;&lt;/table&gt;&quot;;
+        html += &quot;&lt;/body&gt;&quot;;
+        html += &quot;&lt;/html&gt;&quot;;
+
+        var anexos = [];
+
+        if (!isEmpty(documentBase64)) {
+            anexos.push({
+                fileName: String(documentResult.fileName || &quot;carta_rescisao.docx&quot;),
+                base64: String(documentBase64 || &quot;&quot;),
+                mimeType: &quot;application/vnd.openxmlformats-officedocument.wordprocessingml.document&quot;
+            });
+        }
+
+        var noticeResult = generateNoticeDocument(letterCode);
+
+        if (!noticeResult.success) {
+            return errorResult(noticeResult.message);
+        }
+
+        anexos.push({
+            fileName: String(noticeResult.data.fileName),
+            base64: String(noticeResult.data.base64),
+            mimeType: &quot;application/vnd.openxmlformats-officedocument.wordprocessingml.document&quot;
+        });
+
+        var constraints = [];
+
+        constraints.push(DatasetFactory.createConstraint(&quot;nomeRemetente&quot;, &quot;Arcadis Brasil&quot;, &quot;Arcadis Brasil&quot;, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;assunto&quot;, assunto, assunto, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;conteudo&quot;, html, html, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;destinatario&quot;, destinatario, destinatario, ConstraintType.MUST));
+        constraints.push(DatasetFactory.createConstraint(&quot;anexos&quot;, JSONUtil.toJSON(anexos), JSONUtil.toJSON(anexos), ConstraintType.MUST));
+
+        var ds = DatasetFactory.getDataset(
+            &quot;dts_envia_email_com_anexo_base64&quot;,
+            null,
+            constraints,
+            null
+        );
+
+        if (!ds || ds.rowsCount == 0) {
+            return errorResult(&quot;Dataset dts_envia_email_com_anexo_base64 não retornou dados.&quot;);
+        }
+
+        var status = ds.getValue(0, &quot;status&quot;);
+        var message = ds.getValue(0, &quot;message&quot;);
+
+        if (status != &quot;SUCCESS&quot;) {
+            return errorResult(message || &quot;Erro ao enviar e-mail.&quot;);
+        }
+
+        log.info(&quot;[sendGeneratedLetterEmail] E-mail enviado com anexo para: &quot; + destinatario);
+
+        return {
+            success: true
+        };
+
+    } catch (e) {
+        return errorResult(&quot;Erro inesperado em sendGeneratedLetterEmail: &quot; + String(e));
+    }
+}
+
+function generateNoticeDocument(letterCode) {
+
+    var emailFolderId = &quot;496&quot;;
+
+    var templateName = &quot;E-MAIL - &quot; + normalizeLetterName(letterCode);
+
+    var templateDoc = getGedDocumentByName(
+        emailFolderId,
+        templateName
+    );
+
+    if (!templateDoc.success) {
+        return errorResult(templateDoc.message);
+    }
+
+    var fileName =
+        templateName +
+        &quot; - &quot; +
+        sanitizeFileName(hAPI.getCardValue(&quot;txt_colaborador_selecionado&quot;)) +
+        &quot;.docx&quot;;
+
+    return generateDocxFromGedTemplate(
+        templateDoc.data.documentId,
+        fileName,
+        getNoticeEmailVariables()
+    );
+}
+
+function isLetterGenerationOptional(letterCode) {
+    var code = normalizeCode(letterCode);
+
+    return code == &quot;PEDIDO_DEMISSAO&quot;
+        || code == &quot;ESTAGIARIO&quot;;
+}
+
+function normalizeLetterName(letterCode) {
+    var code = normalizeCode(letterCode);
+
+    var names = {
+        JUSTA_CAUSA: &quot;JUSTA CAUSA&quot;,
+        AVISO_INDENIZADO: &quot;AVISO INDENIZADO&quot;,
+        AVISO_TRABALHADO: &quot;AVISO TRABALHADO&quot;,
+        DISPENSA_CONTRATO_DETERMINADO: &quot;DISPENSA DURANTE CONTRATO DETERMINADO&quot;,
+        DISPENSA_DURANTE_CONTRATO_DETERMINADO: &quot;DISPENSA DURANTE CONTRATO DETERMINADO&quot;,
+        DISPENSA_EXPERIENCIA: &quot;DISPENSA DURANTE EXPERIÊNCIA&quot;,
+        DISPENSA_DURANTE_EXPERIENCIA: &quot;DISPENSA DURANTE EXPERIÊNCIA&quot;,
+        TERMINO_EXPERIENCIA: &quot;TÉRMINO EXPERIÊNCIA&quot;,
+        TERMINO_PRAZO_DETERMINADO: &quot;TÉRMINO PRAZO DETERMINADO&quot;,
+        PEDIDO_DEMISSAO: &quot;PEDIDO DE DEMISSÃO&quot;,
+        ACORDO_ENTRE_AS_PARTES: &quot;ACORDO ENTRE AS PARTES&quot;,
+        ESTAGIARIO: &quot;ESTAGIÁRIO&quot;
+    };
+
+    if (names[code]) {
+        return names[code];
+    }
+
+    return String(letterCode || &quot;&quot;).replace(/_/g, &quot; &quot;);
+}
+
+function normalizeCode(value) {
+    return String(value || &quot;&quot;)
+        .toUpperCase()
+        .replace(/[ÁÀÃÂÄ]/g, &quot;A&quot;)
+        .replace(/[ÉÈÊË]/g, &quot;E&quot;)
+        .replace(/[ÍÌÎÏ]/g, &quot;I&quot;)
+        .replace(/[ÓÒÕÔÖ]/g, &quot;O&quot;)
+        .replace(/[ÚÙÛÜ]/g, &quot;U&quot;)
+        .replace(/[Ç]/g, &quot;C&quot;)
+        .replace(/\s+/g, &quot;_&quot;)
+        .trim();
+}
+
+function setGenerationError(message) {
+    hAPI.setCardValue(&quot;hd_status_geracao_carta&quot;, &quot;ERRO&quot;);
+    hAPI.setCardValue(&quot;hd_erro_geracao_carta&quot;, String(message || &quot;Erro não identificado.&quot;));
+
+    log.error(&quot;[servicetask33] ERRO:&quot;);
+    log.error(String(message || &quot;Erro não identificado.&quot;));
+
+    return;
+}
+
+function errorResult(message) {
+    return {
+        success: false,
+        message: String(message || &quot;Erro não identificado.&quot;)
+    };
+}
+
+function isEmpty(value) {
+    return value == null || String(value).trim() == &quot;&quot;;
+}
+
+function getFirstCardValue(fields) {
+    if (!fields || fields.length == 0) {
+        return &quot;&quot;;
+    }
+
+    for (var i = 0; i &lt; fields.length; i++) {
+        var fieldName = fields[i];
+        var value = hAPI.getCardValue(fieldName);
+
+        if (value != null &amp;&amp; String(value).trim() != &quot;&quot;) {
+            return String(value).trim();
+        }
+    }
+
+    return &quot;&quot;;
+}
+
+function sanitizeFileName(value) {
+    if (!value) {
+        return &quot;SEM_NOME&quot;;
+    }
+
+    return String(value)
+        .toUpperCase()
+        .replace(/[ÁÀÃÂÄ]/g, &quot;A&quot;)
+        .replace(/[ÉÈÊË]/g, &quot;E&quot;)
+        .replace(/[ÍÌÎÏ]/g, &quot;I&quot;)
+        .replace(/[ÓÒÕÔÖ]/g, &quot;O&quot;)
+        .replace(/[ÚÙÛÜ]/g, &quot;U&quot;)
+        .replace(/[Ç]/g, &quot;C&quot;)
+        .replace(/[áàãâä]/g, &quot;A&quot;)
+        .replace(/[éèêë]/g, &quot;E&quot;)
+        .replace(/[íìîï]/g, &quot;I&quot;)
+        .replace(/[óòõôö]/g, &quot;O&quot;)
+        .replace(/[úùûü]/g, &quot;U&quot;)
+        .replace(/[ç]/g, &quot;C&quot;)
+        .replace(/[\\/:*?&quot;&lt;&gt;|]/g, &quot;&quot;)
+        .replace(/\s+/g, &quot; &quot;)
+        .trim();
+}
+
+function formatDateBR(value) {
+    if (!value) {
+        return &quot;&quot;;
+    }
+
+    var text = String(value).trim();
+
+    if (text == &quot;&quot;) {
+        return &quot;&quot;;
+    }
+
+    if (text.indexOf(&quot;/&quot;) &gt;= 0) {
+        return text;
+    }
+
+    var parts = text.split(&quot;-&quot;);
+
+    if (parts.length == 3) {
+        return parts[2] + &quot;/&quot; + parts[1] + &quot;/&quot; + parts[0];
+    }
+
+    return text;
+}</eventDescription>
+    </WorkflowProcessEvent>
+    <WorkflowProcessEvent>
+      <workflowProcessEventPK>
+        <companyId>1</companyId>
+        <eventId>servicetask23</eventId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+      </workflowProcessEventPK>
+      <eventDescription>function servicetask23(attempt, message) {
+
+    try {
+
+        log.info(&quot;RM_RESCISAO | Iniciando Service Task 23&quot;);
+
+        setIntegrationStatus(
+            &quot;PROCESSANDO&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;
+        );
+
+        var validationMessage =
+            validateRequiredData();
+
+        if (validationMessage != &quot;&quot;) {
+
+            log.info(
+                &quot;RM_RESCISAO | Validação falhou: &quot;
+                + validationMessage
+            );
+
+            setIntegrationStatus(
+                &quot;ERRO&quot;,
+                validationMessage,
+                &quot;&quot;,
+                &quot;&quot;
+            );
+
+            return;
+        }
+
+        var payloadXml =
+            buildRmTerminationXml();
+
+        log.info(
+            &quot;RM_RESCISAO | XML gerado:&quot;
+        );
+
+        log.info(payloadXml);
+
+        hAPI.setCardValue(
+            &quot;hd_payload_integracao_rm&quot;,
+            payloadXml
+        );
+
+        var result =
+            callRmSaveRescisaoDataset(
+                payloadXml
+            );
+
+        log.info(
+            &quot;RM_RESCISAO | STATUS DATASET: &quot;
+            + result.status
+        );
+
+        log.info(
+            &quot;RM_RESCISAO | MESSAGE DATASET: &quot;
+            + result.message
+        );
+
+        log.info(
+            &quot;RM_RESCISAO | RESPONSE DATASET:&quot;
+        );
+
+        log.info(
+            result.response
+        );
+
+        hAPI.setCardValue(
+            &quot;hd_retorno_integracao_rm&quot;,
+            result.response || &quot;&quot;
+        );
+
+        if (result.status == &quot;SUCESSO&quot;) {
+
+            log.info(
+                &quot;RM_RESCISAO | Integração concluída com sucesso.&quot;
+            );
+
+            setIntegrationStatus(
+                &quot;SUCESSO&quot;,
+                &quot;&quot;,
+                payloadXml,
+                result.response
+            );
+
+            return;
+        }
+
+        log.info(
+            &quot;RM_RESCISAO | Integração retornou erro.&quot;
+        );
+
+        setIntegrationStatus(
+            &quot;ERRO&quot;,
+            result.message,
+            payloadXml,
+            result.response
+        );
+
+    } catch (e) {
+
+        log.error(
+            &quot;RM_RESCISAO | EXCEPTION:&quot;
+        );
+
+        log.error(
+            String(e)
+        );
+
+        setIntegrationStatus(
+            &quot;ERRO&quot;,
+            String(e),
+            &quot;&quot;,
+            &quot;&quot;
+        );
+    }
+}
+
+function validateRequiredData() {
+    var chapa = getCardValue(&quot;txt_chapa_colaborador&quot;);
+    var dataDesligamento = getTerminationDate();
+    var tipoDesligamento = getCardValue(&quot;sl_tipo_desligamento_final&quot;);
+
+    if (chapa == &quot;&quot;) {
+        return &quot;Campo txt_chapa_colaborador não informado.&quot;;
+    }
+
+    if (dataDesligamento == &quot;&quot;) {
+        return &quot;Data de desligamento não informada.&quot;;
+    }
+
+    if (tipoDesligamento == &quot;&quot;) {
+        return &quot;Campo sl_tipo_desligamento_final não informado.&quot;;
+    }
+
+    return &quot;&quot;;
+}
+
+function buildRmTerminationXml() {
+    var codColigada = &quot;1&quot;;
+    var chapa = getCardValue(&quot;txt_chapa_colaborador&quot;);
+
+    var tipoDesligamento = getCardValue(&quot;sl_tipo_desligamento_final&quot;);
+    var tipoAviso = getCardValue(&quot;sl_tipo_aviso_previo&quot;);
+    var motivoDesligamento = getCardValue(&quot;sl_motivo_desligamento&quot;);
+
+    var dataDesligamento = getTerminationDate();
+    var dataAviso = getCardValue(&quot;dt_notificacao_dispensa&quot;);
+
+    if (dataAviso == &quot;&quot;) {
+        dataAviso = dataDesligamento;
+    }
+
+    var dataPagamento = dataDesligamento;
+
+    var tipoDemissao = getRmTipoDemissao(tipoDesligamento);
+    var motivoDemissao = getRmMotivoDemissao(motivoDesligamento);
+    var codSaqueFgts = getRmCodigoSaqueFgts(tipoDesligamento);
+    var nroDiasAviso = getRmDiasAviso(tipoAviso);
+    var descontaAviso = getRmDescontaAviso(tipoAviso);
+
+    var xml = &quot;&quot;;
+
+    xml += &quot;&lt;FopRescisaoFunc&gt;&quot;;
+    xml += &quot;  &lt;PFunc&gt;&quot;;
+    xml += &quot;    &lt;CODCOLIGADA&gt;&quot; + escapeXml(codColigada) + &quot;&lt;/CODCOLIGADA&gt;&quot;;
+    xml += &quot;    &lt;CHAPA&gt;&quot; + escapeXml(chapa) + &quot;&lt;/CHAPA&gt;&quot;;
+    xml += &quot;    &lt;CODSITUACAO&gt;D&lt;/CODSITUACAO&gt;&quot;;
+    xml += &quot;    &lt;DATADEMISSAO&gt;&quot; + toRmDate(dataDesligamento) + &quot;&lt;/DATADEMISSAO&gt;&quot;;
+    xml += &quot;    &lt;TIPODEMISSAO&gt;&quot; + escapeXml(tipoDemissao) + &quot;&lt;/TIPODEMISSAO&gt;&quot;;
+    xml += &quot;    &lt;MOTIVODEMISSAO&gt;&quot; + escapeXml(motivoDemissao) + &quot;&lt;/MOTIVODEMISSAO&gt;&quot;;
+    xml += &quot;    &lt;DTDESLIGAMENTO&gt;&quot; + toRmDate(dataDesligamento) + &quot;&lt;/DTDESLIGAMENTO&gt;&quot;;
+    xml += &quot;    &lt;DTULTIMOMOVIM&gt;&quot; + toRmDate(dataDesligamento) + &quot;&lt;/DTULTIMOMOVIM&gt;&quot;;
+    xml += &quot;    &lt;DTPAGTORESCISAO&gt;&quot; + toRmDate(dataPagamento) + &quot;&lt;/DTPAGTORESCISAO&gt;&quot;;
+    xml += &quot;    &lt;CODSAQUEFGTS&gt;&quot; + escapeXml(codSaqueFgts) + &quot;&lt;/CODSAQUEFGTS&gt;&quot;;
+    xml += &quot;    &lt;DTAVISOPREVIO&gt;&quot; + toRmDate(dataAviso) + &quot;&lt;/DTAVISOPREVIO&gt;&quot;;
+    xml += &quot;    &lt;NRODIASAVISO&gt;&quot; + escapeXml(nroDiasAviso) + &quot;&lt;/NRODIASAVISO&gt;&quot;;
+    xml += &quot;    &lt;DESCONTAAVISOPREVIO&gt;&quot; + escapeXml(descontaAviso) + &quot;&lt;/DESCONTAAVISOPREVIO&gt;&quot;;
+    xml += &quot;    &lt;DISPENSADOAVISO&gt;&quot; + escapeXml(getRmDispensadoAviso(tipoAviso)) + &quot;&lt;/DISPENSADOAVISO&gt;&quot;;
+    xml += &quot;    &lt;RESCISAOCALCULADA&gt;0&lt;/RESCISAOCALCULADA&gt;&quot;;
+    xml += &quot;    &lt;RESCISAOPRECISARECALC&gt;1&lt;/RESCISAOPRECISARECALC&gt;&quot;;
+    xml += &quot;  &lt;/PFunc&gt;&quot;;
+    xml += &quot;&lt;/FopRescisaoFunc&gt;&quot;;
+
+    return xml;
+}
+
+function callRmSaveRescisaoDataset(payloadXml) {
+    var constraints = [];
+
+    constraints.push(
+        DatasetFactory.createConstraint(
+            &quot;XML&quot;,
+            payloadXml,
+            payloadXml,
+            ConstraintType.MUST
+        )
+    );
+
+    var ds = DatasetFactory.getDataset(
+        &quot;dts_rm_save_rescisao&quot;,
+        null,
+        constraints,
+        null
+    );
+
+    if (ds == null || ds.rowsCount == 0) {
+        return {
+            status: &quot;ERRO&quot;,
+            message: &quot;Dataset dts_rm_save_rescisao não retornou dados.&quot;,
+            response: &quot;&quot;
+        };
+    }
+
+    return {
+        status: String(ds.getValue(0, &quot;STATUS&quot;) || &quot;&quot;),
+        message: String(ds.getValue(0, &quot;MESSAGE&quot;) || &quot;&quot;),
+        response: String(ds.getValue(0, &quot;RESPONSE&quot;) || &quot;&quot;)
+    };
+}
+
+function getTerminationDate() {
+    var cartaSelecionada = getCardValue(&quot;hd_carta_selecionada&quot;);
+
+    var fieldsByLetter = {
+        &quot;AVISO INDENIZADO&quot;: &quot;dt_carta_ai_desligamento&quot;,
+        &quot;AVISO TRABALHADO&quot;: &quot;dt_carta_at_desligamento&quot;,
+        &quot;DISPENSA DURANTE CONTRATO DETERMINADO&quot;: &quot;dt_carta_dcd_desligamento&quot;,
+        &quot;DISPENSA DURANTE EXPERIÊNCIA&quot;: &quot;dt_carta_de_desligamento&quot;,
+        &quot;TÉRMINO EXPERIÊNCIA&quot;: &quot;dt_carta_te_desligamento&quot;,
+        &quot;TÉRMINO PRAZO DETERMINADO&quot;: &quot;dt_carta_tpd_desligamento&quot;
+    };
+
+    var fieldName = fieldsByLetter[cartaSelecionada];
+
+    if (fieldName) {
+        var letterDate = getCardValue(fieldName);
+
+        if (letterDate != &quot;&quot;) {
+            return letterDate;
+        }
+    }
+
+    var simpleDate = getCardValue(&quot;dt_carta_simples_desligamento&quot;);
+
+    if (simpleDate != &quot;&quot;) {
+        return simpleDate;
+    }
+
+    return getCardValue(&quot;dt_previsao_desligamento&quot;);
+}
+
+function getRmTipoDemissao(tipoDesligamento) {
+    var map = {
+        &quot;dispensa_com_justa_causa&quot;: &quot;1&quot;,
+        &quot;dispensa_sem_justa_causa&quot;: &quot;2&quot;,
+        &quot;pedido_demissao&quot;: &quot;4&quot;,
+        &quot;estagio&quot;: &quot;T&quot;,
+        &quot;falecimento&quot;: &quot;8&quot;,
+        &quot;comum_acordo&quot;: &quot;V&quot;
+    };
+
+    return map[tipoDesligamento] || &quot;2&quot;;
+}
+
+function getRmMotivoDemissao(motivoDesligamento) {
+    var map = {
+        &quot;comportamento_excesso_faltas&quot;: &quot;01&quot;,
+        &quot;comportamento_relacionamento_chefia&quot;: &quot;02&quot;,
+
+        &quot;termino_contrato&quot;: &quot;03&quot;,
+
+        &quot;falecimento&quot;: &quot;05&quot;,
+        &quot;pedido_demissao&quot;: &quot;06&quot;,
+
+        &quot;efetivacao_clt&quot;: &quot;09&quot;,
+
+        &quot;desmobilizacao_encerramento_projeto&quot;: &quot;11&quot;,
+        &quot;desmobilizacao_falta_mobilidade&quot;: &quot;12&quot;,
+        &quot;reestruturacao_reducao_quadro&quot;: &quot;13&quot;,
+        &quot;comportamento_relacionamento_equipe&quot;: &quot;14&quot;,
+        &quot;desempenho_insatisfatorio&quot;: &quot;15&quot;,
+        &quot;comportamento_falta_alinhamento_pgn&quot;: &quot;16&quot;,
+
+        &quot;falta_grave_ato_improbidade&quot;: &quot;17&quot;,
+        &quot;falta_grave_mau_procedimento&quot;: &quot;18&quot;,
+        &quot;falta_grave_negociacao_habitual&quot;: &quot;19&quot;,
+        &quot;falta_grave_condenacao_criminal&quot;: &quot;20&quot;,
+        &quot;falta_grave_desidia&quot;: &quot;21&quot;,
+        &quot;falta_grave_embriaguez&quot;: &quot;22&quot;,
+        &quot;falta_grave_violacao_segredo&quot;: &quot;23&quot;,
+        &quot;falta_grave_indisciplina&quot;: &quot;24&quot;,
+        &quot;falta_grave_abandono_emprego&quot;: &quot;25&quot;,
+        &quot;falta_grave_ato_lesivo_outrem&quot;: &quot;26&quot;,
+        &quot;falta_grave_ato_lesivo_empregador&quot;: &quot;27&quot;,
+        &quot;falta_grave_jogos_azar&quot;: &quot;28&quot;,
+        &quot;falta_grave_ato_atentatorio&quot;: &quot;29&quot;,
+
+        &quot;reestruturacao_transferencia_desinvestimento&quot;: &quot;30&quot;
+    };
+
+    return map[motivoDesligamento] || &quot;07&quot;;
+}
+
+function getRmCodigoSaqueFgts(tipoDesligamento) {
+    var map = {
+        &quot;dispensa_com_justa_causa&quot;: &quot;00&quot;,
+        &quot;dispensa_sem_justa_causa&quot;: &quot;01&quot;,
+        &quot;pedido_demissao&quot;: &quot;00&quot;,
+        &quot;estagio&quot;: &quot;04&quot;,
+        &quot;falecimento&quot;: &quot;23&quot;,
+        &quot;comum_acordo&quot;: &quot;07&quot;
+    };
+
+    return map[tipoDesligamento] || &quot;00&quot;;
+}
+
+function getRmDiasAviso(tipoAviso) {
+    var map = {
+        &quot;indenizado&quot;: &quot;0&quot;,
+        &quot;trabalhado&quot;: &quot;30&quot;,
+        &quot;cumprimento_integral_30_dias&quot;: &quot;30&quot;,
+        &quot;cumprimento_parcial_desconto_dias&quot;: &quot;30&quot;,
+        &quot;cumprimento_parcial_dispensa_dias&quot;: &quot;30&quot;,
+        &quot;sem_cumprimento_descontar_30_dias&quot;: &quot;0&quot;,
+        &quot;sem_cumprimento_isentar_30_dias&quot;: &quot;0&quot;
+    };
+
+    return map[tipoAviso] || &quot;0&quot;;
+}
+
+function getRmDescontaAviso(tipoAviso) {
+    var map = {
+        &quot;indenizado&quot;: &quot;0&quot;,
+        &quot;trabalhado&quot;: &quot;0&quot;,
+        &quot;cumprimento_integral_30_dias&quot;: &quot;0&quot;,
+        &quot;cumprimento_parcial_desconto_dias&quot;: &quot;1&quot;,
+        &quot;cumprimento_parcial_dispensa_dias&quot;: &quot;0&quot;,
+        &quot;sem_cumprimento_descontar_30_dias&quot;: &quot;1&quot;,
+        &quot;sem_cumprimento_isentar_30_dias&quot;: &quot;0&quot;
+    };
+
+    return map[tipoAviso] || &quot;0&quot;;
+}
+
+function getRmDispensadoAviso(tipoAviso) {
+    var map = {
+        &quot;trabalhado&quot;: &quot;Cumprimento total&quot;,
+        &quot;cumprimento_integral_30_dias&quot;: &quot;Cumprimento total&quot;,
+        &quot;cumprimento_parcial_desconto_dias&quot;: &quot;Cumprimento parcial por iniciativa do empregador&quot;,
+        &quot;cumprimento_parcial_dispensa_dias&quot;: &quot;Cumprimento parcial por iniciativa do empregador&quot;,
+        &quot;indenizado&quot;: &quot;Aviso prévio indenizado ou não exigível&quot;,
+        &quot;sem_cumprimento_descontar_30_dias&quot;: &quot;Aviso prévio indenizado ou não exigível&quot;,
+        &quot;sem_cumprimento_isentar_30_dias&quot;: &quot;Aviso prévio indenizado ou não exigível&quot;
+    };
+
+    return map[tipoAviso] || &quot;Aviso prévio indenizado ou não exigível&quot;;
+}
+
+function toRmDate(value) {
+    if (value == null || String(value).trim() == &quot;&quot;) {
+        return &quot;&quot;;
+    }
+
+    var date = String(value).trim();
+
+    if (date.indexOf(&quot;T&quot;) &gt;= 0) {
+        return date;
+    }
+
+    return date + &quot;T00:00:00&quot;;
+}
+
+function getCardValue(fieldName) {
+    var value = hAPI.getCardValue(fieldName);
+
+    if (value == null) {
+        return &quot;&quot;;
+    }
+
+    return String(value).trim();
+}
+
+function setIntegrationStatus(status, errorMessage, payload, response) {
+    hAPI.setCardValue(&quot;hd_status_integracao_rm&quot;, status || &quot;&quot;);
+    hAPI.setCardValue(&quot;hd_erro_integracao_rm&quot;, errorMessage || &quot;&quot;);
+
+    if (payload != &quot;&quot;) {
+        hAPI.setCardValue(&quot;hd_payload_integracao_rm&quot;, payload || &quot;&quot;);
+    }
+
+    if (response != &quot;&quot;) {
+        hAPI.setCardValue(&quot;hd_retorno_integracao_rm&quot;, response || &quot;&quot;);
+    }
+}
+
+function escapeXml(value) {
+    if (value == null) return &quot;&quot;;
+
+    return String(value)
+        .replace(/&amp;/g, &quot;&amp;amp;&quot;)
+        .replace(/&lt;/g, &quot;&amp;lt;&quot;)
+        .replace(/&gt;/g, &quot;&amp;gt;&quot;)
+        .replace(/&quot;/g, &quot;&amp;quot;&quot;)
+        .replace(/&apos;/g, &quot;&amp;apos;&quot;);
+}</eventDescription>
+    </WorkflowProcessEvent>
+    <WorkflowProcessEvent>
+      <workflowProcessEventPK>
+        <companyId>1</companyId>
+        <eventId>afterTaskSave</eventId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+      </workflowProcessEventPK>
+      <eventDescription>/**&#xd;
+ * ======&#xd;
+ *  Infra utils&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+function _now() {&#xd;
+    return new Date().getTime();&#xd;
+}&#xd;
+&#xd;
+function _tag() {&#xd;
+    return &quot;[afterTaskSave]&quot;;&#xd;
+}&#xd;
+&#xd;
+function _info(msg) {&#xd;
+    log.info(_tag() + &quot; &quot; + msg);&#xd;
+}&#xd;
+&#xd;
+function _err(msg) {&#xd;
+    log.info(_tag() + &quot; ERROR: &quot; + msg);&#xd;
+}&#xd;
+&#xd;
+function getStr(name, defVal) {&#xd;
+    var v = hAPI.getCardValue(name);&#xd;
+    return (v == null ? defVal || &quot;&quot; : &quot;&quot; + v).trim();&#xd;
+}&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Atividades&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+var ATIV_INICIO_0 = &quot;0&quot;;&#xd;
+var ATIV_INICIO_1 = &quot;1&quot;;&#xd;
+var ATIV_INICIO_4 = &quot;4&quot;;&#xd;
+&#xd;
+var ATIV_ENVIO_CHECKLIST = &quot;5&quot;;&#xd;
+var ATIV_FORMULARIO_RESCISAO = &quot;15&quot;;&#xd;
+var ATIV_CHECKLIST_CONCLUIDO = &quot;15&quot;;&#xd;
+var ATIV_ENVIO_CARTA_RESCISAO = &quot;33&quot;;&#xd;
+var ATIV_NOTIFICAR_GESTOR = &quot;55&quot;;&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Grupos / E-mails&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+var GRUPO_EMAIL_RESCISAO = &quot;g_dp&quot;;&#xd;
+var GRUPO_EMAIL_CIPA = &quot;g_cipa&quot;;&#xd;
+var EMAIL_GESTOR = getStr(&quot;txt_gestor&quot;);&#xd;
+var EMAIL_ASO = &quot;aso@arcadis.com&quot;;&#xd;
+&#xd;
+var CAMPO_EMAIL_COPIA = &quot;txt_email_copia_aso&quot;;&#xd;
+&#xd;
+var EQUIPES_CHECKLIST = [&#xd;
+    {&#xd;
+        nome: &quot;Acervo Técnico&quot;,&#xd;
+        grupo: &quot;g_acervo_tecnico&quot;,&#xd;
+        flag: &quot;hd_email_checklist_acervo&quot;&#xd;
+    },&#xd;
+    {&#xd;
+        nome: &quot;Financeiro&quot;,&#xd;
+        grupo: &quot;g_financeiro&quot;,&#xd;
+        flag: &quot;hd_email_checklist_finan&quot;&#xd;
+    },&#xd;
+    {&#xd;
+        nome: &quot;T.I.&quot;,&#xd;
+        grupo: &quot;g_ti&quot;,&#xd;
+        flag: &quot;hd_email_checklist_ti&quot;&#xd;
+    },&#xd;
+    {&#xd;
+        nome: &quot;Telefonia&quot;,&#xd;
+        grupo: &quot;g_telefonia&quot;,&#xd;
+        flag: &quot;hd_email_checklist_telef&quot;&#xd;
+    },&#xd;
+    {&#xd;
+        nome: &quot;Administrativo&quot;,&#xd;
+        grupo: &quot;g_administrativo&quot;,&#xd;
+        flag: &quot;hd_email_checklist_administ&quot;&#xd;
+    }&#xd;
+];&#xd;
+&#xd;
+var LINK_APP_RESCISAO = &quot;https://arcadislogos187305.fluig.cloudtotvs.com.br/portal/p/1/pageworkflowview?app_ecm_workflowview_detailsProcessInstanceId={processId}&quot;;&#xd;
+&#xd;
+function createEmailList() {&#xd;
+    return new java.util.ArrayList();&#xd;
+}&#xd;
+&#xd;
+function addEmail(list, email) {&#xd;
+    if (email != null &amp;&amp; String(email).trim() != &quot;&quot;) {&#xd;
+        list.add(String(email).trim());&#xd;
+    }&#xd;
+}&#xd;
+&#xd;
+function addGroupEmails(targetList, groupCode) {&#xd;
+    if (!groupCode || String(groupCode).trim() == &quot;&quot;) return;&#xd;
+&#xd;
+    var groupEmails = RecipientsService.groupToEmails(groupCode);&#xd;
+&#xd;
+    for (var i = 0; i &lt; groupEmails.size(); i++) {&#xd;
+        targetList.add(groupEmails.get(i));&#xd;
+    }&#xd;
+}&#xd;
+&#xd;
+function getEmailsFromField(fieldName) {&#xd;
+    var value = getStr(fieldName);&#xd;
+    var emails = [];&#xd;
+&#xd;
+    if (value == &quot;&quot;) return emails;&#xd;
+&#xd;
+    var parts = value.split(/[;,]/);&#xd;
+&#xd;
+    for (var i = 0; i &lt; parts.length; i++) {&#xd;
+        var email = String(parts[i]).trim();&#xd;
+&#xd;
+        if (email != &quot;&quot;) {&#xd;
+            emails.push(email);&#xd;
+        }&#xd;
+    }&#xd;
+&#xd;
+    return emails;&#xd;
+}&#xd;
+&#xd;
+function getProcessLink() {&#xd;
+    var proc = &quot;&quot; + getValue(&quot;WKNumProces&quot;);&#xd;
+    var companyId = &quot;&quot; + getValue(&quot;WKCompany&quot;);&#xd;
+&#xd;
+    return LINK_APP_RESCISAO&#xd;
+        .replace(/\{processId\}/g, proc)&#xd;
+        .replace(/\{companyId\}/g, companyId);&#xd;
+}&#xd;
+&#xd;
+function getToday() {&#xd;
+    var d = new Date();&#xd;
+&#xd;
+    var yyyy = d.getFullYear();&#xd;
+    var mm = String(d.getMonth() + 1);&#xd;
+    var dd = String(d.getDate());&#xd;
+&#xd;
+    if (mm.length == 1) mm = &quot;0&quot; + mm;&#xd;
+    if (dd.length == 1) dd = &quot;0&quot; + dd;&#xd;
+&#xd;
+    return yyyy + &quot;-&quot; + mm + &quot;-&quot; + dd;&#xd;
+}&#xd;
+&#xd;
+function formatDateBR(value) {&#xd;
+    if (value == null) return &quot;&quot;;&#xd;
+&#xd;
+    var text = String(value).trim();&#xd;
+&#xd;
+    if (text == &quot;&quot;) return &quot;&quot;;&#xd;
+&#xd;
+    // Se já estiver no formato DD/MM/AAAA&#xd;
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(text)) {&#xd;
+        return text;&#xd;
+    }&#xd;
+&#xd;
+    // Se vier com hora: AAAA-MM-DDTHH:mm:ss ou AAAA-MM-DD HH:mm:ss&#xd;
+    if (text.indexOf(&quot;T&quot;) &gt; -1) {&#xd;
+        text = text.split(&quot;T&quot;)[0];&#xd;
+    }&#xd;
+&#xd;
+    if (text.indexOf(&quot; &quot;) &gt; -1) {&#xd;
+        text = text.split(&quot; &quot;)[0];&#xd;
+    }&#xd;
+&#xd;
+    // Formato AAAA-MM-DD&#xd;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {&#xd;
+        var parts = text.split(&quot;-&quot;);&#xd;
+        return parts[2] + &quot;/&quot; + parts[1] + &quot;/&quot; + parts[0];&#xd;
+    }&#xd;
+&#xd;
+    return text;&#xd;
+}&#xd;
+&#xd;
+function getDateStr(name) {&#xd;
+    var value = getStr(name);&#xd;
+&#xd;
+    if (value == &quot;&quot;) {&#xd;
+        return &quot;&quot;;&#xd;
+    }&#xd;
+&#xd;
+    return formatDateBR(value);&#xd;
+}&#xd;
+&#xd;
+function getTodayBR() {&#xd;
+    return formatDateBR(getToday());&#xd;
+}&#xd;
+&#xd;
+var RecipientsService = {&#xd;
+    groupToEmails: function (groupCode) {&#xd;
+        var t0 = _now();&#xd;
+        _info(&quot;RecipientsService.groupToEmails(&apos;&quot; + groupCode + &quot;&apos;) iniciando...&quot;);&#xd;
+&#xd;
+        var emails = new java.util.ArrayList();&#xd;
+&#xd;
+        try {&#xd;
+            var c = DatasetFactory.createConstraint(&#xd;
+                &quot;GRUPO&quot;,&#xd;
+                groupCode,&#xd;
+                groupCode,&#xd;
+                ConstraintType.MUST&#xd;
+            );&#xd;
+&#xd;
+            var ds = DatasetFactory.getDataset(&quot;dts_usuarios_grupo&quot;, null, [c], null);&#xd;
+            var rows = ds &amp;&amp; ds.rowsCount ? ds.rowsCount : 0;&#xd;
+&#xd;
+            _info(&quot;Dataset dts_usuarios_grupo rows=&quot; + rows);&#xd;
+&#xd;
+            if (rows &gt; 0) {&#xd;
+                for (var i = 0; i &lt; rows; i++) {&#xd;
+                    var e = ds.getValue(i, &quot;EMAIL&quot;);&#xd;
+&#xd;
+                    if (e != null &amp;&amp; String(e).trim() != &quot;&quot;) {&#xd;
+                        emails.add(String(e).trim());&#xd;
+                    }&#xd;
+                }&#xd;
+            }&#xd;
+        } catch (e) {&#xd;
+            _err(&quot;RecipientsService.groupToEmails falhou: &quot; + e);&#xd;
+        }&#xd;
+&#xd;
+        _info(&#xd;
+            &quot;RecipientsService.groupToEmails(&apos;&quot; +&#xd;
+            groupCode +&#xd;
+            &quot;&apos;) =&gt; &quot; +&#xd;
+            emails.size() +&#xd;
+            &quot; emails (&quot; +&#xd;
+            (_now() - t0) +&#xd;
+            &quot;ms)&quot;&#xd;
+        );&#xd;
+&#xd;
+        return emails;&#xd;
+    }&#xd;
+};&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Config SMTP&#xd;
+ * ======&#xd;
+ */&#xd;
+function getEmailConfig() {&#xd;
+    _info(&quot;getEmailConfig() lendo dts_frm_parametros...&quot;);&#xd;
+&#xd;
+    var t0 = _now();&#xd;
+&#xd;
+    // var constraints = [&#xd;
+    //     DatasetFactory.createConstraint(&quot;metadata#active&quot;, true, true, ConstraintType.MUST)&#xd;
+    // ];&#xd;
+&#xd;
+    // Ordena trazendo o mais recente primeiro&#xd;
+    // var sorting = [&#xd;
+    //     &quot;metadata#id;desc&quot;,&#xd;
+    //     &quot;metadata#version;desc&quot;&#xd;
+    // ];&#xd;
+&#xd;
+    var ds = DatasetFactory.getDataset(&#xd;
+        &quot;dts_frm_parametros&quot;,&#xd;
+        null,&#xd;
+        null,&#xd;
+        null&#xd;
+    );&#xd;
+&#xd;
+    if (!ds || ds.rowsCount == 0) {&#xd;
+        throw &quot;Dataset dts_frm_parametros vazio ou não encontrado&quot;;&#xd;
+    }&#xd;
+&#xd;
+    var cfg = {&#xd;
+        host: ds.getValue(0, &quot;txt_smtp_host&quot;),&#xd;
+        port: ds.getValue(0, &quot;txt_smtp_port&quot;),&#xd;
+        username: ds.getValue(0, &quot;txt_smtp_username&quot;),&#xd;
+        password: ds.getValue(0, &quot;txt_smtp_password&quot;),&#xd;
+        from: ds.getValue(0, &quot;txt_smtp_from&quot;)&#xd;
+    };&#xd;
+&#xd;
+    _info(&#xd;
+        &quot;getEmailConfig() ok (&quot; +&#xd;
+        (_now() - t0) +&#xd;
+        &quot;ms) host=&quot; +&#xd;
+        cfg.host +&#xd;
+        &quot; port=&quot; +&#xd;
+        cfg.port +&#xd;
+        &quot; from=&quot; +&#xd;
+        cfg.from&#xd;
+    );&#xd;
+&#xd;
+    return cfg;&#xd;
+}&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Mailer&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+var Mailer = (function () {&#xd;
+    var cfg;&#xd;
+&#xd;
+    try {&#xd;
+        cfg = getEmailConfig();&#xd;
+    } catch (e) {&#xd;
+        _err(&quot;Mailer init falhou: &quot; + e);&#xd;
+    }&#xd;
+&#xd;
+    return {&#xd;
+        sendHtml: function (toList, ccList, bccList, subject, html) {&#xd;
+            if (!cfg) {&#xd;
+                _err(&quot;Mailer.sendHtml abortado: cfg ausente&quot;);&#xd;
+                return;&#xd;
+            }&#xd;
+&#xd;
+            if (!toList || toList.size() == 0) {&#xd;
+                _err(&quot;Mailer.sendHtml abortado: nenhum destinatário informado&quot;);&#xd;
+                return;&#xd;
+            }&#xd;
+&#xd;
+            var t0 = _now();&#xd;
+&#xd;
+            _info(&#xd;
+                &quot;Mailer.sendHtml(to=&quot; +&#xd;
+                toList.size() +&#xd;
+                &quot;, cc=&quot; +&#xd;
+                (ccList ? ccList.length : 0) +&#xd;
+                &quot;, bcc=&quot; +&#xd;
+                (bccList ? bccList.length : 0) +&#xd;
+                &quot;) subject=&apos;&quot; +&#xd;
+                subject +&#xd;
+                &quot;&apos;&quot;&#xd;
+            );&#xd;
+&#xd;
+            var props = new java.util.Properties();&#xd;
+            props.put(&quot;mail.transport.protocol&quot;, &quot;smtp&quot;);&#xd;
+            props.put(&quot;mail.host&quot;, cfg.host);&#xd;
+            props.put(&quot;mail.smtp.auth&quot;, &quot;true&quot;);&#xd;
+            props.put(&quot;mail.smtp.port&quot;, cfg.port);&#xd;
+            props.put(&quot;mail.smtp.starttls.enable&quot;, &quot;true&quot;);&#xd;
+&#xd;
+            var session = javax.mail.Session.getInstance(props, null);&#xd;
+            var message = new javax.mail.internet.MimeMessage(session);&#xd;
+&#xd;
+            message.setFrom(new javax.mail.internet.InternetAddress(cfg.from));&#xd;
+&#xd;
+            for (var j = 0; j &lt; toList.size(); j++) {&#xd;
+                message.addRecipient(&#xd;
+                    javax.mail.Message.RecipientType.TO,&#xd;
+                    new javax.mail.internet.InternetAddress(toList.get(j))&#xd;
+                );&#xd;
+            }&#xd;
+&#xd;
+            if (ccList &amp;&amp; ccList.length) {&#xd;
+                for (var i = 0; i &lt; ccList.length; i++) {&#xd;
+                    message.addRecipient(&#xd;
+                        javax.mail.Message.RecipientType.CC,&#xd;
+                        new javax.mail.internet.InternetAddress(ccList[i])&#xd;
+                    );&#xd;
+                }&#xd;
+            }&#xd;
+&#xd;
+            if (bccList &amp;&amp; bccList.length) {&#xd;
+                for (var k = 0; k &lt; bccList.length; k++) {&#xd;
+                    message.addRecipient(&#xd;
+                        javax.mail.Message.RecipientType.BCC,&#xd;
+                        new javax.mail.internet.InternetAddress(bccList[k])&#xd;
+                    );&#xd;
+                }&#xd;
+            }&#xd;
+&#xd;
+            message.setSubject(subject);&#xd;
+&#xd;
+            var bodyPart = new javax.mail.internet.MimeBodyPart();&#xd;
+            bodyPart.setContent(html, &quot;text/html; charset=utf-8&quot;);&#xd;
+&#xd;
+            var mp = new javax.mail.internet.MimeMultipart(&quot;mixed&quot;);&#xd;
+            mp.addBodyPart(bodyPart);&#xd;
+&#xd;
+            message.setContent(mp);&#xd;
+&#xd;
+            var transport = session.getTransport(&quot;smtp&quot;);&#xd;
+&#xd;
+            try {&#xd;
+                transport.connect(cfg.host, cfg.username, cfg.password);&#xd;
+                transport.sendMessage(message, message.getAllRecipients());&#xd;
+&#xd;
+                _info(&quot;Mailer.sendHtml concluído (&quot; + (_now() - t0) + &quot;ms)&quot;);&#xd;
+            } catch (e) {&#xd;
+                _err(&quot;Mailer.sendHtml falhou: &quot; + e);&#xd;
+                throw e;&#xd;
+            } finally {&#xd;
+                try {&#xd;
+                    transport.close();&#xd;
+                } catch (e2) {}&#xd;
+            }&#xd;
+        }&#xd;
+    };&#xd;
+})();&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Base HTML&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+function montaBaseEmail(conteudo) {&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;div style=&quot;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#000;&quot;&gt;&apos;;&#xd;
+    html += &apos;&lt;div style=&quot;max-width:600px;margin:0 auto;padding:20px;&quot;&gt;&apos;;&#xd;
+    html += &apos;&lt;div style=&quot;border-top:2px solid #f47c3c;border-bottom:2px solid #f47c3c;text-align:center;padding:16px 0;margin-bottom:40px;&quot;&gt;&apos;;&#xd;
+    html += &apos;&lt;h1 style=&quot;font-size:48px;margin:0;color:#222;letter-spacing:1px;&quot;&gt;ARCADIS&lt;/h1&gt;&apos;;&#xd;
+    html += &apos;&lt;/div&gt;&apos;;&#xd;
+    html += conteudo;&#xd;
+    html += &apos;&lt;/div&gt;&apos;;&#xd;
+    html += &apos;&lt;/div&gt;&apos;;&#xd;
+&#xd;
+    return html;&#xd;
+}&#xd;
+&#xd;
+/**&#xd;
+ * ======&#xd;
+ *  Templates&#xd;
+ * ======&#xd;
+ */&#xd;
+&#xd;
+function montaEmailRescisao() {&#xd;
+    var solicitante = getStr(&quot;txt_dados_nome_solicit&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Uma nova solicitação de rescisão foi criada.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Solicitante: &apos; + solicitante + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Colaborador(a): &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;br&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Acesse o App de Rescisão de Contratos no link abaixo&lt;br&gt;para ver todos os detalhes.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para Acessar o Sistema&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailLogCipa() {&#xd;
+    var solicitante =getStr(&quot;txt_dados_nome_solicit&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+    var logBuscaCipa = getStr(&quot;log_busca_cipa&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Uma nova solicitação de rescisão foi criada.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Solicitante: &apos; + solicitante + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Colaborador(a): &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&apos; + logBuscaCipa + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailChecklistEquipe(nomeEquipe) {&#xd;
+    var solicitante =getStr(&quot;txt_dados_nome_solicit&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Uma nova solicitação de rescisão foi criada.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Solicitante: &apos; + solicitante + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Colaborador(a): &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;br&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Acesse o App de Rescisão de Contratos no link abaixo&lt;br&gt;&apos;;&#xd;
+    html += &apos;para ver todos os detalhes e preencher o checklist da&lt;br&gt;&apos;;&#xd;
+    html += &apos;Equipe do &apos; + nomeEquipe + &apos;.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para Acessar o Sistema&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailFinanceiroFinal() {&#xd;
+    var solicitante = getStr(&quot;txt_dados_nome_solicit&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+&#xd;
+    var possuiCartao = formatYesNo(&#xd;
+        getStr(&quot;rd_possui_cartao_corporativo&quot;)&#xd;
+    );&#xd;
+    var pendenciaCartao = formatYesNo(&#xd;
+        getStr(&quot;rd_possui_pendencia_cartao&quot;)&#xd;
+    );&#xd;
+    var pendenciaAdiantamento = formatYesNo(&#xd;
+        getStr(&quot;rd_possui_pendencia_adiantamento&quot;)&#xd;
+    );&#xd;
+&#xd;
+    var observacoes = getStr(&quot;txta_obs_financeiro&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;O checklist Financeiro desta solicitação foi finalizado.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Solicitante: &apos; + solicitante + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Colaborador(a): &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Possui Cartão Corporativo ? &apos; + possuiCartao + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Possui pendência no cartão ? &apos; + pendenciaCartao + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Possui pendência de adiantamento ? &apos; + pendenciaAdiantamento + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Observações: &apos; + observacoes + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para Acessar o Sistema&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailFormularioRescisao() {&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p style=&quot;text-align:center;font-weight:bold;text-decoration:underline;&quot;&gt;CHECKLIST CONCLUÍDO&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p style=&quot;text-align:center;font-weight:bold;&quot;&gt;PREENCHA O FORMULÁRIO DE RESCISÃO&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Acesse o app, entre em “Minhas solicitações” e clique em &lt;b&gt;Preencher formulário&lt;/b&gt;.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para Acessar o Sistema&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailCartaRescisao() {&#xd;
+    var solicitante =getStr(&quot;txt_dados_nome_solicit&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Uma solicitação foi enviada para geração da carta de rescisão.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Solicitante: &apos; + solicitante + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Colaborador(a): &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;br&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Acesse o App de Rescisão de Contratos no link abaixo&lt;br&gt;para ver todos os detalhes.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para Acessar o Sistema&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailNotificarGestor() {&#xd;
+    var gestor = getStr(&quot;txt_gestor&quot;);&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Rescisão de Contrato&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá, &apos; + gestor + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Até o momento, o colaborador(a) &apos; + colaborador + &apos; não fez a devolução do computador corporativo.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Contate-o &lt;b&gt;imediatamente&lt;/b&gt; para realizar sua entrega nas próximas 48 horas.&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function montaEmailFormularioASO() {&#xd;
+    var colaborador = getStr(&quot;txt_colaborador_selecionado&quot;);&#xd;
+    var cargo = getStr(&quot;txt_cargo_colaborador&quot;);&#xd;
+    var gestor = getStr(&quot;txt_gestor&quot;);&#xd;
+&#xd;
+    var dataExame = getDateStr(&quot;dt_preferencia_exame&quot;);&#xd;
+    var cidadeExame = getStr(&quot;txt_cidade_exame&quot;);&#xd;
+    var exameRac = getStr(&quot;txt_exame_rac&quot;);&#xd;
+    var centroCusto = getStr(&quot;txt_centro_custo_aso&quot;);&#xd;
+    var observacoes = getStr(&quot;txta_obs_aso&quot;);&#xd;
+&#xd;
+    var html = &quot;&quot;;&#xd;
+&#xd;
+    html += &apos;&lt;h2 style=&quot;color:#f47c3c;text-align:center;&quot;&gt;Solicitação de Agendamento de ASO&lt;/h2&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Olá,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Segue solicitação de agendamento de ASO demissional.&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    html += &apos;&lt;h3 style=&quot;color:#f47c3c;&quot;&gt;Dados do Colaborador&lt;/h3&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Colaborador(a):&lt;/b&gt; &apos; + colaborador + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Cargo:&lt;/b&gt; &apos; + cargo + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Gestor:&lt;/b&gt; &apos; + gestor + &apos;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    html += &apos;&lt;h3 style=&quot;color:#f47c3c;&quot;&gt;Dados do Exame&lt;/h3&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Tipo de exame:&lt;/b&gt; Demissional&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Data de preferência:&lt;/b&gt; &apos; + dataExame + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Cidade do exame:&lt;/b&gt; &apos; + cidadeExame + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Exame RAC:&lt;/b&gt; &apos; + exameRac + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Centro de Custo:&lt;/b&gt; &apos; + centroCusto + &apos;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Observações:&lt;/b&gt; &apos; + observacoes + &apos;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    html += &apos;&lt;br&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;a href=&quot;&apos; + getProcessLink() + &apos;&quot; style=&quot;color:#f47c3c;text-decoration:underline;&quot;&gt;Clique aqui para acessar a solicitação&lt;/a&gt;&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;Atenciosamente,&lt;/p&gt;&apos;;&#xd;
+    html += &apos;&lt;p&gt;&lt;b&gt;Time de Pessoas - Arcadis Brasil&lt;/b&gt;&lt;/p&gt;&apos;;&#xd;
+&#xd;
+    return montaBaseEmail(html);&#xd;
+}&#xd;
+&#xd;
+function formatYesNo(value) {&#xd;
+    return value == &quot;sim&quot; ? &quot;Sim&quot; : &quot;Não&quot;;&#xd;
+}&#xd;
+&#xd;
+function afterTaskSave(colleagueId, nextSequenceId, userList) {&#xd;
+    var TALL = _now();&#xd;
+&#xd;
+    _info(&quot;afterTaskSave INICIO&quot;);&#xd;
+&#xd;
+    try {&#xd;
+        var currState = &quot;&quot; + getValue(&quot;WKNumState&quot;);&#xd;
+        var nextState = &quot;&quot; + (nextSequenceId || getValue(&quot;WKNextState&quot;));&#xd;
+        var proc = &quot;&quot; + getValue(&quot;WKNumProces&quot;);&#xd;
+&#xd;
+        _info(&quot;Contexto proc=&quot; + proc + &quot; currState=&quot; + currState + &quot; nextState=&quot; + nextState);&#xd;
+&#xd;
+        var assunto = &quot;Rescisão de Contrato - Solicitação &quot; + proc;&#xd;
+&#xd;
+        /**&#xd;
+         * Atividades 0, 1 ou 4&#xd;
+         * Envia para DP Rescisão e SSO/CIPA&#xd;
+         */&#xd;
+        if (&#xd;
+            currState == ATIV_INICIO_0 ||&#xd;
+            currState == ATIV_INICIO_1 ||&#xd;
+            currState == ATIV_INICIO_4&#xd;
+        ) {&#xd;
+            _info(&quot;Atividade inicial detectada. Enviando e-mails para Rescisão e CIPA.&quot;);&#xd;
+&#xd;
+            if (getStr(&quot;hd_email_rescisao_princ&quot;) != &quot;ENVIADO&quot;) {&#xd;
+                var toRescisao = RecipientsService.groupToEmails(GRUPO_EMAIL_RESCISAO);&#xd;
+&#xd;
+                Mailer.sendHtml(&#xd;
+                    toRescisao,&#xd;
+                    [],&#xd;
+                    [],&#xd;
+                    assunto,&#xd;
+                    montaEmailRescisao()&#xd;
+                );&#xd;
+&#xd;
+                hAPI.setCardValue(&quot;hd_email_rescisao_princ&quot;, &quot;ENVIADO&quot;);&#xd;
+            } else {&#xd;
+                _info(&quot;E-mail de rescisão já enviado. Ignorando.&quot;);&#xd;
+            }&#xd;
+&#xd;
+            if (getStr(&quot;hd_email_rescisao_cipa&quot;) != &quot;ENVIADO&quot;) {&#xd;
+                var toCipa = RecipientsService.groupToEmails(GRUPO_EMAIL_CIPA);&#xd;
+&#xd;
+                Mailer.sendHtml(&#xd;
+                    toCipa,&#xd;
+                    [],&#xd;
+                    [],&#xd;
+                    assunto,&#xd;
+                    montaEmailLogCipa()&#xd;
+                );&#xd;
+&#xd;
+                hAPI.setCardValue(&quot;hd_email_rescisao_cipa&quot;, &quot;ENVIADO&quot;);&#xd;
+            } else {&#xd;
+                _info(&quot;E-mail CIPA já enviado. Ignorando.&quot;);&#xd;
+            }&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        /**&#xd;
+         * Atividade 5&#xd;
+         * Envia 5 e-mails, um para cada equipe&#xd;
+         */&#xd;
+        if (currState == ATIV_ENVIO_CHECKLIST) {&#xd;
+            _info(&quot;Atividade 5 detectada. Enviando e-mails de checklist.&quot;);&#xd;
+&#xd;
+            for (var i = 0; i &lt; EQUIPES_CHECKLIST.length; i++) {&#xd;
+                var equipe = EQUIPES_CHECKLIST[i];&#xd;
+&#xd;
+                if (getStr(equipe.flag) == &quot;ENVIADO&quot;) {&#xd;
+                    _info(&quot;Checklist &quot; + equipe.nome + &quot; já enviado. Ignorando.&quot;);&#xd;
+                    continue;&#xd;
+                }&#xd;
+&#xd;
+                var toEquipe = RecipientsService.groupToEmails(equipe.grupo);&#xd;
+                var assuntoEquipe = &quot;Rescisão de Contrato - Checklist &quot; + equipe.nome + &quot; - Solicitação &quot; + proc;&#xd;
+&#xd;
+                Mailer.sendHtml(&#xd;
+                    toEquipe,&#xd;
+                    [],&#xd;
+                    [],&#xd;
+                    assuntoEquipe,&#xd;
+                    montaEmailChecklistEquipe(equipe.nome)&#xd;
+                );&#xd;
+&#xd;
+                hAPI.setCardValue(equipe.flag, &quot;ENVIADO&quot;);&#xd;
+&#xd;
+                _info(&quot;E-mail checklist &quot; + equipe.nome + &quot; enviado.&quot;);&#xd;
+            }&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        /**&#xd;
+         * Atividade 15&#xd;
+         * Envia para DP Rescisão, Gestor, ASO e cópias informadas&#xd;
+         */&#xd;
+        if (currState == ATIV_FORMULARIO_RESCISAO) {&#xd;
+            _info(&quot;Atividade 15 detectada. Enviando e-mail do formulário de ASO.&quot;);&#xd;
+&#xd;
+            if (getStr(&quot;hd_email_aso_formulario&quot;) == &quot;ENVIADO&quot;) {&#xd;
+                _info(&quot;E-mail do formulário ASO já enviado. Ignorando.&quot;);&#xd;
+                return;&#xd;
+            }&#xd;
+&#xd;
+            var toASO = createEmailList();&#xd;
+&#xd;
+            addGroupEmails(toASO, GRUPO_EMAIL_RESCISAO);&#xd;
+            addEmail(toASO, EMAIL_GESTOR);&#xd;
+            addEmail(toASO, EMAIL_ASO);&#xd;
+&#xd;
+            var emailsCopiaASO = getEmailsFromField(CAMPO_EMAIL_COPIA);&#xd;
+&#xd;
+            var assuntoASO =&#xd;
+                &quot;Rescisão de Contrato - Agendamento ASO - Solicitação &quot; + proc;&#xd;
+&#xd;
+            Mailer.sendHtml(&#xd;
+                toASO,&#xd;
+                emailsCopiaASO,&#xd;
+                [],&#xd;
+                assuntoASO,&#xd;
+                montaEmailFormularioASO()&#xd;
+            );&#xd;
+&#xd;
+            hAPI.setCardValue(&quot;hd_email_aso_formulario&quot;, &quot;ENVIADO&quot;);&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        /**&#xd;
+         * Quando último checklist for concluído&#xd;
+         * Atividade ainda não informada&#xd;
+         */&#xd;
+        if (ATIV_CHECKLIST_CONCLUIDO != &quot;&quot; &amp;&amp; currState == ATIV_CHECKLIST_CONCLUIDO) {&#xd;
+            if (getStr(&quot;hd_email_formulario_resc&quot;) == &quot;ENVIADO&quot;) {&#xd;
+                return;&#xd;
+            }&#xd;
+&#xd;
+            var toFormulario = RecipientsService.groupToEmails(GRUPO_EMAIL_RESCISAO);&#xd;
+            var assuntoFormulario = &quot;Rescisão de Contrato - Checklist concluído - Solicitação &quot; + proc;&#xd;
+&#xd;
+            Mailer.sendHtml(&#xd;
+                toFormulario,&#xd;
+                [],&#xd;
+                [],&#xd;
+                assuntoFormulario,&#xd;
+                montaEmailFormularioRescisao()&#xd;
+            );&#xd;
+&#xd;
+            hAPI.setCardValue(&quot;hd_email_formulario_resc&quot;, &quot;ENVIADO&quot;);&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        /**&#xd;
+         * Ao clicar no botão enviar para geração da carta&#xd;
+         * Atividade ainda não informada&#xd;
+         */&#xd;
+        if (ATIV_ENVIO_CARTA_RESCISAO != &quot;&quot; &amp;&amp; currState == ATIV_ENVIO_CARTA_RESCISAO) {&#xd;
+            if (getStr(&quot;hd_email_carta_rescisao&quot;) == &quot;ENVIADO&quot;) {&#xd;
+                return;&#xd;
+            }&#xd;
+&#xd;
+            var toCarta = RecipientsService.groupToEmails(GRUPO_EMAIL_RESCISAO);&#xd;
+&#xd;
+            Mailer.sendHtml(&#xd;
+                toCarta,&#xd;
+                [],&#xd;
+                [],&#xd;
+                &quot;Rescisão de Contrato - Geração da carta - Solicitação &quot; + proc,&#xd;
+                montaEmailCartaRescisao()&#xd;
+            );&#xd;
+&#xd;
+            hAPI.setCardValue(&quot;hd_email_carta_rescisao&quot;, &quot;ENVIADO&quot;);&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        /**&#xd;
+         * Botão Notificar Gestor&#xd;
+         * Atividade ainda não informada&#xd;
+         */&#xd;
+        if (currState == ATIV_NOTIFICAR_GESTOR &amp;&amp; getStr(&quot;hd_acao_devolucao&quot;) == &quot;NOTIFICAR_GESTOR&quot;) {&#xd;
+            var toGestor = createEmailList();&#xd;
+&#xd;
+            addEmail(toGestor, EMAIL_GESTOR);&#xd;
+&#xd;
+            Mailer.sendHtml(&#xd;
+                toGestor,&#xd;
+                [],&#xd;
+                [],&#xd;
+                &quot;Rescisão de Contrato - Devolução de equipamento - Solicitação &quot; + proc,&#xd;
+                montaEmailNotificarGestor()&#xd;
+            );&#xd;
+&#xd;
+            hAPI.setCardValue(&quot;hd_email_notificar_gestor&quot;, &quot;ENVIADO&quot;);&#xd;
+            hAPI.setCardValue(&quot;dt_ultima_notificacao_gestor&quot;, getTodayBR());&#xd;
+&#xd;
+            return;&#xd;
+        }&#xd;
+&#xd;
+        _info(&quot;Nenhuma regra de e-mail configurada para atividade &quot; + currState);&#xd;
+&#xd;
+    } catch (e) {&#xd;
+        _err(&quot;afterTaskSave catch: &quot; + e);&#xd;
+    }&#xd;
+&#xd;
+    _info(&quot;afterTaskSave FIM (&quot; + (_now() - TALL) + &quot;ms)&quot;);&#xd;
+}</eventDescription>
+    </WorkflowProcessEvent>
+  </list>
+  <list/>
+  <list>
+    <SwimLane>
+      <color>FFFFFF</color>
+      <height>571</height>
+      <width>1881</width>
+      <positionX>10</positionX>
+      <positionY>10</positionY>
+      <stateName>App de Desligamento</stateName>
+      <type>1</type>
+      <parentSequence>0</parentSequence>
+      <swimLanePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>1</sequence>
+      </swimLanePK>
+    </SwimLane>
+    <SwimLane>
+      <color>FFFFFF</color>
+      <height>571</height>
+      <width>1851</width>
+      <positionX>40</positionX>
+      <positionY>10</positionY>
+      <stateName></stateName>
+      <type>2</type>
+      <parentSequence>1</parentSequence>
+      <swimLanePK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>1</version>
+        <sequence>2</sequence>
+      </swimLanePK>
+    </SwimLane>
+  </list>
+  <list/>
+  <list/>
+  <list>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>10</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>350</positionX>
+      <positionY>192</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>14</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>350</positionX>
+      <positionY>424</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>17</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>609</positionX>
+      <positionY>192</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>18</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>609</positionX>
+      <positionY>424</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>31</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1730</positionX>
+      <positionY>424</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>38</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1170</positionX>
+      <positionY>425</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>42</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>350</positionX>
+      <positionY>72</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>44</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>350</positionX>
+      <positionY>512</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>45</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>609</positionX>
+      <positionY>72</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>46</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>609</positionX>
+      <positionY>512</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>56</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1269</positionX>
+      <positionY>191</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>58</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1270</positionX>
+      <positionY>425</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>59</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1470</positionX>
+      <positionY>191</positionY>
+    </ProcessLinkBend>
+    <ProcessLinkBend>
+      <processLinkBendPK>
+        <companyId>1</companyId>
+        <processId>wkf_app_desligamento</processId>
+        <version>48</version>
+        <linkSequence>60</linkSequence>
+        <bendSequence>1</bendSequence>
+      </processLinkBendPK>
+      <positionX>1469</positionX>
+      <positionY>424</positionY>
+    </ProcessLinkBend>
+  </list>
+  <list/>
+  <list/>
+  <list/>
+  <list>
+    <ProcessStateService>
+      <companyId>1</companyId>
+      <processId>wkf_app_desligamento</processId>
+      <version>1</version>
+      <sequence>23</sequence>
+      <attempts>0</attempts>
+      <sucessFullMessage>Integração executada com sucesso</sucessFullMessage>
+      <serviceName></serviceName>
+      <frequency>1</frequency>
+      <frequencyType>0</frequencyType>
+    </ProcessStateService>
+    <ProcessStateService>
+      <companyId>1</companyId>
+      <processId>wkf_app_desligamento</processId>
+      <version>1</version>
+      <sequence>33</sequence>
+      <attempts>0</attempts>
+      <sucessFullMessage>Integração executada com sucesso</sucessFullMessage>
+      <serviceName></serviceName>
+      <frequency>1</frequency>
+      <frequencyType>0</frequencyType>
+    </ProcessStateService>
+  </list>
+  <list/>
+  <list/>
+  <list/>
+  <list/>
+</list>

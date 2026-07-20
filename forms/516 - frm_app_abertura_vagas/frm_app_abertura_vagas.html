@@ -1,0 +1,2446 @@
+<html>
+
+<head>
+	<link type="text/css" rel="stylesheet" href="/style-guide/css/fluig-style-guide.min.css" />
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/mustache/mustache-min.js"></script>
+	<script type="text/javascript" src="/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+	<script type="text/javascript" src="/webdesk/vcXMLRPC.js"></script>
+	<link type="text/css" rel="stylesheet" href="css_app_abertura_vagas.css" />
+	<link rel="stylesheet" type="text/css" href="/style-guide/css/fluig-style-guide-filter.min.css" />
+	<script src="/style-guide/js/fluig-style-guide-filter.min.js"></script>
+</head>
+
+<body>
+	<div class="fluig-style-guide">
+		<form name="form" role="form" id="form_vagas">
+			<!-- Hiddens -->
+			<input type="hidden" name="hd_wk_num_state" id="hd_wk_num_state" />
+			<input type="hidden" name="hd_wk_next_state" id="hd_wk_next_state" />
+			<input type="hidden" name="hd_created_via" id="hd_created_via" />
+			<input type="hidden" name="hd_created_by" id="hd_created_by" />
+			<input type="hidden" name="hd_integration_user" id="hd_integration_user" />
+			<input type="hidden" name="hd_mat_gestor" id="hd_mat_gestor" />
+			<input type="hidden" name="hd_email_gestor" id="hd_email_gestor" />
+			<input type="hidden" name="hd_cod_ccusto" id="hd_cod_ccusto" />
+			<input type="hidden" name="hd_cod_secao" id="hd_cod_secao" />
+			<input type="hidden" name="hd_cod_cargo" id="hd_cod_cargo" />
+			<input type="hidden" name="hd_status_vaga" id="hd_status_vaga" />
+			<input type="hidden" name="hd_payload_vaga" id="hd_payload_vaga" />
+			<input type="hidden" name="hd_engenharia" id="hd_engenharia" />
+			<input type="hidden" name="hd_aprov_process_selet" id="hd_aprov_process_selet" />
+			<input type="hidden" name="hd_email_eng_gateway" id="hd_email_eng_gateway" />
+			<input type="hidden" name="hd_email_gestor_abertura" id="hd_email_gestor_abertura" />
+			<input type="hidden" name="hd_email_bul2" id="hd_email_bul2" />
+			<input type="hidden" name="hd_email_aprov_bul2" id="hd_email_aprov_bul2" />
+			<input type="hidden" name="hd_email_gp_diretoria" id="hd_email_gp_diretoria" />
+			<input type="hidden" name="hd_email_gp_ps" id="hd_email_gp_ps" />
+			<input type="hidden" name="hd_email_diretoria_ps" id="hd_email_diretoria_ps" />
+			<input type="hidden" name="hd_email_ti_equipamentos" id="hd_email_ti_equipamentos" />
+			<input type="hidden" name="hd_status_carta_proposta" id="hd_status_carta_proposta" />
+			<input type="hidden" name="hd_msg_carta_proposta" id="hd_msg_carta_proposta" />
+			<input type="hidden" name="hd_nome_arquivo_carta_proposta" id="hd_nome_arquivo_carta_proposta" />
+			<input type="hidden" name="hd_tipo_aprovacao_cargo" id="hd_tipo_aprovacao_cargo" />
+			<input type="hidden" name="hd_decisao_aceite_carta" id="hd_decisao_aceite_carta" />
+			<input type="hidden" name="hd_email_admissao_candidato" id="hd_email_admissao_candidato" />
+			<input type="hidden" name="hd_decisao_admissao" id="hd_decisao_admissao" />
+			<input type="hidden" name="hd_subacao_admissao" id="hd_subacao_admissao" />
+			<input type="hidden" name="hd_status_email_resu_admis" id="hd_status_email_resu_admis" />
+			<input type="hidden" name="hd_msg_email_resumo_admissao" id="hd_msg_email_resumo_admissao" />
+			<input type="hidden" name="hd_status_pdf_resumo_admissao" id="hd_status_pdf_resumo_admissao" />
+			<input type="hidden" name="hd_msg_pdf_resumo_admissao" id="hd_msg_pdf_resumo_admissao" />
+			<input type="hidden" name="hd_status_pedido_aso" id="hd_status_pedido_aso" />
+			<input type="hidden" name="hd_msg_pedido_aso" id="hd_msg_pedido_aso" />
+			<input type="hidden" name="hd_status_carta_bradesco" id="hd_status_carta_bradesco" />
+			<input type="hidden" name="hd_msg_carta_bradesco" id="hd_msg_carta_bradesco" />
+			<input type="hidden" name="hd_nome_arq_carta_bradesco" id="hd_nome_arq_carta_bradesco" />
+			<input type="hidden" name="hd_status_checklist_admissao" id="hd_status_checklist_admissao" />
+			<input type="hidden" name="hd_msg_checklist_admissao" id="hd_msg_checklist_admissao" />
+			<input type="hidden" name="hd_ped_compra_uniforme_epi" id="hd_ped_compra_uniforme_epi" />
+			<input type="hidden" name="hd_dt_ped_compra_uniforme_epi" id="hd_dt_ped_compra_uniforme_epi" />
+
+			<input type="hidden" name="hd_matricula_bul2" id="hd_matricula_bul2">
+
+			<div class="row page-header">
+				<div class="col-md-12 divTitulo">
+					<h1 class="titulo">
+						Solicitação de Abertura de Vagas e Processo Seletivo
+					</h1>
+					<img src="img/logo_arcadis.png" class="logo" alt="Logo Arcadis" />
+				</div>
+			</div>
+
+			<!-- Dados Gerais -->
+			<div class="panel-group" id="painelDadosGerais">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-info icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divDadosGerais">Nova Solicitação -
+							Dados Gerais</a>
+					</h4>
+				</div>
+				<div id="divDadosGerais" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4" id="gestor" style="display: none">
+								<label for="ztxt_gestor">Gestor</label>
+								<input type="zoom" id="ztxt_gestor" name="ztxt_gestor" class="form-control" data-zoom="
+										{
+											'displayKey':'txt_gestor', 
+											'datasetId':'dts_getDelegacoesVagas', 
+											'fields':[
+												{
+													'field':'txt_gestor', 
+													'label':'Gestor'
+												}
+											]
+										}" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_solicitante">Solicitante</label>
+								<input type="text" class="form-control" name="txt_solicitante" id="txt_solicitante"
+									readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="ztxt_centro_custo">Centro de Custo</label>
+								<!-- <input type="zoom" class="form-control" name="ztxt_centro_custo" id="ztxt_centro_custo"
+									data-zoom="{'displayKey':'txt_cc','datasetId':'dts_getCadCentrosCustoVagas','fields':[{'field':'hd_cod_cc','label':'Código'},{'field':'txt_cc','label':'Centro de Custo'}]}" /> -->
+
+								<input class="form-control" id="ztxt_centro_custo" type="text"
+									name="ztxt_centro_custo" />
+							</div>
+							<div class="form-group col-md-4">
+								<label>Informações do Projeto</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_info_projeto" id="rd_proj_direto"
+											value="direto" />
+										Direto/Billable</label>
+									<label><input type="radio" name="rd_info_projeto" id="rd_proj_indireto"
+											value="indireto" onchange="setFormNoBilable()" />
+										Indireto/No Billable</label>
+								</div>
+								<input type="text" class="form-control" name="txt_projeto_alocacao"
+									id="txt_projeto_alocacao"
+									placeholder="Informe o projeto onde o colaborador será alocado" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="ztxt_divisao">Divisão</label>
+								<input type="zoom" class="form-control" name="ztxt_divisao" id="ztxt_divisao" data-zoom="{
+										'displayKey':'NOMEDIVISAO',
+										'datasetId':'dts_divisao_rm_vagas',
+										'fields':[
+											{
+												'field':'IDDIVISAO',
+												'label':'ID'
+											},
+											{
+												'field':'NOMEDIVISAO',
+												'label':'Nome'
+											}
+										]
+									}" />
+								<input type="hidden" name="hd_cod_divisao" id="hd_cod_divisao" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="ztxt_bul1">BUL1</label>
+								<input type="zoom" class="form-control" name="ztxt_bul1" id="ztxt_bul1" data-zoom="{
+										'displayKey':'NOMEBUL1',
+										'datasetId':'dts_bul1_vagas',
+										'fields':[
+											{
+												'field':'IDBUL1',
+												'label':'ID'
+											},
+											{
+												'field':'NOMEBUL1',
+												'label':'Nome'
+											},
+											{'field':'CODPESRESBUL1','label':'', 'visible': 'false'},
+											{'field':'Responsavel','label':'', 'visible': 'false'},
+											{'field':'EmailResponsavel','label':'', 'visible': 'false'}
+										]
+									}" />
+								<input type="hidden" name="hd_cod_bul1" id="hd_cod_bul1" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="ztxt_bul2">BUL2</label>
+								<input type="zoom" class="form-control" name="ztxt_bul2" id="ztxt_bul2" data-zoom="{
+										'displayKey':'NOMEBUL2',
+										'datasetId':'dts_bul2_vagas',
+										'fields':[
+											{
+												'field':'IDBUL2',
+												'label':'ID'
+											},
+											{
+												'field':'NOMEBUL2',
+												'label':'Nome'
+											},
+											{'field':'CODPESRESBUL2','label':'', 'visible': 'false'},
+											{'field':'Responsavel','label':'', 'visible': 'false'},
+											{'field':'EmailResponsavel','label':'', 'visible': 'false'}
+										]
+									}" />
+								<input type="hidden" name="hd_cod_bul2" id="hd_cod_bul2" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_resp_aprov_bul2">Responsável pela Aprovação (BUL2)</label>
+								<input type="text" class="form-control" name="txt_resp_aprov_bul2"
+									id="txt_resp_aprov_bul2" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="ztxt_secao">Seção</label>
+								<input type="zoom" class="form-control" name="ztxt_secao" id="ztxt_secao" data-zoom="{
+										'displayKey':'NOME_SECAO',
+										'datasetId':'dts_secao_rm_vagas',
+										'fields':[
+											{
+												'field':'NOME_SECAO',
+												'label':'Seção'
+											},
+											{'field':'CODCOLIGADA','label':'', 'visible': 'false'},
+											{'field':'CODIGO','label':'', 'visible': 'false'},
+											{'field':'CGC','label':'', 'visible': 'false'},
+											{'field':'RUA','label':'', 'visible': 'false'},
+											{'field':'CIDADE','label':'', 'visible': 'false'},
+											{'field':'ESTADO','label':'', 'visible': 'false'},
+											{'field':'BAIRRO','label':'', 'visible': 'false'},
+											{'field':'COMPLEMENTO','label':'', 'visible': 'false'},
+											{'field':'CEP','label':'', 'visible': 'false'},
+											{'field':'NUMERO','label':'', 'visible': 'false'},
+											{'field':'STATUS','label':'', 'visible': 'false'}
+										]
+									}" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_endereco">Endereço</label>
+								<input type="text" class="form-control" name="txt_endereco" id="txt_endereco"
+									readonly />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_complemento">Complemento</label><input type="text" class="form-control"
+									name="txt_complemento" id="txt_complemento" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_bairro">Bairro</label><input type="text" class="form-control"
+									name="txt_bairro" id="txt_bairro" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_cidade">Cidade</label><input type="text" class="form-control"
+									name="txt_cidade" id="txt_cidade" readonly />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_estado">Estado</label><input type="text" class="form-control"
+									name="txt_estado" id="txt_estado" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_cep">CEP</label><input type="text" class="form-control" name="txt_cep"
+									id="txt_cep" readonly />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Dados da Vaga -->
+			<div class="panel-group" id="painelDadosVaga">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divDadosVaga">Nova Solicitação - Dados
+							da Vaga</a>
+					</h4>
+				</div>
+				<div id="divDadosVaga" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="sl_exame_rac">Exame RAC</label><select class="form-control"
+									name="sl_exame_rac" id="sl_exame_rac">
+									<option value="">Selecione</option>
+									<option value="RAC 1">RAC 1 - TRABALHOS EM ALTURA</option>
+									<option value="RAC 2">RAC 2 - VEÍCULOS AUTOMOTORES</option>
+									<option value="RAC 3">RAC 3 - EQUIPAMENTOS MÓVEIS</option>
+									<option value="RAC 4">
+										RAC 4 - BLOQUEIO E ETIQUETAGEM
+									</option>
+									<option value="RAC 5">RAC 5 - IÇAMENTO DE CARGAS</option>
+									<option value="RAC 6">RAC 6 - ESPAÇO CONFINADO</option>
+									<option value="RAC 7">RAC 7 - PROTEÇÃO DE MÁQUINAS</option>
+									<option value="RAC 8">RAC 8 - ESTABILIZAÇÃO DE SOLO</option>
+									<option value="RAC 9">RAC 9 - EXPLOSIVOS</option>
+									<option value="RAC 10">
+										RAC 10 - TRABALHOS EM ELETRICIDADE
+									</option>
+									<option value="RAC 11">RAC 11 - METAL LÍQUIDO</option>
+								</select>
+							</div>
+							<div class="form-group col-md-4">
+								<label>Tipo de Local de Trabalho</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_local_trab" id="rd_local_esc"
+											value="escritorio" />
+										Escritório</label><label><input type="radio" name="rd_local_trab"
+											id="rd_local_campo" value="campo" />
+										Campo</label><label><input type="radio" name="rd_local_trab" id="rd_local_ambos"
+											value="ambos" />
+										Campo e Escritório</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="ztxt_cargo_prop">Cargo Proposto</label>
+								<input type="zoom" class="form-control" id="ztxt_cargo_prop" name="ztxt_cargo_prop"
+									data-zoom="{
+									'datasetId':'dts_cargos_vagas',
+									'displayKey':'CARGO',
+									'maximumSelectionLength':'1',
+									'placeholder':'Selecione o Cargo',
+									'fields':[
+										{
+											'field':'CARGO',
+											'label':'Cargo',
+											'standard':'true'
+										},
+										{'field':'CODIGO','label':'', 'visible':'false'},
+										{'field':'NOME','label':'', 'visible':'false'},
+										{'field':'ENGENHARIA','label':'', 'visible':'false'}
+									]
+								}" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Será um(a) condutor(a) de veículo pela Arcadis?</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_condutor" id="rd_condutor_sim" value="sim" />
+										Sim</label><label><input type="radio" name="rd_condutor" id="rd_condutor_nao"
+											value="nao" />
+										Não</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_salario_prop">Salário Proposto</label>
+								<input type="text" class="form-control" onchange="setSalarial(this.value)"
+									name="txt_salario_prop" id="txt_salario_prop" mask="#00.000.000.000.000,00" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="sl_adicional">Adicional</label><select class="form-control"
+									name="sl_adicional" id="sl_adicional">
+									<option value="nenhum">Nenhum</option>
+									<option value="periculosidade">Periculosidade</option>
+									<option value="insalubridade">Insalubridade</option>
+									<option value="outros">Outros</option>
+								</select>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Regime de Contratação</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_regime_contrat" id="rd_reg_clt" value="clt" />
+										CLT</label><label><input type="radio" name="rd_regime_contrat"
+											id="rd_reg_aprendiz" value="aprendiz" />
+										Jovem Aprendiz</label><label><input type="radio" name="rd_regime_contrat"
+											id="rd_reg_estagio" value="estagio" />
+										Estagiário</label>
+								</div>
+							</div>
+							<div class="form-group col-md-2">
+								<label for="txt_prazo_contrato">Prazo do Contrato</label><input type="text"
+									class="form-control" name="txt_prazo_contrato" id="txt_prazo_contrato"
+									placeholder="Experiência" />
+							</div>
+							<div class="form-group col-md-2">
+								<label for="txt_jornada">Jornada em Horas</label><input type="text"
+									class="form-control" name="txt_jornada" id="txt_jornada"
+									placeholder="200.00" mask="#000.00" />
+							</div>
+							<div class="form-group col-md-4">
+								<label>Horário</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_horario" id="rd_hor_adm" value="administrativo"
+											onchange="selectedTypeClock(this.value)" />
+										Administrativo</label><label><input type="radio" name="rd_horario"
+											id="rd_hor_outros" value="outros"
+											onchange="selectedTypeClock(this.value)" />
+										Outros</label>
+								</div>
+
+								<div id="horário-proposto">
+									<input type="text" class="form-control" name="txt_horario_desc"
+										id="txt_horario_desc" value="SEG A SEX 08:00 AS 12:00 E DAS 13:30 as 17:30"
+										readonly />
+								</div>
+
+								<div id="zoom-horarios" style="display: none">
+									<div class="col-md-12">
+										<div class="form-group">
+											<input type="zoom" class="form-control" id="ztxt_outros_horarios"
+												name="ztxt_outros_horarios" data-zoom="{
+												'datasetId':'dts_horarios_vagas',
+												'displayKey':'DESCRICAO',
+												'maximumSelectionLength':'1',
+												'placeholder':'Selecione o horário',
+												'fields':[
+													{
+														'field':'DESCRICAO',
+														'label':'Horário',
+														'standard':'true'
+													},
+													{'field': 'CODIGO', 'visible': 'false', 'label': ''}
+												]
+											}" />
+											<input type="hidden" name="hd_cod_horario" id="hd_cod_horario" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="sl_regime_trab">Regime de Trabalho</label>
+								<select class="form-control" name="sl_regime_trab" id="sl_regime_trab">
+									<option value="">Selecione</option>
+									<option value="home_office">
+										100% Home Office - todos os dias Home Office
+									</option>
+									<option value="tres_dias_home">
+										Home Office Preponderante - 3 dias Home Office/semana
+									</option>
+									<option value="quatro_dias_home">
+										Home Office Preponderante - 4 dias Home Office/semana
+									</option>
+									<option value="tres_dias_presencial">
+										Presencial Preponderante - 3 dias Presencial/semana
+									</option>
+									<option value="quatro_dias_presencial">
+										Presencial Preponderante - 4 dias Presencial/semana
+									</option>
+									<option value="presencial">
+										100% Presencial - todos os dias Presencial
+									</option>
+								</select>
+								<textarea class="form-control" name="txta_regime_trab" id="txta_regime_trab" rows="3"
+									style="margin-top: 10px"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txta_just_regime">Justificativa Regime de Trabalho</label><textarea
+									class="form-control" name="txta_just_regime" id="txta_just_regime" rows="4"
+									placeholder="Para contratações do regime de trabalho 100% home office é necessário informar a justificativa para aprovação da Gestão de Pessoas"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label>Motivo da Contratação</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_motivo_contrat" id="rd_mot_aumento"
+											value="aumento_quadro" />
+										Aumento de Quadro</label><label><input type="radio" name="rd_motivo_contrat"
+											id="rd_mot_subst" value="substituicao" />
+										Substituição</label>
+								</div>
+								<input type="text" class="form-control" name="txt_prof_subst" id="txt_prof_subst"
+									placeholder="Nome do profissional que será substituído" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txta_just_pt">Justificativa da Solicitação em Português</label><textarea
+									class="form-control" name="txta_just_pt" id="txta_just_pt" rows="4"></textarea>
+							</div>
+							<div class="form-group col-md-6">
+								<label for="txta_just_en">Justificativa da Solicitação em Inglês</label><textarea
+									class="form-control" name="txta_just_en" id="txta_just_en" rows="4"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Dados Adicionais -->
+			<div class="panel-group" id="painelDadosAdicionais">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divDadosAdicionais">Nova Solicitação -
+							Dados Adicionais</a>
+					</h4>
+				</div>
+				<div id="divDadosAdicionais" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Refeição no Local</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_refeicao_local" id="rd_refeicao_sim"
+											value="sim" />
+										Sim</label><label><input type="radio" name="rd_refeicao_local"
+											id="rd_refeicao_nao" value="nao" />
+										Não</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>Condições da Vaga</label>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_cond_outros" id="chk_cond_outros"
+											value="outros" />
+										Outros</label>
+								</div>
+								<input type="text" class="form-control" name="txt_cond_vaga_just"
+									id="txt_cond_vaga_just" placeholder="Condição da Vaga Justificativa" />
+							</div>
+							<div class="form-group col-md-4">
+								<div class="alert alert-info" style="display: none">
+									Ao sinalizar sim, entendemos que o colaborador poderá
+									acessar o email corporativo e concluir os treinamentos
+									online obrigatórios.
+								</div>
+								<label>O colaborador terá acesso à e-mail e internet da
+									empresa?</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_acesso_email_net" id="rd_acesso_email_net_sim"
+											value="sim" />
+										Sim</label><label><input type="radio" name="rd_acesso_email_net"
+											id="rd_acesso_email_net_nao" value="nao" />
+										Não</label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Deseja concluir esta vaga apenas com a pessoa candidata
+									indicada?</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_cand_indicado" id="rd_cand_ind_sim"
+											value="sim" />
+										Sim</label><label><input type="radio" name="rd_cand_indicado"
+											id="rd_cand_ind_nao" value="nao" />
+										Não</label>
+								</div>
+							</div>
+							<div class="form-group col-md-8">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_disp_avaliacao" id="chk_disp_avaliacao"
+											value="sim" />
+										Dispenso as avaliações do time de pessoas neste processo
+										seletivo considerando que o candidato indicado está
+										aderente aos valores, às competências, habilidades e
+										atitudes prezados pela Arcadis.</label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txta_info_adic">Informações Adicionais</label><textarea class="form-control"
+									name="txta_info_adic" id="txta_info_adic" rows="5"></textarea>
+							</div>
+							<div class="form-group col-md-6">
+								<label for="txta_coment_anexos">Comentários dos Anexos</label><textarea
+									class="form-control" name="txta_coment_anexos" id="txta_coment_anexos"
+									rows="5"></textarea>
+							</div>
+							<div class="form-group col-md-4" style="display: none">
+								<label>Anexos</label>
+								<div class="alert alert-warning">
+									Os anexos devem ser incluídos pela aba de anexos do Fluig.
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Perfil do Candidato -->
+			<div class="panel-group" id="painelPerfilCandidato">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divPerfilCandidato">Nova Solicitação -
+							Perfil do Candidato</a>
+					</h4>
+				</div>
+				<div id="divPerfilCandidato" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<h4>Principais Responsabilidades</h4>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<textarea class="form-control" name="txta_resp_1" id="txta_resp_1" rows="3"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<textarea class="form-control" name="txta_resp_2" id="txta_resp_2" rows="3"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<textarea class="form-control" name="txta_resp_3" id="txta_resp_3" rows="3"></textarea>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<textarea class="form-control" name="txta_resp_4" id="txta_resp_4" rows="3"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<textarea class="form-control" name="txta_resp_5" id="txta_resp_5" rows="3"></textarea>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txta_exp_anterior">Experiência anterior</label><textarea
+									class="form-control" name="txta_exp_anterior" id="txta_exp_anterior"
+									rows="2"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_tempo_exp_ant">Tempo experiência anterior</label><input type="text"
+									class="form-control" name="txt_tempo_exp_ant" id="txt_tempo_exp_ant"
+									placeholder="Quanto tempo" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_grau_escolar">Grau de escolaridade</label><input type="text"
+									class="form-control" name="txt_grau_escolar" id="txt_grau_escolar" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_form_academica">Formação acadêmica necessária</label><input type="text"
+									class="form-control" name="txt_form_academica" id="txt_form_academica"
+									placeholder="Caso não seja necessário, preencher com N/A" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_nivel_ingles">Nível Inglês</label><input type="text"
+									class="form-control" name="txt_nivel_ingles" id="txt_nivel_ingles"
+									placeholder="Caso não seja necessário, preencher com N/A" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_nivel_espanhol">Nível Espanhol</label><input type="text"
+									class="form-control" name="txt_nivel_espanhol" id="txt_nivel_espanhol"
+									placeholder="Caso não seja necessário, preencher com N/A" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txta_softwares">Conhecimentos em softwares específicos</label><textarea
+									class="form-control" name="txta_softwares" id="txta_softwares" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txta_conhec_tec">Conhecimentos técnicos</label><textarea
+									class="form-control" name="txta_conhec_tec" id="txta_conhec_tec" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txta_cursos_comp">Cursos complementares</label><textarea
+									class="form-control" name="txta_cursos_comp" id="txta_cursos_comp" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txta_perfil_comp">Perfil comportamental</label><textarea
+									class="form-control" name="txta_perfil_comp" id="txta_perfil_comp" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txta_emp_concorr">Empresas concorrentes para a busca de
+									candidatos</label><textarea class="form-control" name="txta_emp_concorr"
+									id="txta_emp_concorr" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txta_desc_projeto">Breve descritivo do projeto/área de
+									atuação</label><textarea class="form-control" name="txta_desc_projeto"
+									id="txta_desc_projeto" rows="3"
+									placeholder="Caso não seja necessário, preencher com N/A"></textarea>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_regiao_atuacao">Região de atuação</label><input type="text"
+									class="form-control" name="txt_regiao_atuacao" id="txt_regiao_atuacao"
+									placeholder="Caso não seja necessário informar N/A" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_aceita_regiao">Aceita candidatos de outras regiões?</label><input
+									type="text" class="form-control" name="txt_aceita_regiao" id="txt_aceita_regiao"
+									placeholder="Caso não seja necessário informar N/A" />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_cond_especiais">Haverá condições especiais para
+									contratação?</label><input type="text" class="form-control"
+									name="txt_cond_especiais" id="txt_cond_especiais"
+									placeholder="Caso não seja necessário informar N/A" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_disp_viagens">É necessário disponibilidade para viagens?</label><input
+									type="text" class="form-control" name="txt_disp_viagens" id="txt_disp_viagens"
+									placeholder="Caso não seja necessário, preencher com N/A" />
+							</div>
+							<div class="form-group col-md-8">
+								<label>Classifique a prioridade (a ser validada)</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_prioridade" id="rd_prio_1" value="1" />
+										1 - Demandas emergenciais, projetos/áreas que requerem a
+										apresentação de profissionais em até 30 dias</label>
+								</div>
+								<div class="radio">
+									<label><input type="radio" name="rd_prioridade" id="rd_prio_2" value="2" />
+										2 - Demandas controladas, projetos/áreas que requerem a
+										apresentação de profissionais em até 60 dias</label>
+								</div>
+								<div class="radio">
+									<label><input type="radio" name="rd_prioridade" id="rd_prio_3" value="3" />
+										3 - Demandas de prospecção, projetos/áreas que requerem a
+										apresentação de profissionais em até 90 dias</label>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Avaliação de Competências e Requisitos -->
+			<div class="panel-group" id="painelCompetencias">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-check-circle icon-md"></i><a data-toggle="collapse"
+							data-parent="#accordion" href="#divCompetencias">Nova Solicitação - Avaliação de
+							Competências e Requisitos</a>
+					</h4>
+				</div>
+				<div id="divCompetencias" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info">
+							Indique abaixo quais competências e requisitos necessários para
+							esta função estão presentes no perfil da pessoa candidata
+							indicada. É necessária a identificação/preenchimento mínima(o)
+							de 70% das competências listadas e 100% dos Requisitos Gerais.
+						</div>
+						<h3>Competências Gerais - <span id="sp_perc_comp">0%</span></h3>
+						<div class="row">
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_gestao_equipe" id="chk_gestao_equipe" />
+										Gestão de Equipe</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_negociacao" id="chk_negociacao" />
+										Negociação</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_comunicacao" id="chk_comunicacao" />
+										Comunicação</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_organizacao" id="chk_organizacao" />
+										Organização</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_inovacao" id="chk_inovacao" />
+										Inovação</label>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_visao_estrat" id="chk_visao_estrat" />
+										Visão Estratégica</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_gestao_tecnica" id="chk_gestao_tecnica" />
+										Gestão Técnica</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_visao_sistem" id="chk_visao_sistem" />
+										Visão Sistêmica</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_senso_urgencia" id="chk_senso_urgencia" />
+										Senso Urgência</label>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_foco_result" id="chk_foco_result" />
+										Foco em Resultado</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_trab_equipe" id="chk_trab_equipe" />
+										Trabalho em Equipe</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_foco_solucao" id="chk_foco_solucao" />
+										Foco em Solução</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_pontualidade" id="chk_pontualidade" />
+										Pontualidade</label>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_foco_cliente" id="chk_foco_cliente" />
+										Foco no Cliente</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_planejamento" id="chk_planejamento" />
+										Planejamento</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_proatividade" id="chk_proatividade" />
+										Proatividade</label>
+								</div>
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_rel_interp" id="chk_rel_interp" />
+										Relacionamento Interpessoal</label>
+								</div>
+							</div>
+						</div>
+						<h3>Requisitos Gerais - <span id="sp_perc_req">0%</span></h3>
+						<div class="row">
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_form_acad_req" id="chk_form_acad_req" />
+										Formação Acadêmica</label>
+								</div>
+							</div>
+							<div class="col-md-3">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_exp_especifica" id="chk_exp_especifica" />
+										Experiência Específica</label>
+								</div>
+							</div>
+							<div class="col-md-4">
+								<div class="checkbox">
+									<label><input type="checkbox" name="chk_conh_tec_req" id="chk_conh_tec_req" />
+										Conhecimentos Técnicos Necessários</label>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="txt_outros_req">Outros - Especificar</label><input type="text"
+									class="form-control" name="txt_outros_req" id="txt_outros_req" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Kits Admissionais -->
+			<div class="panel-group" id="painelKitsAdmissionais">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divKitsAdmissionais">Nova Solicitação
+							- Kits Admissionais</a>
+					</h4>
+				</div>
+
+				<div id="divKitsAdmissionais" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<!-- Recursos TI -->
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label>Recursos de T.I. (Computador)</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_computador" value="sim" />
+										Solicitar Computador</label>
+									<label><input type="radio" name="rd_computador" value="nao" />
+										Não preciso de computador</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-6">
+								<label>Recursos de T.I. (Celular)</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_celular" value="sim" />
+										Solicitar Celular</label>
+									<label><input type="radio" name="rd_celular" value="nao" /> Não
+										preciso de celular</label>
+								</div>
+							</div>
+						</div>
+
+						<!-- Kits -->
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Kit Tecnologia <span id="valor_tecnologia"></span>
+								</label>
+
+								<input type="zoom" class="form-control" id="lista_kit_tecnologia"
+									name="lista_kit_tecnologia" data-zoom="{
+											'datasetId':'dts_listaKit_vagas',
+											'displayKey':'NOME',
+											'maximumSelectionLength':'1',
+											'fields':[
+												{
+													'field':'NOME',
+													'label':'Kit'
+												},
+												{'field':'VALORUNITARIO', 'label': '', 'visible': 'false'}
+											]
+									}" />
+
+								<textarea class="form-control" rows="3" name="txt_kit_tecnologia_desc"
+									id="txt_kit_tecnologia_desc" style="margin-top: 10px"></textarea>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Kit Periféricos <span id="valor_periferico"></span></label>
+
+								<input type="zoom" class="form-control" id="lista_kit_perifericos"
+									name="lista_kit_perifericos" data-zoom="{
+											'datasetId':'dts_listaKit_vagas',
+											'displayKey':'NOME',
+											'maximumSelectionLength':'1',
+											'fields':[
+												{
+													'field':'NOME',
+													'label':'Kit'
+												},
+												{'field':'VALORUNITARIO', 'label': '', 'visible': 'false'}
+											]
+									}" />
+
+								<textarea class="form-control" rows="3" name="txt_kit_perifericos_desc"
+									id="txt_kit_perifericos_desc" style="margin-top: 10px"></textarea>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Kit Ergonomia <span id="valor_ergonomia"></span></label>
+
+								<input type="zoom" class="form-control" id="lista_kit_ergonomia"
+									name="lista_kit_ergonomia" data-zoom="{
+											'datasetId':'dts_listaKit_vagas',
+											'displayKey':'NOME',
+											'maximumSelectionLength':'1',
+											'fields':[
+												{
+													'field':'NOME',
+													'label':'Kit'
+												},
+												{'field':'VALORUNITARIO', 'label': '', 'visible': 'false'}
+											]
+									}" />
+								<textarea class="form-control" rows="3" name="txt_kit_ergonomia_desc"
+									id="txt_kit_ergonomia_desc" style="margin-top: 10px"></textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Kit Uniformes <span id="valor_uniforme"></span></label>
+
+								<input type="zoom" class="form-control" id="lista_kit_uniformes"
+									name="lista_kit_uniformes" data-zoom="{
+											'datasetId':'dts_listaKit_vagas',
+											'displayKey':'NOME',
+											'maximumSelectionLength':'1',
+											'fields':[
+												{
+													'field':'NOME',
+													'label':'Kit'
+												},
+												{'field':'VALORUNITARIO', 'label': '', 'visible': 'false'}
+											]
+									}" />
+
+								<textarea class="form-control" rows="3" name="txt_lista_kit_uniformes_desc"
+									id="txt_lista_kit_uniformes_desc" style="margin-top: 10px"></textarea>
+
+								<div class="alert alert-info fs-display-none" style="margin-top: 10px"
+									style="display: none">
+									O valor exibido deste kit é o valor médio. Na fase de
+									admissão serão definidos os tamanhos e gêneros.
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Kit EPI <span id="valor_epi"></span></label>
+
+								<input type="zoom" class="form-control" id="lista_kit_epi" name="lista_kit_epi"
+									data-zoom="{
+											'datasetId':'dts_kits_vagas',
+											'displayKey':'nomeProduto',
+											'maximumSelectionLength':'1',
+											'fields':[
+												{
+													'field':'nomeProduto',
+													'label':'Kit'
+												},
+												{'field':'valorUnitario', 'label': '', 'visible': 'false'}
+											]
+									}" />
+								<textarea class="form-control" rows="3" name="txt_kit_epi_desc" id="txt_kit_epi_desc"
+									style="margin-top: 10px"></textarea>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Valor total dos Kits</label>
+								<input type="text" class="form-control" name="txt_valor_total" id="txt_valor_total"
+									readonly value="R$ 0,00" />
+								<div class="alert alert-warning" style="margin-top: 10px">
+									Obs: O valor acima pode variar dependendo do dia efetivo da
+									compra.
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Aprovação Cargos e Salários -->
+			<div class="panel-group" id="painelAprovacaoSalarios">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAprovacaoSalarios">Aprovar
+							Solicitação</a>
+					</h4>
+				</div>
+
+				<div id="divAprovacaoSalarios" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<!-- Linha 1 -->
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label>* Cargo Proposto</label>
+								<input type="text" name="sl_cargo_proposto" id="sl_cargo_proposto" class="form-control"
+									readonly="readonly" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label>* Salário Proposto</label>
+								<input type="text" class="form-control" name="txt_salario_proposto"
+									id="txt_salario_proposto" readonly />
+							</div>
+						</div>
+
+						<!-- Linha 2 -->
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label>Grade Hay</label>
+								<input type="text" class="form-control" name="txt_grade_hay" id="txt_grade_hay" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label>Arcadis Level</label>
+								<input type="text" class="form-control" name="txt_arcadis_level"
+									id="txt_arcadis_level" />
+							</div>
+						</div>
+
+						<!-- Linha 3 -->
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label>% Faixa</label>
+								<input type="text" class="form-control" name="txt_perc_faixa" id="txt_perc_faixa" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label>Salário Aprovado</label>
+								<input type="text" class="form-control" name="txt_salario_aprovado"
+									id="txt_salario_aprovado" mask="#00.000.000.000.000,00" onchange="clearBRL(this.value)" />
+								<input type="hidden" name="hd_salario_aprov_clear" id="hd_salario_aprov_clear">
+							</div>
+						</div>
+
+						<!-- Aprovação -->
+						<div class="row">
+							<div class="form-group col-md-12">
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_aprovacao" value="aprovada" id="rd_aprovada" />
+										Aprovada
+									</label>
+									<label>
+										<input type="radio" name="rd_aprovacao" value="reprovada" id="rd_reprovada" />
+										Reprovada
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<!-- Comentários -->
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Comentários do motivo Aprovação/Reprovação</label>
+								<textarea class="form-control" name="txta_coment_aprovacao" id="txta_coment_aprovacao"
+									rows="5"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Processo Seletivo -->
+			<div class="panel-group" id="painelProcessoSeletivo">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Dados do Processo Seletivo
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="panel panel-default" style="padding: 15px">
+							<div class="panel-heading">
+								<strong>Processo Seletivo</strong>
+							</div>
+
+							<div class="panel-body">
+								<div class="row">
+									<div class="form-group col-md-3">
+										<label>Início Processo Seletivo</label>
+										<input type="date" class="form-control" name="dt_inicio_processo" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Responsável Processo Seletivo</label>
+										<input type="zoom" class="form-control" name="ztxt_resp_processo_sl"
+											id="ztxt_resp_processo_sl" data-zoom="{
+											'displayKey':'colleagueName',
+											'datasetId':'colleague',
+											'fields':[
+												{
+													'field':'colleagueName',
+													'label':'Nome'
+												}
+											]
+										}" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Tipo da Requisição de Pessoa</label>
+										<select class="form-control" name="sl_tipo_req">
+											<option value="">Selecione</option>
+											<option>Efetivação</option>
+											<option>Indicação</option>
+											<option>Início de Carreira</option>
+											<option>Mapeamento</option>
+											<option>Processo Interno</option>
+											<option>Processo Misto</option>
+										</select>
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Quant. Currículos Femininos</label>
+										<input type="number" class="form-control" name="nr_curriculos_fem" value="0" />
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-3">
+										<label>Quant. Currículos Masculinos</label>
+										<input type="number" class="form-control" name="nr_curriculos_masc" value="0" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Total de Currículos triados</label>
+										<input type="number" class="form-control" name="nr_curriculos_total"
+											value="0" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Data Entrevista RH</label>
+										<input type="date" class="form-control" name="dt_entrevista_rh" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Data Entrevista com Gestor</label>
+										<input type="date" class="form-control" name="dt_entrevista_gestor" />
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-6">
+										<label>Observações</label>
+										<textarea class="form-control" rows="3" name="txt_obs_ps"></textarea>
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Gênero Candidato Aprovado</label>
+										<select class="form-control" name="sl_genero_aprovado">
+											<option value="">Selecione</option>
+											<option value="F">Feminino</option>
+											<option value="M">Masculino</option>
+											<option value="O">Outro</option>
+										</select>
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Data Fechamento Processo</label>
+										<input type="date" class="form-control" name="dt_fechamento" />
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-3">
+										<label>Total de dias</label>
+										<input type="number" class="form-control" name="nr_total_dias" value="0" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Stand By</label>
+										<div class="radio">
+											<label><input type="radio" name="rd_standby" value="sim" />
+												Sim</label>
+											<label><input type="radio" name="rd_standby" value="nao" checked />
+												Não</label>
+										</div>
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Data Início Stand By</label>
+										<input type="date" class="form-control" name="dt_inicio_standby" />
+									</div>
+
+									<div class="form-group col-md-3">
+										<label>Data Fim Stand By</label>
+										<input type="date" class="form-control" name="dt_fim_standby" />
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-3">
+										<label>Id Vaga Oracle</label>
+										<input type="text" class="form-control" name="txt_id_oracle" />
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="panel panel-default" style="padding: 15px">
+							<div class="panel-heading">
+								<strong>Dados Estagiários</strong>
+							</div>
+
+							<div class="panel-body"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="panel-group" id="painelAprovacaoBUL2">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Aprovação BUL2
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Decisão</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_aprov_bul2" value="aprovado"
+											id="rd_bul2_aprovado" />
+										Aprovado
+									</label>
+									<label>
+										<input type="radio" name="rd_aprov_bul2" value="reprovado"
+											id="rd_bul2_reprovado" />
+										Reprovado
+									</label>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="panel-group" id="painelAprovacaoGP">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Aprovação Gestão de Pessoas
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Decisão</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_aprov_gp" value="aprovado" id="rd_gp_aprovado" />
+										Aprovado
+									</label>
+									<label>
+										<input type="radio" name="rd_aprov_gp" value="reprovado" id="rd_gp_reprovado" />
+										Reprovado
+									</label>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Processo Seletivo -->
+			<div class="panel-group" id="painelResumoProcessoSeletivo">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Processo Seletivo
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="info-grid">
+							<div class="field">
+								<label>Solicitante</label>
+								<p id="nome_solic"></p>
+							</div>
+
+							<div class="field">
+								<label>Seção</label>
+								<p id="secao"></p>
+							</div>
+
+							<div class="field">
+								<label>Informações do Projeto</label>
+								<p id="tipo_projeto"></p>
+								<p id="nome_projeto"></p>
+							</div>
+
+							<div class="field">
+								<label>Horário</label>
+								<p id="horario"></p>
+							</div>
+
+							<div class="field">
+								<label>Centro de Custo</label>
+								<p id="cc"></p>
+							</div>
+
+							<div class="field">
+								<label>Unidade de Negócio</label>
+								<p id="divisao"></p>
+							</div>
+
+							<div class="field">
+								<label>AreaNegocioEF</label>
+								<p id="bul_1"></p>
+							</div>
+
+							<div class="field">
+								<label>SubArea</label>
+								<p id="bul_2"></p>
+							</div>
+
+							<div class="field">
+								<label>Prazo do Contrato</label>
+								<p id="prazo_contrato"></p>
+							</div>
+
+							<div class="field">
+								<label>Informações Adicionais</label>
+								<p id="infos_adicionais"></p>
+							</div>
+
+							<div class="field">
+								<label>Cargo Aprovado</label>
+								<p id="cargo_aprovado"></p>
+							</div>
+
+							<div class="field">
+								<label>Salário Aprovado</label>
+								<p id="salario_aprovado"></p>
+							</div>
+
+							<div class="field">
+								<label>Tipo de Contratação</label>
+								<p id="tipo_ctr"></p>
+							</div>
+
+							<div class="field">
+								<label>Observações Cargos e Salários</label>
+								<p id="obs_cargos_salario"></p>
+							</div>
+
+							<div class="field">
+								<label>Observações Gerência</label>
+								<p id="obs_ger"></p>
+							</div>
+
+							<div class="field">
+								<label>Observações Diretor Área</label>
+								<p id="obs_dir_area"></p>
+							</div>
+						</div>
+
+						<div class="buttons">
+							<button type="button" class="btn btn-info"
+								onclick="direcionarProcessoSeletivo('fim_cancelado')">
+								Cancelar Solicitação
+							</button>
+
+							<button type="button" class="btn btn-info" onclick="direcionarProcessoSeletivo('carta')">
+								Carta Proposta
+							</button>
+
+							<button type="button" class="btn btn-info" onclick="direcionarProcessoSeletivo('pj')">
+								Finalizar Contratação PJ
+							</button>
+
+							<button type="button" class="btn btn-info" onclick="direcionarProcessoSeletivo('interno')">
+								Processo Interno / Misto
+							</button>
+
+							<!-- <button type="button" class="btn btn-info" onclick="direcionarProcessoSeletivo('alterar')">
+								Alterar Solicitação
+							</button> -->
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Aceite Carta Proposta -->
+			<div class="panel-group" id="painelAceiteCartaProposta" style="display: none;" >
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-check-circle icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAceiteCartaProposta">
+							Aceite Carta Proposta
+						</a>
+					</h4>
+				</div>
+
+				<div id="divAceiteCartaProposta" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info fs-display-none">
+							Utilize esta etapa após o retorno do Oracle sobre a carta
+							proposta enviada ao candidato.
+						</div>
+
+						<div class="form-group col-md-12">
+							<label for="txta_obs_aceite_carta">Observações</label>
+							<textarea name="txta_obs_aceite_carta" id="txta_obs_aceite_carta" class="form-control"
+								rows="4"
+								placeholder="Informe observações sobre o retorno do candidato, correções necessárias ou aceite/recusa da proposta."></textarea>
+						</div>
+
+						<div class="form-group col-md-12">
+							<label>Selecione a ação</label>
+
+							<div class="row">
+								<div class="col-md-4">
+									<button type="button" id="btn_voltar_ps"
+										class="btn btn-default btn-block btn-aceite-carta"
+										onclick="selecionarAcaoAceiteCarta('voltar_ps')">
+										Voltar para Processo Seletivo
+									</button>
+
+									<small class="text-muted fs-display-none">
+										Use este botão quando desejar corrigir a carta proposta,
+										ou quando o candidato não responder a carta proposta
+										enviada pelo Oracle.
+									</small>
+								</div>
+
+								<div class="col-md-4">
+									<button type="button" id="btn_recusou_proposta"
+										class="btn btn-default btn-block btn-aceite-carta"
+										onclick="selecionarAcaoAceiteCarta('recusou_proposta')">
+										Candidato Recusou a Proposta
+									</button>
+
+									<small class="text-muted fs-display-none">
+										Use este botão somente após ter recebido o e-mail do
+										Oracle com a recusa da carta proposta desta vaga.
+									</small>
+								</div>
+
+								<div class="col-md-4">
+									<button type="button" id="btn_enviar_documentos"
+										class="btn btn-primary btn-block btn-aceite-carta"
+										onclick="selecionarAcaoAceiteCarta('enviar_documentos')">
+										Enviar Documentos
+									</button>
+
+									<small class="text-muted fs-display-none">
+										Use este botão somente após ter recebido o e-mail do
+										Oracle com o aceite da carta proposta desta vaga.
+									</small>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group col-md-12">
+							<div id="msg_acao_aceite_carta" class="alert alert-warning" style="display: none"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Carta Proposta -->
+			<div class="panel-group" id="painelCartaProposta" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-file icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divCartaProposta">
+							Carta Proposta
+						</a>
+					</h4>
+				</div>
+
+				<div id="divCartaProposta" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info fs-display-none">
+							Preencha os dados abaixo para gerar a Carta Proposta em PDF. Se
+							a opção de envio estiver marcada, a carta será enviada ao
+							candidato por e-mail.
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_nome_candidato_aprovado">Nome Candidato Aprovado</label>
+								<input type="text" class="form-control" name="txt_nome_candidato_aprovado"
+									id="txt_nome_candidato_aprovado" />
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_email_candidato">E-mail Candidato</label>
+								<input type="email" class="form-control" name="txt_email_candidato"
+									id="txt_email_candidato" />
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_telefone_candidato">Telefone Candidato</label>
+								<input type="text" class="form-control" name="txt_telefone_candidato"
+									id="txt_telefone_candidato" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_id_pessoa_oracle">ID Pessoa Oracle</label>
+								<input type="text" class="form-control" name="txt_id_pessoa_oracle"
+									id="txt_id_pessoa_oracle" />
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Dados do Envio do Equipamento</label>
+								<div class="checkbox">
+									<label>
+										<input type="checkbox" name="chk_retira_equip_escritorio"
+											id="chk_retira_equip_escritorio" value="sim" />
+										Colaborador Retira Equipamento no Escritório
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Enviar a Carta Proposta para o Candidato?</label>
+								<div class="checkbox">
+									<label>
+										<input type="checkbox" name="chk_enviar_carta_candidato"
+											id="chk_enviar_carta_candidato" value="sim" />
+										Sim, enviar a Carta Proposta
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="txta_obs_equipe_admissao">Observações para Equipe de Admissão</label>
+								<textarea class="form-control" name="txta_obs_equipe_admissao"
+									id="txta_obs_equipe_admissao" rows="5"></textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12 text-right">
+								<button type="button" class="btn btn-default" id="btn_visualizar_carta_proposta"
+									onclick="visualizarCartaProposta()">
+									Visualizar Carta Proposta
+								</button>
+
+								<button type="button" class="btn btn-primary" id="btn_enviar_carta_proposta"
+									onclick="enviarCartaProposta()">
+									Enviar Carta Proposta
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Admissão -->
+			<div class="panel-group" id="painelAdmissao" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-user-add icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissao">
+						Admissão - Preenche Informações</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissao" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info fs-display-none">
+							Utilize os botões abaixo para preencher as informações da etapa
+							de admissão, enviar ASO, Carta Bradesco, checklist de
+							documentação, pedido de uniformes/EPI, exportação CSV e
+							visualização final da solicitação.
+						</div>
+
+						<div class="info-grid">
+							<div class="field">
+								<label>Solicitante</label>
+								<p id="solic"></p>
+							</div>
+
+							<div class="field">
+								<label>Centro de Custo</label>
+								<p id="centro_custo"></p>
+							</div>
+							
+							<div class="field">
+								<label>Seção</label>
+								<p id="secao_ad"></p>
+							</div>
+
+							<div class="field">
+								<label>Horário</label>
+								<p id="horario_ad"></p>
+							</div>
+
+
+							<div class="field">
+								<label>Candidato Aprovado</label>
+								<p id="candidato"></p>
+							</div>
+
+							<div class="field">
+								<label>Prazo do Contrato</label>
+								<p id="prazo_contrato_ad"></p>
+							</div>
+
+							<div class="field">
+								<label>Tipo de Contratação</label>
+								<p id="tipo_ctr_ad"></p>
+							</div>
+
+							<div class="field">
+								<label>Responsável Envio</label>
+								<p id="resp_envio"></p>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-default btn-block"
+									onclick="selecionarPainelAdmissao('devolver')">
+									Devolver
+								</button>
+							</div>
+
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-primary btn-block"
+									onclick="selecionarPainelAdmissao('aso_bradesco')">
+									ASO / Bradesco
+								</button>
+							</div>
+
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-primary btn-block"
+									onclick="selecionarPainelAdmissao('checklist')">
+									Checklist
+								</button>
+							</div>
+
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-primary btn-block"
+									onclick="selecionarPainelAdmissao('uniforme_epi')">
+									Uniformes / EPI
+								</button>
+							</div>
+
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-primary btn-block"
+									onclick="selecionarPainelAdmissao('exportar')">
+									Exportar
+								</button>
+							</div>
+
+							<div class="form-group col-md-2">
+								<button type="button" class="btn btn-primary btn-block"
+									onclick="selecionarPainelAdmissao('finalizar')">
+									Visualizar
+								</button>
+							</div>
+						</div>
+
+						<div id="msg_acao_admissao" class="alert alert-info" style="display: none"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Devolução Admissão -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoDevolucao" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-undo icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoDevolucao">
+						Devolver Solicitação</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoDevolucao" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Devolver para</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_devolver_admissao_para" id="rd_dev_adm_ps"
+											value="processo_seletivo" onchange="toggleMotivoDevolucaoPS()" />
+										Processo Seletivo
+									</label>
+									<label>
+										<input type="radio" name="rd_devolver_admissao_para" id="rd_dev_adm_gestor"
+											value="gestor" onchange="toggleMotivoDevolucaoPS()" />
+										Gestor
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row" id="div_motivo_devolucao_ps" style="display: none">
+							<div class="form-group col-md-12">
+								<label>Motivo da devolução para Processo Seletivo</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_motivo_devolucao_ps"
+											id="rd_mot_dev_candidato_declinou" value="candidato_declinou" />
+										Candidato Declinou
+									</label>
+									<label>
+										<input type="radio" name="rd_motivo_devolucao_ps" id="rd_mot_dev_correcao"
+											value="correcao" />
+										Correção
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="txta_obs_devolucao_admissao">Observação</label>
+								<textarea class="form-control" name="txta_obs_devolucao_admissao"
+									id="txta_obs_devolucao_admissao" rows="4"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel ASO / Bradesco -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoAsoBradesco" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-file icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoAsoBradesco">
+							ASO / Bradesco</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoAsoBradesco"class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info fs-display-none">
+							Preencha os dados do candidato para enviar o pedido de ASO e/ou
+							gerar a Carta Bradesco.
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_adm_nome_candidato">Nome Candidato Aprovado</label>
+								<input type="text" class="form-control" name="txt_adm_nome_candidato"
+									id="txt_adm_nome_candidato" />
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_adm_email_candidato">E-mail Candidato</label>
+								<input type="email" class="form-control" name="txt_adm_email_candidato"
+									id="txt_adm_email_candidato" />
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_adm_telefone_candidato">Telefone Candidato</label>
+								<input type="text" class="form-control" name="txt_adm_telefone_candidato"
+									id="txt_adm_telefone_candidato" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-3">
+								<label for="dt_adm_nascimento">Data de Nascimento</label>
+								<input type="date" class="form-control" name="dt_adm_nascimento"
+									id="dt_adm_nascimento" />
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_adm_rg">RG</label>
+								<input type="text" class="form-control" name="txt_adm_rg" id="txt_adm_rg" mask="00.000.000-0" />
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_adm_cpf">CPF</label>
+								<input type="text" class="form-control" name="txt_adm_cpf" id="txt_adm_cpf" onchange="clearCPF(this.value)" mask="000.000.000-00" />
+								<input type="hidden" name="hd_adm_cpf" id="hd_adm_cpf">
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_adm_cidade_exame">Cidade Exame</label>
+								<input type="text" class="form-control" name="txt_adm_cidade_exame"
+									id="txt_adm_cidade_exame" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-3">
+								<label for="dt_adm_preferencia_exame">Data de Preferência do Exame</label>
+								<input type="date" class="form-control" name="dt_adm_preferencia_exame"
+									id="dt_adm_preferencia_exame" />
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_adm_exame_rac">Exame RAC</label>
+								<input type="text" class="form-control" name="txt_adm_exame_rac"
+									id="txt_adm_exame_rac" />
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="sl_adm_categoria_esocial">Categoria eSocial</label>
+								<select class="form-control" name="sl_adm_categoria_esocial"
+									id="sl_adm_categoria_esocial">
+									<option value="">Selecione</option>
+									<option value="101">101 - Empregado Geral</option>
+									<option value="103">103 - Aprendiz</option>
+									<option value="901">901 - Estagiário</option>
+								</select>
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="dt_adm_envio_documentos">Data Envio Documentos</label>
+								<input type="datetime-local" class="form-control" name="dt_adm_envio_documentos"
+									id="dt_adm_envio_documentos" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txt_adm_copia_aso">Enviar Cópia Para</label>
+								<input type="text" class="form-control" name="txt_adm_copia_aso" id="txt_adm_copia_aso"
+									placeholder="email1@dominio.com; email2@dominio.com" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="txta_adm_obs_aso">Observação ASO</label>
+								<textarea class="form-control" name="txta_adm_obs_aso" id="txta_adm_obs_aso"
+									rows="3"></textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12 text-right">
+								<button type="button" class="btn btn-default" onclick="previewAsoAdmissaoForm()">
+									Ver Pedido ASO
+								</button>
+
+								<button type="button" class="btn btn-primary" onclick="enviarPedidoAsoAdmissao()">
+									Enviar Pedido ASO
+								</button>
+
+								<button type="button" class="btn btn-primary" onclick="enviarCartaBradescoAdmissao()">
+									Enviar Carta Bradesco
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Checklist Admissão -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoChecklist" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-check-circle icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoChecklist">
+						Checklist Admissional</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoChecklist" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-info fs-display-none">
+							Marque os documentos recebidos. Itens não marcados como
+							recebidos e não marcados como N/A serão listados como pendências
+							no e-mail.
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txt_checklist_copia_para">Enviar Cópia Para</label>
+								<input type="text" class="form-control" name="txt_checklist_copia_para"
+									id="txt_checklist_copia_para"
+									placeholder="email1@dominio.com; email2@dominio.com" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label>Opções de envio</label>
+								<div class="checkbox">
+									<label>
+										<input type="checkbox" name="chk_nao_enviar_cobr_candid"
+											id="chk_nao_enviar_cobr_candid" value="sim" />
+										Não enviar cobrança para o candidato
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<h3>Processos Internos</h3>
+
+						<div class="table-responsive">
+							<table class="table table-bordered table-striped">
+								<thead>
+									<tr>
+										<th style="width: 70px">Recebido</th>
+										<th style="width: 70px">N/A</th>
+										<th>Item</th>
+									</tr>
+								</thead>
+								<tbody id="tbody_checklist_processos"></tbody>
+							</table>
+						</div>
+
+						<h3>Documentos</h3>
+
+						<div class="table-responsive">
+							<table class="table table-bordered table-striped">
+								<thead>
+									<tr>
+										<th style="width: 70px">Recebido</th>
+										<th style="width: 70px">N/A</th>
+										<th>Documento</th>
+									</tr>
+								</thead>
+								<tbody id="tbody_checklist_documentos"></tbody>
+							</table>
+						</div>
+
+						<h3>Documentos de Dependente/Cônjuge</h3>
+
+						<div class="table-responsive">
+							<table class="table table-bordered table-striped">
+								<thead>
+									<tr>
+										<th style="width: 70px">Recebido</th>
+										<th style="width: 70px">N/A</th>
+										<th>Documento</th>
+									</tr>
+								</thead>
+								<tbody id="tbody_checklist_dependentes"></tbody>
+							</table>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="txta_obs_checklist_admissao">Observação</label>
+								<textarea class="form-control" name="txta_obs_checklist_admissao"
+									id="txta_obs_checklist_admissao" rows="4"></textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12 text-right">
+								<button type="button" class="btn btn-default" onclick="previewEmailChecklistAdmissao()">
+									Ver E-mail
+								</button>
+
+								<button type="button" class="btn btn-primary" onclick="enviarEmailChecklistAdmissao()">
+									Enviar E-mail
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Uniformes / EPI -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoUniformeEpi" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-shopping-cart icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoUniformeEpi">
+						Uniformes / EPI
+						</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoUniformeEpi" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="alert alert-warning fs-display-none">
+							Ao clicar em Enviar Pedido de Compra, o sistema criará um novo
+							pedido de compra dos itens informados. Essa rotina só pode ser
+							executada 1 vez.
+						</div>
+
+						<div class="panel panel-default">
+							<div class="panel-heading">
+								<strong>Uniformes</strong>
+							</div>
+
+							<div class="panel-body">
+								<div class="row">
+									<div class="form-group col-md-4">
+										<label>Camisa Social Sem Faixa Refletiva - Tipo do
+											Produto</label>
+										<input type="text" class="form-control" name="txt_unif_social_tipo"
+											id="txt_unif_social_tipo" value="Camisa Social Sem Faixa Refletiva" />
+									</div>
+
+									<div class="form-group col-md-4">
+										<label>Gênero</label>
+										<select class="form-control" name="sl_unif_social_genero"
+											id="sl_unif_social_genero">
+											<option value="">Selecione</option>
+											<option>Masculino</option>
+											<option>Feminino</option>
+											<option>Unissex</option>
+										</select>
+									</div>
+
+									<div class="form-group col-md-4">
+										<label>Tamanho</label>
+										<select class="form-control" name="sl_unif_social_tamanho"
+											id="sl_unif_social_tamanho">
+											<option value="">Selecione</option>
+											<option>PP</option>
+											<option>P</option>
+											<option>M</option>
+											<option>G</option>
+											<option>GG</option>
+											<option>XG</option>
+											<option>XGG</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-4">
+										<label>Camisa Polo - Tipo do Produto</label>
+										<input type="text" class="form-control" name="txt_unif_polo_tipo"
+											id="txt_unif_polo_tipo" value="Camisa Polo" />
+									</div>
+
+									<div class="form-group col-md-4">
+										<label>Gênero</label>
+										<select class="form-control" name="sl_unif_polo_genero"
+											id="sl_unif_polo_genero">
+											<option value="">Selecione</option>
+											<option>Masculino</option>
+											<option>Feminino</option>
+											<option>Unissex</option>
+										</select>
+									</div>
+
+									<div class="form-group col-md-4">
+										<label>Tamanho</label>
+										<select class="form-control" name="sl_unif_polo_tamanho"
+											id="sl_unif_polo_tamanho">
+											<option value="">Selecione</option>
+											<option>PP</option>
+											<option>P</option>
+											<option>M</option>
+											<option>G</option>
+											<option>GG</option>
+											<option>XG</option>
+											<option>XGG</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="panel panel-default">
+							<div class="panel-heading">
+								<strong>EPI</strong>
+							</div>
+
+							<div class="panel-body">
+								<div class="row">
+									<div class="form-group col-md-4">
+										<label for="txt_epi_tamanho_botina">Tamanho da Botina</label>
+										<input type="text" class="form-control" name="txt_epi_tamanho_botina"
+											id="txt_epi_tamanho_botina" />
+									</div>
+
+									<div class="form-group col-md-8">
+										<label for="txta_obs_uniforme_epi">Observações Uniformes / EPI</label>
+										<textarea class="form-control" name="txta_obs_uniforme_epi"
+											id="txta_obs_uniforme_epi" rows="3"></textarea>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="form-group col-md-12 text-right">
+										<button type="button" class="btn btn-primary"
+											onclick="enviarPedidoCompraUniformeEpi()">
+											Enviar Pedido de Compra
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Exportar -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoExportar" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-download icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoExportar">
+						Exportar CSV
+						</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoExportar" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="dt_prev_admissao_export">Data Prev. Admissão</label>
+								<input type="date" class="form-control" name="dt_prev_admissao_export"
+									id="dt_prev_admissao_export" />
+							</div>
+
+							<div class="form-group col-md-8">
+								<label>&nbsp;</label>
+								<button type="button" class="btn btn-primary btn-block" onclick="exportarCsvAdmissao()">
+									Exportar Arquivo CSV
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Finalizar / Resumo Admissão -->
+			<div class="panel-group subpainel-admissao" id="painelAdmissaoFinalizar" style="display: none">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-check-circle icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAdmissaoFinalizar">
+						Finalizar Solicitação</a>
+					</h4>
+				</div>
+
+				<div id="divAdmissaoFinalizar" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-2">
+								<label for="txt_chapa_colab">Chapa do Colaborador</label>
+								<input type="text" class="form-control" name="txt_chapa_colab"
+									id="txt_chapa_colab" maxlength="6" />
+							</div>
+							
+							<div class="form-group col-md-2">
+								<label for="dt_recebimento_aso_admissao">Data Recebimento do ASO em Admissão</label>
+								<input type="date" class="form-control" name="dt_recebimento_aso_admissao"
+									id="dt_recebimento_aso_admissao" />
+							</div>
+
+							<div class="form-group col-md-2">
+								<label for="dt_admissao_final">Data de Admissão</label>
+								<input type="date" class="form-control" name="dt_admissao_final"
+									id="dt_admissao_final" />
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_email_colab_copia_final">E-mail do Colaborador Cópia Para</label>
+								<textarea class="form-control" name="txt_email_colab_copia_final"
+									id="txt_email_colab_copia_final" rows="3"
+									placeholder="Este e-mail já está sendo enviado para o novo colaborador, gestor e admissao@arcadis.com. Incluir apenas endereços adicionais."></textarea>
+							</div>
+
+							<div class="form-group col-md-3">
+								<label for="txt_email_gestor_copia_final">E-mail do Gestor Cópia Para</label>
+								<textarea class="form-control" name="txt_email_gestor_copia_final"
+									id="txt_email_gestor_copia_final" rows="3"
+									placeholder="Este e-mail já está sendo enviado para gestor, SSO e admissao@arcadis.com. Incluir apenas endereços adicionais."></textarea>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<div class="checkbox">
+									<label>
+										<input type="checkbox" name="chk_nao_env_email_colab_final"
+											id="chk_nao_env_email_colab_final" value="sim" />
+										Não enviar e-mail para o colaborador
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-6 text-right">
+								<button type="button" class="btn btn-default" onclick="visualizarResumoAdmissao()">
+									Prévia do E-mail
+								</button>
+
+								<button type="button" class="btn btn-primary" onclick="enviarEmailResumoAdmissao()">
+									Enviar E-mail
+								</button>
+
+								<button type="button" class="btn btn-info" onclick="abrirPdfResumoAdmissao()">
+									Abrir PDF
+								</button>
+
+								<button type="button" class="btn btn-success" onclick="selecionarFinalizacaoAdmissao()">
+									Finalizar
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Painel Criar Movimentação -->
+			<div class="panel-group" id="painelCriarMovimentacao">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Criar Movimentação
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<!-- Seleção do colaborador -->
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label>Selecione um colaborador da lista</label>
+								<input type="zoom" name="ztxt_colaborador" id="ztxt_colaborador" data-zoom="{
+									'displayKey':'NOME', 
+									'datasetId':'ds_consulta_colaborador', 
+									'maximumSelectionLength':'1',
+									'placeholder':'Selecionar colaborador',
+									'fields':[
+										{
+											'field':'NOME', 
+											'label':'Nome',
+											'standard':true
+										}
+									]
+								}" />
+								<input type="hidden" id="chapaColaborador" name="chapaColaborador" />
+								<input type="hidden" id="cargoAtual" name="cargoAtual" />
+								<input type="hidden" id="secaoAtual" name="secaoAtual" />
+								<input type="hidden" id="bul1Atual" name="bul1Atual" />
+								<input type="hidden" id="bul2Atual" name="bul2Atual" />
+								<input type="hidden" id="jornadaAtual" name="jornadaAtual" />
+								<input type="hidden" id="horarioAtual" name="horarioAtual" />
+								<input type="hidden" id="regimeAtual" name="regimeAtual" />
+								<input type="hidden" id="localidadeAtual" name="localidadeAtual" />
+								<input type="hidden" id="gestorAtual" name="gestorAtual" />
+								<input type="hidden" id="divisaoAtual" name="divisaoAtual" />
+								<input type="hidden" id="salarioAtual" name="salarioAtual" />
+							</div>
+						</div>
+
+						<!-- Conteúdo principal -->
+						<div class="row">
+							<!-- Dados RM -->
+							<div class="col-md-4">
+								<div class="panel panel-default" style="padding: 15px">
+									<div class="panel-heading">
+										<strong>Dados Cadastrados no RM</strong>
+									</div>
+									<div class="panel-body" id="dados_rm">
+										<label>Nenhum item para exibir</label>
+									</div>
+								</div>
+							</div>
+
+							<!-- Dados da Solicitação -->
+							<!-- <div class="col-md-4">
+								<div class="panel panel-default" style="padding: 15px">
+									<div class="panel-heading">
+										<strong>Dados da Solicitação</strong>
+									</div>
+
+									<div class="panel-body">
+										<div class="form-group">
+											<label>Cargo Aprovado</label>
+											<input type="text" class="form-control" name="txt_cargo_aprovado"
+												readonly />
+										</div>
+
+										<div class="form-group">
+											<label>Seção</label>
+											<input type="text" class="form-control" name="txt_secao" readonly />
+										</div>
+
+										<div class="form-group">
+											<label>Cidade - Estado</label>
+											<input type="text" class="form-control" name="txt_cidade_estado" readonly />
+										</div>
+
+										<div class="form-group">
+											<label>Horário de Trabalho</label>
+											<input type="text" class="form-control" name="txt_horario" readonly />
+										</div>
+									</div>
+								</div>
+							</div> -->
+
+							<!-- Observações -->
+							<div class="col-md-4">
+								<div class="panel panel-default" style="padding: 15px">
+									<div class="panel-heading">
+										<strong>Observações</strong>
+									</div>
+
+									<div class="panel-body">
+										<div class="form-group">
+											<textarea class="form-control" rows="4"
+												name="txt_obs_movimentacao"></textarea>
+										</div>
+
+										<button type="button" class="btn btn-primary btn-block">
+											Finalizar e Abrir Movimentação
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Rodapé informativo -->
+						<div class="row">
+							<div class="col-md-12">
+								<div class="alert alert-info">
+									<p>
+										1 - Verificar se há necessidade de declaração do
+										colaborador ciente que não terá adicional de transferência
+										quando houver mudança de cidade/estado;
+									</p>
+									<p>2 - Verificar se ocorrerá mudança de benefícios;</p>
+									<p>
+										3 - Verificar mudança de jornada de
+										trabalho/horário/regime de trabalho.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Aprovação Engenharia -->
+			<div class="panel-group" id="painelAprovacaoEngenharia">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Aprovação Engenharia
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Decisão</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_aprov_engenharia" value="aprovado"
+											id="rd_eng_aprovado" />
+										Aprovado
+									</label>
+									<label>
+										<input type="radio" name="rd_aprov_engenharia" value="reprovado"
+											id="rd_eng_reprovado" />
+										Reprovado
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Comentários Engenharia</label>
+								<textarea class="form-control" name="txta_coment_engenharia" id="txta_coment_engenharia"
+									rows="4"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Aprovação Diretoria -->
+			<div class="panel-group" id="painelAprovacaoDiretoria">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+						Aprovação Diretoria
+					</h4>
+				</div>
+
+				<div class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Decisão</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_aprov_diretoria" value="aprovado"
+											id="rd_dir_aprovado" />
+										Aprovado
+									</label>
+									<label>
+										<input type="radio" name="rd_aprov_diretoria" value="reprovado"
+											id="rd_dir_reprovado" />
+										Reprovado
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>Comentários Diretoria</label>
+								<textarea class="form-control" name="txta_coment_diretoria" id="txta_coment_diretoria"
+									rows="4"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+
+</html>

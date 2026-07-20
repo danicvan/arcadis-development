@@ -1,0 +1,86 @@
+<html>
+
+<head>
+	<link type="text/css" rel="stylesheet" href="/style-guide/css/fluig-style-guide.min.css" />
+
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/mustache/mustache-min.js"></script>
+	<script type="text/javascript" src="/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+
+	<link type="text/css" rel="stylesheet" href="css/css_parametros.css" />
+</head>
+
+<body>
+	<div class="fluig-style-guide">
+		<form name="form" role="form">
+			<div class="row page-header">
+				<div class="col-md-12 divTitulo">
+					<h1 class="titulo">Parâmetros SMTP</h1>
+
+					<img src="img/logo_arcadis.png" class="logo" alt="Logo Arcadis" />
+				</div>
+			</div>
+
+			<div class="panel-group" id="painelParametrosSMTP">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-email icon-md"></i>
+
+						<a data-toggle="collapse" data-parent="#accordion" href="#divParametrosSMTP">
+							Configurações de E-mail SMTP
+						</a>
+					</h4>
+				</div>
+
+				<div id="divParametrosSMTP" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txt_smtp_host"> Host </label>
+
+								<input type="text" class="form-control" name="txt_smtp_host" id="txt_smtp_host"
+									maxlength="255" placeholder="Ex: smtp.office365.com" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="txt_smtp_port"> Porta </label>
+
+								<input type="number" class="form-control" name="txt_smtp_port" id="txt_smtp_port"
+									maxlength="10" placeholder="Ex: 587" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txt_smtp_username"> Usuário </label>
+
+								<input type="text" class="form-control" name="txt_smtp_username" id="txt_smtp_username"
+									maxlength="255" placeholder="Ex: usuario@arcadis.com" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="txt_smtp_password"> Senha </label>
+
+								<input type="password" class="form-control" name="txt_smtp_password"
+									id="txt_smtp_password" maxlength="255" autocomplete="new-password"
+									placeholder="Informe a senha SMTP" />
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label for="txt_smtp_from"> Remetente </label>
+
+								<input type="email" class="form-control" name="txt_smtp_from" id="txt_smtp_from"
+									maxlength="255" placeholder="Ex: no-reply@arcadis.com" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</body>
+
+</html>

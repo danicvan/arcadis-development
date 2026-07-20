@@ -1,0 +1,93 @@
+/* Coloque aqui seu codigo CSS */
+.fluig-style-guide {
+    font-family: "Inter", sans-serif !important;
+}
+
+/*=============== Cabeçalhos paineis ============================*/
+
+.painel-formulario {
+    border: 1px solid #BBB;
+    border-radius: 8px;
+    padding: 10px 20px 20px;
+    margin-bottom: 20px;
+}
+
+.painel-formulario {
+    .panel-heading {
+        padding: 0 !important;
+        height: 50px;
+        margin-bottom: 15px;
+    }
+
+    h4 i {
+        margin-right: 5px;
+        color: rgba(8, 145, 67, 1) !important;
+    }
+}
+
+.painel-form-body {
+    margin-top: 15px;
+    border: 1px solid #BBB;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+
+.painel-formulario>.panel-heading a {
+    height: 100%;
+    padding-top: 0;
+}
+
+header a {
+    padding: 10px;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    text-decoration: none !important;
+}
+
+
+#row_data_initial {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+
+    div {
+        width: 100%;
+    }
+
+    #dados_user {
+        margin-bottom: 20px;
+    }
+}
+
+.body-display-data {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    background-color: rgba(245, 245, 245, 1);
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 20px;
+
+    .field-data {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        label {
+            color: #3C424B;
+        }
+
+        input {
+            border: none;
+            background: transparent;
+            pointer-events: none;
+            font-weight: 600;
+            width: 50%;
+            text-align: end;
+        }
+    }
+}

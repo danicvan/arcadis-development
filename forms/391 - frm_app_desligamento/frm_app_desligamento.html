@@ -1,0 +1,1270 @@
+<html>
+
+<head>
+	<link type="text/css" rel="stylesheet" href="/style-guide/css/fluig-style-guide.min.css" />
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="/portal/resources/js/mustache/mustache-min.js"></script>
+	<script type="text/javascript" src="/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+	<script type="text/javascript" src="/webdesk/vcXMLRPC.js"></script>
+	<script type="text/javascript" src="js/frm_app_desligamento.js"></script>
+	<link type="text/css" rel="stylesheet" href="css/css_app_desligamento.css" />
+</head>
+
+<body>
+	<div class="fluig-style-guide">
+		<form name="form" role="form">
+			<!-- Hiddens -->
+			<input type="hidden" name="hd_matricula_gestor" id="hd_matricula_gestor" />
+			<input type="hidden" name="hd_possui_estabilidade" id="hd_possui_estabilidade" />
+			<input type="hidden" name="hd_email_rescisao_princ" id="hd_email_rescisao_principal" />
+			<input type="hidden" name="hd_email_rescisao_cipa" id="hd_email_rescisao_cipa" />
+			<input type="hidden" name="hd_email_checklist_acervo" id="hd_email_checklist_acervo" />
+			<input type="hidden" name="hd_email_checklist_finan" id="hd_email_checklist_finan" />
+			<input type="hidden" name="hd_email_checklist_ti" id="hd_email_checklist_ti" />
+			<input type="hidden" name="hd_email_checklist_telef" id="hd_email_checklist_telef" />
+			<input type="hidden" name="hd_email_checklist_administ" id="hd_email_checklist_administ" />
+			<input type="hidden" name="hd_email_formulario_resc" id="hd_email_formulario_resc" />
+			<input type="hidden" name="hd_email_formulario_aso" id="hd_email_formulario_aso" />
+			<input type="hidden" name="hd_email_carta_rescisao" id="hd_email_carta_rescisao" />
+			<input type="hidden" name="hd_email_notificar_gestor" id="hd_email_notificar_gestor" />
+			<input type="hidden" name="hd_carta_selecionada" id="hd_carta_selecionada" />
+			<input type="hidden" name="hd_acao_devolucao" id="hd_acao_devolucao" />
+			<input type="hidden" name="hd_docs_carta_gerados" id="hd_docs_carta_gerados" />
+			<input type="hidden" name="hd_docs_email_gerados" id="hd_docs_email_gerados" />
+			<input type="hidden" name="hd_status_geracao_carta" id="hd_status_geracao_carta">
+			<input type="hidden" name="hd_erro_geracao_carta" id="hd_erro_geracao_carta">
+			<input type="hidden" name="hd_status_envio_email_carta" id="hd_status_envio_email_carta">
+			<input type="hidden" name="hd_erro_envio_email_carta" id="hd_erro_envio_email_carta">
+			<input type="hidden" name="hd_tipo_carta_gerada" id="hd_tipo_carta_gerada">
+			<input type="hidden" name="hd_nome_carta_gerada" id="hd_nome_carta_gerada">
+			<input type="hidden" name="hd_payload_carta_gerada" id="hd_payload_carta_gerada">
+			<input type="hidden" name="hd_documento_carta_gerada" id="hd_documento_carta_gerada">
+			<input type="hidden" name="txt_template_document_id" id="txt_template_document_id">
+			<input type="hidden" name="hd_status_integracao_rm" id="hd_status_integracao_rm">
+			<input type="hidden" name="hd_erro_integracao_rm" id="hd_erro_integracao_rm">
+			<input type="hidden" name="hd_payload_integracao_rm" id="hd_payload_integracao_rm">
+			<input type="hidden" name="hd_retorno_integracao_rm" id="hd_retorno_integracao_rm">
+			<input type="hidden" name="hd_status_envio_email_aviso" id="hd_status_envio_email_aviso">
+			<input type="hidden" name="hd_erro_envio_email_aviso" id="hd_erro_envio_email_aviso">
+			<input type="hidden" name="hd_payload_ultima_geracao_docx" id="hd_payload_ultima_geracao_docx">
+
+			<div class="row page-header">
+				<div class="col-md-12 divTitulo">
+					<h1 class="titulo">
+						Solicitação de Desligamento
+					</h1>
+
+					<img src="img/logo_arcadis.png" class="logo" alt="Logo Arcadis">
+				</div>
+			</div>
+
+			<!-- Dados do Solicitante -->
+			<div class="panel-group" id="painelDadosSolicitante" style="display: none;">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-info icon-md"></i>
+
+						<a data-toggle="collapse" data-parent="#accordion" href="#divDadosSolicitante">
+							i18n.translate("TXT_TITULO_DADOS_SOLICITANTE")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divDadosSolicitante" class="panel-collapse collapse in" style="display: none;">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4" id="gestor" style="display: none;">
+								<label
+									for="ztxt_gestor">i18n.translate("ZTXT_GESTOR")</label>
+								<input type="zoom" id="ztxt_gestor" name="ztxt_gestor"
+									class="form-control"
+									data-zoom="{'displayKey':'txt_gestor', 'datasetId':'dts_getDelegacoes', 'fields':[{'field':'txt_gestor', 'label':'Gestor'}]}" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Solicitação de Rescisão -->
+			<div class="panel-group" id="painelSolicitacaoRescisao" style="display: none;"> 
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-assignment-ind icon-md"></i>
+
+						<a data-toggle="collapse" data-parent="#accordion" href="#divSolicitacaoRescisao">
+							i18n.translate("TXT_TITULO_SOLICITACAO_RESCISAO")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divSolicitacaoRescisao" class="panel-collapse collapse in" style="display: none;">
+					<div class="panel-body">
+					</div>
+				</div>
+			</div>
+
+			<!-- Formulário de Solicitação de Rescisão -->
+			<div class="panel-group" id="painelFormularioRescisao">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-file icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divFormularioRescisao">
+							i18n.translate("TXT_TITULO_FORMULARIO_RESCISAO")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divFormularioRescisao" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row" id="div_selecionar_colaborador" style="display: none;">
+							<div class="form-group col-md-4" id="div_colaborador_selecionado" style="display: none;">
+								<label for="txt_colaborador_selecionado">
+									i18n.translate("TXT_COLABORADOR_SELECIONADO")
+								</label>
+
+								<input
+									type="zoom"
+									id="txt_colaborador_selecionado"
+									name="txt_colaborador_selecionado"
+									class="form-control"
+									data-zoom="{
+										'displayKey':'NOME_COLABORADOR',
+										'datasetId':'dts_consulta_funcionarios_rescisao',
+										'fields':[
+											{
+												'field':'CHAPA_FUNC',
+												'label':'Chapa'
+											},
+											{
+												'field':'NOME_COLABORADOR',
+												'label':'Colaborador'
+											}
+										]
+									}"
+								/>
+							</div>
+							<div class="form-group col-md-4" id="div_tipo_desligamento" style="display: none;">
+								<label for="sl_tipo_desligamento">i18n.translate("SL_TIPO_DESLIGAMENTO")</label>
+								<select class="form-control" name="sl_tipo_desligamento" id="sl_tipo_desligamento">
+									<option value="">i18n.translate("OPT_SELECIONE")</option>
+									<option value="iniciativa_arcadis">
+										i18n.translate("SL_TIPO_DESLIGAMENTO_OPT_1")
+									</option>
+									<option value="pedido_demissao">
+										i18n.translate("SL_TIPO_DESLIGAMENTO_OPT_2")
+									</option>
+									<option value="comum_acordo">
+										i18n.translate("SL_TIPO_DESLIGAMENTO_OPT_3")
+									</option>
+									<option value="estagio">
+										i18n.translate("SL_TIPO_DESLIGAMENTO_OPT_4")
+									</option>
+								</select>
+							</div>
+							<div class="form-group col-md-4" id="div_dt_previsao_desligamento" style="display: none;">
+								<label for="dt_previsao_desligamento">i18n.translate("DT_PREVISAO_DESLIGAMENTO")</label>
+								<input type="date" class="form-control" name="dt_previsao_desligamento"
+									id="dt_previsao_desligamento" />
+							</div>
+						</div>
+
+						<div class="row" id="div_dados_colaborador">
+							<div class="form-group col-md-4">
+								<label for="txt_nome_colaborador">i18n.translate("TXT_NOME_COLABORADOR")</label>
+								<input type="text" class="form-control" name="txt_nome_colaborador"
+									id="txt_nome_colaborador" readonly />
+								<input type="hidden" name="hd_admissao_colab" id="hd_admissao_colab" />
+							</div>
+							<div class="form-group col-md-2">
+								<label for="txt_chapa_colaborador">i18n.translate("TXT_CHAPA_COLABORADOR")</label>
+								<input type="text" class="form-control" name="txt_chapa_colaborador"
+									id="txt_chapa_colaborador" readonly />
+							</div>
+							<div class="form-group col-md-3" id="div_email_colaborador" style="display: none;">
+								<label for="txt_email_colaborador">i18n.translate("TXT_EMAIL_COLABORADOR")</label>
+								<input type="text" class="form-control" name="txt_email_colaborador"
+									id="txt_email_colaborador" readonly />
+							</div>
+							<div class="form-group col-md-3">
+								<label for="txt_cargo_colaborador">i18n.translate("TXT_CARGO_COLABORADOR")</label>
+								<input type="text" class="form-control" name="txt_cargo_colaborador"
+									id="txt_cargo_colaborador" readonly />
+							</div>
+						</div>
+
+						<div class="row" id="div_area_colaborador">
+							<div class="form-group col-md-4">
+								<label for="txt_secao_colaborador">i18n.translate("TXT_SECAO_COLABORADOR")</label>
+								<input type="text" class="form-control" name="txt_secao_colaborador"
+									id="txt_secao_colaborador" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_area_negocio">i18n.translate("TXT_AREA_NEGOCIO")</label>
+								<input type="text" class="form-control" name="txt_area_negocio" id="txt_area_negocio"
+									readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_subarea">i18n.translate("TXT_SUBAREA")</label>
+								<input type="text" class="form-control" name="txt_subarea" id="txt_subarea" readonly />
+							</div>
+						</div>
+
+						<div class="row" id="div_regime_colaborador">
+							<div class="form-group col-md-4">
+								<label for="txt_regime_contratacao">i18n.translate("TXT_REGIME_CONTRATACAO")</label>
+								<input type="text" class="form-control" name="txt_regime_contratacao"
+									id="txt_regime_contratacao" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_gestor">i18n.translate("TXT_GESTOR")</label>
+								<input type="text" class="form-control" name="txt_gestor" id="txt_gestor" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="dt_ultimo_aso">
+									i18n.translate("DT_ULTIMO_ASO")
+								</label>
+
+								<input type="date" class="form-control" name="dt_ultimo_aso" id="dt_ultimo_aso"
+									readonly />
+
+								<small id="msg_aso_vencido" style="
+										display: none;
+										color: #d9534f;
+										font-size: 12px;
+										font-weight: bold;
+										margin-top: 5px;
+									">
+									ASO vencido em <span id="span_data_vencimento_aso"></span>.
+									Agende o exame demissional.
+								</small>
+							</div>
+						</div>
+
+						<div class="row" id="div_dados_contr" style="display: none;">
+							<div class="form-group col-md-4">
+								<label for="txt_dados_nome_solicit">i18n.translate("TXT_DADOS_NOME_SOLICIT")</label>
+								<input type="text" id="txt_dados_nome_solicit" name="txt_dados_nome_solicit"
+									class="form-control" readonly />
+							</div>
+							<div class="form-group col-md-4">
+								<label for="txt_dados_email_solicit">i18n.translate("TXT_DADOS_EMAIL_SOLICIT")</label>
+								<input type="text" id="txt_dados_email_solicit" name="txt_dados_email_solicit"
+									class="form-control" readonly />
+							</div>
+							<div class="form-group col-md-4" style="display: none;">
+								<label for="txt_solicitante">i18n.translate("TXT_SOLICITANTE")</label>
+								<input type="text" class="form-control" name="txt_solicitante" id="txt_solicitante"
+									readonly />
+							</div>
+							<div class="form-group col-md-4" id="div_dt_primeiro_venc_contr" style="display: none;">
+								<label
+									for="dt_primeiro_venc_contrato">i18n.translate("DT_PRIMEIRO_VENC_CONTRATO")</label>
+								<input type="date" class="form-control" name="dt_primeiro_venc_contrato"
+									id="dt_primeiro_venc_contrato" />
+							</div>
+							<div class="form-group col-md-4" id="div_dt_segundo_venc_contr" style="display: none;">
+								<label
+									for="dt_segundo_venc_contrato">i18n.translate("DT_SEGUNDO_VENC_CONTRATO")</label>
+								<input type="date" class="form-control" name="dt_segundo_venc_contrato"
+									id="dt_segundo_venc_contrato" />
+							</div>
+						</div>
+
+						<div class="row" id="div_obs_estabilidade">
+							<div class="form-group col-md-12">
+								<label for="txta_msg_estabilidade">i18n.translate("TXTA_MSG_ESTABILIDADE")</label>
+								<textarea class="form-control" name="txta_msg_estabilidade" id="txta_msg_estabilidade"
+									rows="4" readonly></textarea>
+							</div>
+						</div>
+
+						<div class="row" id="div_msg_estabilidade" style="display: none">
+							<div class="col-md-12">
+								<div class="alert alert-warning text-center" role="alert">
+									<strong>
+										O Arcadiane selecionado possui estabilidade Comissão de
+										Empregados até o dia
+
+										<input type="text" name="dt_fim_estabilidade" id="dt_fim_estabilidade" readonly
+											style="
+												border: none;
+												background: transparent;
+												padding: 0;
+												width: auto;
+												display: inline;
+												font-weight: bold;
+											" />.
+									</strong>
+
+									<br />
+
+									Até o final da estabilidade do Arcadiane, esta solicitação não
+									pode ser realizada.
+
+									<br />
+
+									Para maiores informações, entre em contato com o Time de
+									Pessoas -
+									<a href="mailto:rescisao@arcadis.com">
+										rescisao@arcadis.com
+									</a>
+								</div>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="dt_notificacao_dispensa">i18n.translate("DT_NOTIFICACAO_DISPENSA")</label>
+								<input type="date" class="form-control" name="dt_notificacao_dispensa"
+									id="dt_notificacao_dispensa" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label
+									for="sl_tipo_desligamento_final">i18n.translate("SL_TIPO_DESLIGAMENTO_FINAL")</label>
+								<select class="form-control" name="sl_tipo_desligamento_final"
+									id="sl_tipo_desligamento_final" onchange="refreshTerminationCombos()">
+									<option value="">i18n.translate("OPT_SELECIONE")</option>
+									<option value="dispensa_com_justa_causa">
+										i18n.translate("TIPO_DESLIGAMENTO_DISPENSA_COM_JUSTA_CAUSA")</option>
+									<option value="dispensa_sem_justa_causa">
+										i18n.translate("TIPO_DESLIGAMENTO_DISPENSA_SEM_JUSTA_CAUSA")</option>
+									<option value="pedido_demissao">i18n.translate("TIPO_DESLIGAMENTO_PEDIDO_DEMISSAO")
+									</option>
+									<option value="estagio">i18n.translate("TIPO_DESLIGAMENTO_ESTAGIO")</option>
+									<option value="falecimento">i18n.translate("TIPO_DESLIGAMENTO_FALECIMENTO")</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="sl_tipo_aviso_previo">i18n.translate("SL_TIPO_AVISO_PREVIO")</label>
+								<select class="form-control" name="sl_tipo_aviso_previo" id="sl_tipo_aviso_previo">
+									<option value="">i18n.translate("OPT_SELECIONE")</option>
+
+									<option value="indenizado" data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("TIPO_AVISO_INDENIZADO")
+									</option>
+
+									<option value="trabalhado" data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("TIPO_AVISO_TRABALHADO")
+									</option>
+
+									<option value="cumprimento_integral_30_dias" data-tipo="pedido_demissao">
+										i18n.translate("TIPO_AVISO_CUMPRIMENTO_INTEGRAL_30_DIAS")
+									</option>
+
+									<option value="cumprimento_parcial_desconto_dias" data-tipo="pedido_demissao">
+										i18n.translate("TIPO_AVISO_CUMPRIMENTO_PARCIAL_DESCONTO_DIAS")
+									</option>
+
+									<option value="cumprimento_parcial_dispensa_dias" data-tipo="pedido_demissao">
+										i18n.translate("TIPO_AVISO_CUMPRIMENTO_PARCIAL_DISPENSA_DIAS")
+									</option>
+
+									<option value="sem_cumprimento_descontar_30_dias" data-tipo="pedido_demissao">
+										i18n.translate("TIPO_AVISO_SEM_CUMPRIMENTO_DESCONTAR_30_DIAS")
+									</option>
+
+									<option value="sem_cumprimento_isentar_30_dias" data-tipo="pedido_demissao">
+										i18n.translate("TIPO_AVISO_SEM_CUMPRIMENTO_ISENTAR_30_DIAS")
+									</option>
+								</select>
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="sl_motivo_desligamento">i18n.translate("SL_MOTIVO_DESLIGAMENTO")</label>
+								<select class="form-control" name="sl_motivo_desligamento" id="sl_motivo_desligamento">
+									<option value="">i18n.translate("OPT_SELECIONE")</option>
+
+									<option value="falta_grave_abandono_emprego" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_ABANDONO_EMPREGO")</option>
+									<option value="falta_grave_ato_atentatorio" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_ATO_ATENTATORIO")</option>
+									<option value="falta_grave_ato_improbidade" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_ATO_IMPROBIDADE")</option>
+									<option value="falta_grave_indisciplina" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_INDISCIPLINA")</option>
+									<option value="falta_grave_ato_lesivo_empregador"
+										data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_ATO_LESIVO_EMPREGADOR")</option>
+									<option value="falta_grave_ato_lesivo_outrem" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_ATO_LESIVO_OUTREM")</option>
+									<option value="falta_grave_condenacao_criminal"
+										data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_CONDENACAO_CRIMINAL")</option>
+									<option value="falta_grave_desidia" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_DESIDIA")</option>
+									<option value="falta_grave_embriaguez" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_EMBRIAGUEZ")</option>
+									<option value="falta_grave_mau_procedimento" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_MAU_PROCEDIMENTO")</option>
+									<option value="falta_grave_negociacao_habitual"
+										data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_NEGOCIACAO_HABITUAL")</option>
+									<option value="falta_grave_jogos_azar" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_JOGOS_AZAR")</option>
+									<option value="falta_grave_violacao_segredo" data-tipo="dispensa_com_justa_causa">
+										i18n.translate("MOTIVO_FALTA_GRAVE_VIOLACAO_SEGREDO")</option>
+
+									<option value="comportamento_excesso_faltas" data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_COMPORTAMENTO_EXCESSO_FALTAS")</option>
+									<option value="comportamento_falta_alinhamento_pgn"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_COMPORTAMENTO_FALTA_ALINHAMENTO_PGN")</option>
+									<option value="comportamento_relacionamento_chefia"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_COMPORTAMENTO_RELACIONAMENTO_CHEFIA")</option>
+									<option value="comportamento_relacionamento_equipe"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_COMPORTAMENTO_RELACIONAMENTO_EQUIPE")</option>
+									<option value="desempenho_insatisfatorio" data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_DESEMPENHO_INSATISFATORIO")</option>
+									<option value="desmobilizacao_encerramento_projeto"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_DESMOBILIZACAO_ENCERRAMENTO_PROJETO")</option>
+									<option value="desmobilizacao_falta_mobilidade"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_DESMOBILIZACAO_FALTA_MOBILIDADE")</option>
+									<option value="reestruturacao_reducao_quadro" data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_REESTRUTURACAO_REDUCAO_QUADRO")</option>
+									<option value="reestruturacao_transferencia_desinvestimento"
+										data-tipo="dispensa_sem_justa_causa">
+										i18n.translate("MOTIVO_REESTRUTURACAO_TRANSFERENCIA_DESINVESTIMENTO")</option>
+
+									<option value="efetivacao_clt" data-tipo="estagio">
+										i18n.translate("MOTIVO_ESTAGIO_EFETIVACAO_CLT")</option>
+									<option value="termino_contrato" data-tipo="estagio">
+										i18n.translate("MOTIVO_ESTAGIO_TERMINO_CONTRATO")</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label
+								for="txta_informacoes_adicionais">i18n.translate("TXTA_INFORMACOES_ADICIONAIS")</label>
+							<textarea class="form-control" name="txta_informacoes_adicionais"
+								id="txta_informacoes_adicionais"></textarea>
+						</div>
+
+						<div class="form-group">
+							<label
+								for="txt_centro_custo_apropriacao">i18n.translate("TXT_CENTRO_CUSTO_APROPRIACAO")</label>
+							<input type="text" class="form-control" name="txt_centro_custo_apropriacao"
+								id="txt_centro_custo_apropriacao" />
+						</div>
+
+						<div class="form-group">
+							<label>i18n.translate("RD_RECONTRATACAO_FUTURA")</label>
+							<div class="radio">
+								<label>
+									<input type="radio" name="rd_recontratacao_futura" value="sim" />
+									i18n.translate("OPT_SIM")
+								</label>
+								<label>
+									<input type="radio" name="rd_recontratacao_futura" value="nao" />
+									i18n.translate("OPT_NAO")
+								</label>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label
+								for="txta_justificativa_recontratacao">i18n.translate("TXTA_JUSTIFICATIVA_RECONTRATACAO")</label>
+							<textarea class="form-control" name="txta_justificativa_recontratacao"
+								id="txta_justificativa_recontratacao"></textarea>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<!-- Emite Carta de Rescisão -->
+			<div class="panel-group" id="painelEmissaoCartaRescisao">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-file icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEmissaoCartaRescisao">
+							Equipe de Rescisão - Emissão da Carta
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEmissaoCartaRescisao" class="panel-collapse collapse in">
+					<div class="panel-body">
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="sl_localizar_itens_carta">Localizar Itens</label>
+								<select class="form-control" name="sl_localizar_itens_carta"
+									id="sl_localizar_itens_carta" onchange="selectedLetter(this.value)">
+									<option value="">Selecione</option>
+								</select>
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="txt_nome_carta_rescisao">Carta Selecionada</label>
+								<input type="text" class="form-control" name="txt_nome_carta_rescisao"
+									id="txt_nome_carta_rescisao" readonly />
+							</div>
+						</div>
+
+						<div id="box_carta_aviso_indenizado" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4>AVISO INDENIZADO</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-aviso-indenizado"
+										name="dt_carta_ai_desligamento" id="dt_carta_ai_desligamento" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_aviso_trabalhado" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4>AVISO TRABALHADO</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-aviso-trabalhado"
+										name="dt_carta_at_desligamento" id="dt_carta_at_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Data Início Aviso</label>
+									<input type="date" class="form-control campo-carta-aviso-trabalhado"
+										name="dt_carta_at_inicio_aviso" id="dt_carta_at_inicio_aviso" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Data Assinatura</label>
+									<input type="date" class="form-control campo-carta-aviso-trabalhado"
+										name="dt_carta_at_assinatura" id="dt_carta_at_assinatura" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_dispensa_contrato_determinado" class="box-carta-rescisao"
+							style="display:none;">
+							<!-- <h4>DISPENSA DURANTE CONTRATO DETERMINADO</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-dispensa-contrato-determinado"
+										name="dt_carta_dcd_desligamento" id="dt_carta_dcd_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Data Fim do Contrato</label>
+									<input type="date" class="form-control campo-carta-dispensa-contrato-determinado"
+										name="dt_carta_dcd_fim_contrato" id="dt_carta_dcd_fim_contrato" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_dispensa_experiencia" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4>DISPENSA DURANTE EXPERIÊNCIA</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-dispensa-experiencia"
+										name="dt_carta_de_desligamento" id="dt_carta_de_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Data Fim do Contrato</label>
+									<input type="date" class="form-control campo-carta-dispensa-experiencia"
+										name="dt_carta_de_fim_contrato" id="dt_carta_de_fim_contrato" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_termino_experiencia" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4>TÉRMINO EXPERIÊNCIA</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-termino-experiencia"
+										name="dt_carta_te_desligamento" id="dt_carta_te_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Prazo Contrato</label>
+									<input type="number" class="form-control campo-carta-termino-experiencia"
+										name="nr_carta_te_prazo_contrato" id="nr_carta_te_prazo_contrato" value="0" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_termino_prazo_determinado" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4>TÉRMINO PRAZO DETERMINADO</h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-termino-prazo-determinado"
+										name="dt_carta_tpd_desligamento" id="dt_carta_tpd_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Prazo Contrato</label>
+									<input type="number" class="form-control campo-carta-termino-prazo-determinado"
+										name="nr_carta_tpd_prazo_contrato" id="nr_carta_tpd_prazo_contrato" value="0" />
+								</div>
+							</div>
+						</div>
+
+						<div id="box_carta_simples" class="box-carta-rescisao" style="display:none;">
+							<!-- <h4 id="titulo_carta_simples"></h4> -->
+
+							<div class="row">
+								<div class="form-group col-md-4">
+									<label>Data Desligamento</label>
+									<input type="date" class="form-control campo-carta-simples"
+										name="dt_carta_simples_desligamento" id="dt_carta_simples_desligamento" />
+								</div>
+
+								<div class="form-group col-md-4">
+									<label>Data Assinatura</label>
+									<input type="date" class="form-control campo-carta-simples"
+										name="dt_carta_simples_assinatura" id="dt_carta_simples_assinatura" />
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-12 text-right">
+
+								<button type="button" class="btn btn-default" id="btn_preview_carta_rescisao"
+									onclick="previewTerminationLetter()">
+
+									<i class="flaticon flaticon-file icon-sm"></i>
+
+									Pré-visualizar Carta
+								</button>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- T.I. Verificação de Devoluções -->
+			<div class="panel-group" id="painelVerificacaoDevolucoes">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-laptop icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divVerificacaoDevolucoes">
+							Verificação de Devoluções
+						</a>
+					</h4>
+				</div>
+
+				<div id="divVerificacaoDevolucoes" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>Status Verificação</label>
+								<input type="text" class="form-control" name="txt_status_verificacao_devolucao"
+									id="txt_status_verificacao_devolucao" readonly>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>Data Última Notificação Gestor</label>
+								<input type="date" class="form-control" name="dt_ultima_notificacao_gestor"
+									id="dt_ultima_notificacao_gestor" readonly>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<button type="button" class="btn btn-primary col-md-12"
+									onclick="setAcaoDevolucao('DEVOLVIDO')">
+									Equipamento Devolvido
+								</button>
+							</div>
+							<div class="form-group col-md-4">
+								<button type="button" class="btn btn-primary col-md-12"
+									onclick="setAcaoDevolucao('NAO_DEVOLVIDO')">
+									Não Devolveu Equipamento
+								</button>
+							</div>
+							<div class="form-group col-md-4">
+								<button type="button" class="btn btn-default col-md-12"
+									onclick="setAcaoDevolucao('NOTIFICAR_GESTOR')">
+									Notificar Gestor
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe Rescisão -->
+			<div class="panel-group" id="painelEquipeRescisao">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-person icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeRescisao">
+							i18n.translate("TXT_TITULO_EQUIPE_RESCISAO")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEquipeRescisao" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ESTAB_ACIDENTE")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_estab_acidente"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_estab_acidente"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ESTAB_DOENCA")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_estab_doenca"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_estab_doenca"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ESTAB_MATERNIDADE")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_estab_maternidade"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_estab_maternidade"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ESTAB_COMISSAO")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_estab_comissao"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_estab_comissao"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ESTAB_PRE_APOSENTADORIA")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_estab_pre_aposentadoria"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_estab_pre_aposentadoria"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_FERIAS_PROGRAMADAS")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_ferias_programadas"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_ferias_programadas"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="txta_obs_estabilidades">i18n.translate("TXTA_OBS_ESTABILIDADES")</label>
+							<textarea class="form-control" name="txta_obs_estabilidades" id="txta_obs_estabilidades"
+								maxlength="255"></textarea>
+						</div>
+						<div class="form-group">
+							<label
+								for="txta_obs_ferias_programadas">i18n.translate("TXTA_OBS_FERIAS_PROGRAMADAS")</label>
+							<textarea class="form-control" name="txta_obs_ferias_programadas"
+								id="txta_obs_ferias_programadas" maxlength="255"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe Acervo Técnico -->
+			<div class="panel-group" id="painelEquipeAcervoTecnico">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-copy icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeAcervoTecnico">
+							i18n.translate("TXT_TITULO_EQUIPE_ACERVO_TECNICO")
+						</a>
+					</h4>
+				</div>
+				<div id="divEquipeAcervoTecnico" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_RESPONSABILIDADE_TECNICA")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_responsabilidade_tecnica"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_responsabilidade_tecnica"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_ART_ATIVA")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_art_ativa"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_art_ativa"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_CAT_DEVOLVER")</label>
+								<div class="radio">
+									<label><input type="radio" name="rd_cat_devolver"
+											value="sim" />i18n.translate("OPT_SIM")</label>
+									<label><input type="radio" name="rd_cat_devolver"
+											value="nao" />i18n.translate("OPT_NAO")</label>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label for="txta_obs_acervo_tecnico">i18n.translate("TXTA_OBS_ACERVO_TECNICO")</label>
+							<textarea class="form-control" name="txta_obs_acervo_tecnico"
+								id="txta_obs_acervo_tecnico"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe Telefonia -->
+			<div class="panel-group" id="painelEquipeTelefonia">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-phone icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeTelefonia">
+							i18n.translate("TXT_TITULO_EQUIPE_TELEFONIA")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEquipeTelefonia" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_CELULAR")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_celular" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_celular" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_CHIP")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_chip" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_chip" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_CARREGADOR")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_carregador" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_carregador" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="txta_obs_telefonia">
+								i18n.translate("TXTA_OBS_TELEFONIA")
+							</label>
+							<textarea class="form-control" name="txta_obs_telefonia" id="txta_obs_telefonia"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe Administrativo -->
+			<div class="panel-group" id="painelEquipeAdministrativo">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-briefcase icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeAdministrativo">
+							i18n.translate("TXT_TITULO_EQUIPE_ADMINISTRATIVO")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEquipeAdministrativo" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-3">
+								<label>i18n.translate("RD_CADEIRA")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_cadeira" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+
+									<label>
+										<input type="radio" name="rd_cadeira" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-3">
+								<label>i18n.translate("RD_MONITOR")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_monitor" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+
+									<label>
+										<input type="radio" name="rd_monitor" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-3">
+								<label>i18n.translate("RD_KIT_ERGONOMICO")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_kit_ergonomico" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+
+									<label>
+										<input type="radio" name="rd_kit_ergonomico" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-3">
+								<label>i18n.translate("RD_TECLADO_MOUSE")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_teclado_mouse" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+
+									<label>
+										<input type="radio" name="rd_teclado_mouse" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="txta_obs_administrativo">
+								i18n.translate("TXTA_OBS_ADMINISTRATIVO")
+							</label>
+
+							<textarea class="form-control" name="txta_obs_administrativo"
+								id="txta_obs_administrativo"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe Financeiro -->
+			<div class="panel-group" id="painelEquipeFinanceiro">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-cash icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeFinanceiro">
+							i18n.translate("TXT_TITULO_EQUIPE_FINANCEIRO")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEquipeFinanceiro" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_POSSUI_CARTAO_CORPORATIVO")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_possui_cartao_corporativo" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_possui_cartao_corporativo" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_POSSUI_PENDENCIA_CARTAO")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_possui_pendencia_cartao" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_possui_pendencia_cartao" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+
+							<div class="form-group col-md-4">
+								<label>i18n.translate("RD_POSSUI_PENDENCIA_ADIANTAMENTO")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_possui_pendencia_adiantamento" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_possui_pendencia_adiantamento" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="txta_obs_financeiro">i18n.translate("TXTA_OBS_FINANCEIRO")</label>
+							<textarea class="form-control" name="txta_obs_financeiro"
+								id="txta_obs_financeiro"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Equipe TI -->
+			<div class="panel-group" id="painelEquipeTI">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-laptop icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divEquipeTI">
+							i18n.translate("TXT_TITULO_EQUIPE_TI")
+						</a>
+					</h4>
+				</div>
+
+				<div id="divEquipeTI" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-md-12">
+								<label>i18n.translate("RD_POSSUI_EQUIPAMENTO_TI")</label>
+								<div class="radio">
+									<label>
+										<input type="radio" name="rd_possui_equipamento_ti" value="sim" />
+										i18n.translate("OPT_SIM")
+									</label>
+									<label>
+										<input type="radio" name="rd_possui_equipamento_ti" value="nao" />
+										i18n.translate("OPT_NAO")
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-6">
+								<label for="txt_modelo_equipamento">i18n.translate("TXT_MODELO_EQUIPAMENTO")</label>
+								<input type="text" class="form-control" name="txt_modelo_equipamento"
+									id="txt_modelo_equipamento" maxlength="255" />
+							</div>
+
+							<div class="form-group col-md-6">
+								<label for="txt_service_tag">i18n.translate("TXT_SERVICE_TAG")</label>
+								<input type="text" class="form-control" name="txt_service_tag" id="txt_service_tag"
+									maxlength="255" />
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="txta_obs_ti">i18n.translate("TXTA_OBS_TI")</label>
+							<textarea class="form-control" name="txta_obs_ti" id="txta_obs_ti"
+								maxlength="255"></textarea>
+						</div>
+
+						<div class="alert alert-info text-center">
+							<p>
+								<strong>i18n.translate("TXT_TI_IMPORTANTE_TITULO")</strong>
+								i18n.translate("TXT_TI_IMPORTANTE_DESCRICAO")
+							</p>
+							<br>
+							<!-- <p>i18n.translate("TXT_TI_AGENDAMENTO_DEVOLUCAO")</p> -->
+							<!-- <br> -->
+							<p>i18n.translate("TXT_TI_SEM_EQUIPAMENTO")</p>
+							<br>
+							<p>i18n.translate("TXT_TI_DEVOLUCAO_LOCALIDADE")</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Agendamento ASO -->
+			<div class="panel-group" id="painelAgendamentoASO">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-calendar icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAgendamentoASO">
+							Agendamento ASO
+						</a>
+					</h4>
+				</div>
+
+				<div id="divAgendamentoASO" class="panel-collapse collapse in">
+					<div class="panel-body">
+
+						<div class="alert alert-danger text-center">
+							<strong>Atenção</strong><br>
+							Não agendar o ASO com data anterior à comunicação de desligamento ao colaborador.<br>
+							Para avisos trabalhados, o ASO pode ser agendado durante o cumprimento do aviso.<br>
+							A apresentação do ASO válido é <strong>obrigatória</strong> para o processo demissional.<br>
+							Lembre-se que o colaborador NÃO irá receber nenhuma notificação de agendamento,<br>
+							estando sob responsabilidade informá-lo e enviar a guia para realização do exame.
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="dt_preferencia_exame">Data de preferência do exame</label>
+								<input type="date" class="form-control" name="dt_preferencia_exame"
+									id="dt_preferencia_exame">
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_cidade_exame">Cidade do exame</label>
+								<input type="text" class="form-control" name="txt_cidade_exame" id="txt_cidade_exame">
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_centro_custo_aso">Centro de Custo</label>
+								<input type="text" class="form-control" name="txt_centro_custo_aso"
+									id="txt_centro_custo_aso">
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="form-group col-md-4">
+								<label for="txt_exame_rac">Exame RAC</label>
+								<input type="text" class="form-control" name="txt_exame_rac" id="txt_exame_rac">
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txt_email_copia_aso">Enviar cópia para</label>
+								<input type="text" class="form-control" name="txt_email_copia_aso"
+									id="txt_email_copia_aso" placeholder="Separar e-mails por ponto e vírgula">
+							</div>
+
+							<div class="form-group col-md-4">
+								<label for="txta_obs_aso">Observações</label>
+								<textarea class="form-control" name="txta_obs_aso" id="txta_obs_aso" rows="1"></textarea>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="col-md-12 text-right">
+								<button type="button" class="btn btn-default" onclick="previewAsoForm()">
+									<i class="flaticon flaticon-file icon-sm"></i>
+									Ver Formulário
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Agendamento Devolução TI -->
+			<div class="panel-group" id="painelAgendamentoTI">
+				<div class="panel-heading">
+					<h4 class="panel-title">
+						<i class="flaticon flaticon-laptop icon-md"></i>
+						<a data-toggle="collapse" data-parent="#accordion" href="#divAgendamentoTI">
+							Devolução Equipamento
+						</a>
+					</h4>
+				</div>
+
+				<div id="divAgendamentoTI" class="panel-collapse collapse in">
+					<div class="panel-body">
+						<div
+							class="alert alert-warning text-center"
+							id="msg_prazo_devolucao_equipamentos"
+						>
+							<strong>Atenção:</strong>
+							O colaborador desligado possui o prazo de
+							<strong>48 horas</strong>
+							para devolver os equipamentos na localidade mais próxima.
+						</div>
+
+						<div class="row">
+							<div class="col-md-12">
+								<div class="checkbox">
+									<label style="font-size:14px; line-height:1.6;">
+										<input
+											type="checkbox"
+											id="chk_ciente_prazo_devolucao"
+											name="chk_ciente_prazo_devolucao"
+										>
+
+										Estou ciente de que o colaborador desligado possui
+										<strong>48 horas</strong>
+										para devolver os
+										<strong>equipamentos</strong>
+										na
+										<strong>localidade mais próxima</strong>.
+									</label>
+								</div>
+							</div>
+						</div>
+		
+						<div class="alert alert-info text-center" style="display: none;">
+							O botão do agendamento apenas abre o link da agenda de TI para fazer o agendamento da
+							devolução.
+						</div>
+
+						<div class="row" style="display: none;">
+							<div class="col-md-4 col-md-offset-8 text-right">
+								<a href="https://outlook.office365.com/owa/calendar/AgendamentodeserviosEscritorioCentral@arcadis.com/bookings/"
+									target="_blank" class="btn btn-default">
+
+									<i class="flaticon flaticon-calendar icon-sm"></i>
+									Agendar Devolução de Equipamento
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</body>
+
+</html>
