@@ -1,7 +1,7 @@
 # Cronograma de Entrega — Desligamento e Vagas
 
 **Go-live (virada):** 01/08 (sábado) — ambos os processos
-**Data-base desta atualização:** 22/07 (quarta)
+**Data-base desta atualização:** 23/07 (quinta)
 
 Formato: uma linha por atividade, com data única (data-alvo de conclusão).
 
