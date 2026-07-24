@@ -1,0 +1,14 @@
+environment: homologacao
+fluig:
+  base_url: https://arcadislogos187305.fluig.cloudtotvs.com.br
+  portal: https://arcadislogos187305.fluig.cloudtotvs.com.br
+  processos:
+    abertura_vagas: https://arcadislogos187305.fluig.cloudtotvs.com.br/portal/p/1/pageworkflowview?processID=wkf_app_abertura_vagas
+    detalhe_solicitacao: https://arcadislogos187305.fluig.cloudtotvs.com.br/portal/p/1/pageworkflowview?app_ecm_workflowview_detailsProcessInstanceId={processId}
+fluig_integrator:
+  html_pdf: /fluig-integrator/html-pdf/generate
+  word_docx: /fluig-integrator/word-base64/generate
+rm:
+  ws_data_server: https://arcadis-teste.rm.cloudtotvs.com.br:8051/wsDataServer/IwsDataServer
+oauth:
+  note: Credenciais em ds_connector.js no servidor — não versionar aqui

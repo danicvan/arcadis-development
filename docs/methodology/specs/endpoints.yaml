@@ -1,0 +1,14 @@
+id: endpoints
+title: Endpoints e ambientes
+type: environment_config
+location: docs/endpoints/
+sensitive: true
+rules:
+  - urls_versionadas_no_repo
+  - credenciais_apenas_local_ou_secrets_manager
+  - nunca_commitar_senhas_tokens
+files:
+  - homologacao.yaml
+  - desenvolvimento.yaml
+  - producao.yaml
+optional_local_override: credentials.local.yaml

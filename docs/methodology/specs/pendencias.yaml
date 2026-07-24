@@ -1,0 +1,14 @@
+id: pendencias
+title: Pendências do projeto
+type: living_document
+location: docs/pendencias.md
+refresh: on_task_change
+fields:
+  - owner
+  - status  # Done | In Progress | To Do
+  - estimate_hours
+  - phase  # go-live | fase_2
+grouping:
+  - processo
+  - owner
+  - sem_owner

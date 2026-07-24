@@ -1,0 +1,17 @@
+id: cronograma
+title: Cronograma de entrega
+type: living_document
+refresh: on_milestone_or_daily
+location: docs/cronograma/
+primary_file: entrega.md
+fields:
+  - go_live_date
+  - data_base_atualizacao
+  - marcos_chave
+  - raias_por_processo
+  - status_resumido
+  - pontos_atencao
+audience:
+  - pm
+  - dev
+  - cliente

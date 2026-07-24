@@ -1,0 +1,43 @@
+client: arcadis
+project: fluig_rh
+go_live: "2026-08-01"
+
+environment:
+  homologacao:
+    env_flag: HML
+    fluig_base_url: https://arcadislogos187305.fluig.cloudtotvs.com.br
+  producao:
+    env_flag: PROD
+    fluig_base_url: a_confirmar
+
+email:
+  vagas_teste_hml: jean.carlos@arcadis.com
+  desligamento_teste_hml: daniel.camilo@arcadis.com
+  rule: redirecionar_destinatarios_em_hml
+
+go_live_scope:
+  incluir:
+    - configuracao_ui_rules
+    - configuracao_permission
+  fase_2:
+    - pdf_perfil_candidato_competencias
+    - checklist_cobrancas_widget
+    - historico_cobrancas_widget
+
+plano_b:
+  descricao: Se Vagas escorregar, virar Desligamento em 01/08 e Vagas em seguida
+  trigger: reteste_29_07_com_bloqueantes
+
+datasets_vagas:
+  total: 33
+  publicados_hml: 13
+  gargalo: true
+
+divergencias_conhecidas:
+  - dataset_divisao: dts_divisao_rm publicado vs dts_divisao_rm_vagas chamado pelo form
+  - servicetask77: data nascimento usa mes/ano admissao (copy/paste)
+  - ged_zip_admissao: ids vazios em GED_ZIP_ADMISSAO_DOCUMENT_IDS_BY_REGIME
+
+cutover:
+  ds_connector_ultimo: true
+  aprovacao: ok_formal_por_email_por_processo
