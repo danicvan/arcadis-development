@@ -1,0 +1,8 @@
+id: workflow_map
+title: Mapa de workflow BPMN
+type: reference
+location: docs/referencia/workflow-map.md
+processes:
+  - wkf_app_desligamento
+  - wkf_app_abertura_vagas
+status: resumo  # detalhar a partir do BPMN exportado

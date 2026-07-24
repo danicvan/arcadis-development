@@ -1,0 +1,13 @@
+id: implantacao
+title: Guia de implantação
+type: reference
+location: docs/referencia/implantacao.md
+sections:
+  - conteudo_repositorio
+  - ordem_publicacao_tds
+  - integracoes_externas
+  - premissas_fluig
+related:
+  - specs/checklist.yaml
+  - specs/endpoints.yaml
+  - rules/arcadis_rh.yaml

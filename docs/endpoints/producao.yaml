@@ -1,0 +1,8 @@
+environment: producao
+fluig:
+  base_url: a_confirmar
+  note: Definir antes do cutover (01/08)
+fluig_integrator:
+  note: Mesmo domínio do Fluig PROD
+rm:
+  note: Endpoint PROD a confirmar com Arcadis/TOTVS

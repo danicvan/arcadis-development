@@ -1,0 +1,10 @@
+id: manual_tecnico
+title: Manual técnico
+type: reference
+location: docs/referencia/manual_tecnico_vagas.md
+process: wkf_app_abertura_vagas
+status: pt_concluido
+pending:
+  - manual_funcional_pt
+  - traducao_en
+  - traducao_es

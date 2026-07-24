@@ -1,0 +1,16 @@
+id: perguntas_criticas
+title: Perguntas críticas em aberto
+type: decision_log
+location: docs/
+naming: perguntas_criticas_{tema}.md
+instances:
+  - file: perguntas_criticas_vagas.md
+    theme: vagas_go_live
+  - file: perguntas_criticas_desligamento.md
+    theme: desligamento_go_live
+format:
+  - pergunta
+  - impacto
+  - owner_sugerido
+  - prazo_decisao
+  - status  # aberta | respondida | adiada_fase_2

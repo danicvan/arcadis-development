@@ -1,0 +1,18 @@
+id: checklist
+title: Checklists operacionais
+type: checklist_collection
+location: docs/
+naming: checklist_{tema}.md
+instances:
+  - file: checklist_homologacao.md
+    theme: homologacao_uat
+    processes: [wkf_app_desligamento, wkf_app_abertura_vagas]
+  - file: checklist_deploy_vagas.md
+    theme: deploy_homologacao
+    processes: [wkf_app_abertura_vagas]
+  - file: checklist_cutover.md
+    theme: virada_producao
+    processes: [wkf_app_desligamento, wkf_app_abertura_vagas]
+format:
+  sections: [pre_requisitos, cenarios, registro_triagem, evidencias]
+  checkbox: markdown

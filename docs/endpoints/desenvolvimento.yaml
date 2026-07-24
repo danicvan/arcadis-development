@@ -1,0 +1,7 @@
+environment: desenvolvimento
+fluig:
+  base_url: nao_versionado
+  tds_profile: localhost-development
+  note: URL configurada no TDS de cada desenvolvedor (Fluig local)
+fluig_integrator:
+  note: Depende do ambiente local ou apontamento para HML
