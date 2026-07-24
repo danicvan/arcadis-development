@@ -1,9 +1,21 @@
 # Cronograma de Entrega — Desligamento e Vagas
 
 **Go-live (virada):** 01/08 (sábado) — ambos os processos
-**Data-base desta atualização:** 23/07 (quinta)
+**Data-base desta atualização:** 24/07 (sexta)
 
 Formato: uma linha por atividade, com data única (data-alvo de conclusão).
+
+## Onde estamos (24/07)
+
+| Marco | Status |
+|-------|--------|
+| Subida Vagas em HML (22/07) | Em andamento — 13/33 datasets |
+| Definição owners + escopo campos (23/07) | **Atrasado / pendente** |
+| **Triagem rodada 1 + docs validadas (24/07 — hoje)** | **Em curso** |
+| Reteste Vagas (29/07) | Próximo |
+| Go-live (01/08) | 8 dias |
+
+**Foco de hoje (24/07):** call de validação da documentação + triagem da rodada 1 (bloqueante/importante/cosmético). Itens de 23/07 (owners, centro de custo, teste widget→PS) precisam de status — se não concluídos, entram como risco na triagem.
 
 ## Status resumido
 
@@ -19,7 +31,7 @@ Critério de conclusão de cada processo: **OK formal por e-mail** + virada em p
 | Data | Atividade | Responsável | Status |
 |---|---|---|---|
 | 21/07 (seg) | Reforçar pedido dos prints por cenário | Você → usuária | Concluído |
-| 23/07 (qua) | Reenvio dos prints por e-mail | Usuária | Recebidos por Teams; aguardando reenvio |
+| 23/07 (qui) | Reenvio dos prints por e-mail | Usuária | Recebidos por Teams; aguardando reenvio por e-mail |
 | 30/07 (qua) | OK formal por e-mail do Desligamento | Usuária | Pendente |
 | 01/08 (sáb) | Virada em produção + smoke test | Dev | Pendente |
 
@@ -32,10 +44,10 @@ Antes da virada: confirmar RM (SOAP `wsDataServer`) e o microserviço `fluig-int
 |---|---|---|---|
 | 22/07 (qua) | Subir widget + datasets/artefatos em homologação | Jeanzola | Em andamento (13/33) |
 | 22/07 (qua) | Migração do projeto para homologação | Jeanzola | Em andamento |
-| 23/07 (qui) | Listar centro de custo do gestor | Jeanzola | Pendente |
-| 23/07 (qui) | Testar alteração de dados via widget até o Processo Seletivo | Tapis | Pendente |
-| 24/07 (sex) | Finalizar validação da documentação na call | Jeanzola | Pendente |
-| 24/07 (sex) | Triagem da rodada 1 (bloqueante/importante/cosmético) | Você | Pendente |
+| 23/07 (qui) | Listar centro de custo do gestor | Jeanzola | Pendente (atrasado) |
+| 23/07 (qui) | Testar alteração de dados via widget até o Processo Seletivo | Tapis | Pendente (atrasado) |
+| 24/07 (sex) | Finalizar validação da documentação na call | Jeanzola | **Hoje** |
+| 24/07 (sex) | Triagem da rodada 1 (bloqueante/importante/cosmético) | Você | **Hoje** |
 | 28/07 (seg) | Correções da rodada 1 + deploy em homologação | Dev | Pendente |
 | 29/07 (qua) | Rodada 2 / reteste + smoke geral | Usuários | Pendente |
 | 30/07 (qui) | Ajustes finais + code freeze + checklist de virada | Dev + você | Pendente |
@@ -46,8 +58,8 @@ Antes da virada: confirmar RM (SOAP `wsDataServer`) e o microserviço `fluig-int
 
 | Data | Atividade | Escopo | Status |
 |---|---|---|---|
-| 23/07 (qui) | Definir funcionalidades da widget conforme o papel do usuário | Go-live (config) | Pendente — definir owner |
-| 23/07 (qui) | Definir quais campos a Admissão pode alterar/visualizar | Go-live (definição) | Pendente — definir owner |
+| 23/07 (qui) | Definir funcionalidades da widget conforme o papel do usuário | Go-live (config) | Pendente — definir owner (atrasado) |
+| 23/07 (qui) | Definir quais campos a Admissão pode alterar/visualizar | Go-live (definição) | Pendente — definir owner (atrasado) |
 | 28/07 (seg) | Técnico de RH visualizar Novo Perfil do Candidato e Competências | Go-live (config) | Pendente |
 | 28/07 (seg) | Admissão alterar os dados de admissão (campos def. em 23/07) | Go-live (config) | Pendente |
 | 28/07 (seg) | Admissão visualizar campos específicos (def. em 23/07) | Go-live (config) | Pendente |
