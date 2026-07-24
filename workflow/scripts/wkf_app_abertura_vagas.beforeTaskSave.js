@@ -52,6 +52,8 @@ function beforeTaskSave(colleagueId, nextSequenceId, userList) {
 }
 
 function validarPermissaoUsuario(processId, numState, userCode, colleagueId, numProces, nextState) {
+    var atividadePermissao = normalizarAtividadeParaRegra(processId, numState);
+
     var c1 = DatasetFactory.createConstraint(
         "PROCESS_ID",
         processId,
@@ -61,8 +63,8 @@ function validarPermissaoUsuario(processId, numState, userCode, colleagueId, num
 
     var c2 = DatasetFactory.createConstraint(
         "ATIVIDADE",
-        numState,
-        numState,
+        atividadePermissao,
+        atividadePermissao,
         ConstraintType.MUST
     );
 
@@ -73,15 +75,23 @@ function validarPermissaoUsuario(processId, numState, userCode, colleagueId, num
         ConstraintType.MUST
     );
 
+    var c4 = DatasetFactory.createConstraint(
+        "PROCESS_INSTANCE_ID",
+        String(numProces || ""),
+        String(numProces || ""),
+        ConstraintType.MUST
+    );
+
     log.info("[beforeTaskSave] Chamando ds_workflow_permission");
     log.info("[beforeTaskSave] PROCESS_ID=" + processId);
-    log.info("[beforeTaskSave] ATIVIDADE=" + numState);
+    log.info("[beforeTaskSave] ATIVIDADE=" + atividadePermissao + " (WKNumState=" + numState + ")");
     log.info("[beforeTaskSave] USER_CODE=" + userCode);
+    log.info("[beforeTaskSave] PROCESS_INSTANCE_ID=" + numProces);
 
     var ds = DatasetFactory.getDataset(
         "ds_workflow_permission",
         null,
-        [c1, c2, c3],
+        [c1, c2, c3, c4],
         null
     );
 
