@@ -1,7 +1,7 @@
 id: manual_tecnico
 title: Manual técnico
 type: reference
-location: docs/referencia/manual_tecnico_vagas.md
+location: doc/mit045/manual_tecnico.md
 process: wkf_app_abertura_vagas
 status: pt_concluido
 pending:

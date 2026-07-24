@@ -2,7 +2,7 @@ id: cronograma
 title: Cronograma de entrega
 type: living_document
 refresh: on_milestone_or_daily
-location: docs/cronograma/
+location: doc/cronograma/
 primary_file: entrega.md
 fields:
   - go_live_date

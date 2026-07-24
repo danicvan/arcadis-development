@@ -20,7 +20,7 @@ Customizações TOTVS Fluig para os processos de **Desligamento** e **Abertura d
 
 ## Ordem de publicação (TDS)
 
-1. Datasets (ver [checklist_deploy_vagas.md](../checklist_deploy_vagas.md))
+1. Datasets (ver [checklist_deploy.md](./checklist_deploy.md))
 2. Formulários auxiliares (394, 519, 520)
 3. Formulários principais (391, 516)
 4. Workflow + scripts de evento
@@ -36,7 +36,7 @@ Customizações TOTVS Fluig para os processos de **Desligamento** e **Abertura d
 
 ## Documentos relacionados
 
-- [referencia/implantacao.md](./implantacao.md) — pré-requisitos no Fluig (seção Premissas abaixo)
+- [implantacao.md](./implantacao.md) — pré-requisitos no Fluig (seção Premissas abaixo)
 - [checklist_homologacao.md](../checklist_homologacao.md) — roteiro de testes
 - [cronograma/entrega.md](../cronograma/entrega.md) — marcos até o go-live
 - [cronograma/cutover.md](../cronograma/cutover.md) — virada para produção
@@ -90,7 +90,7 @@ Conforme atribuições no BPMN `wkf_app_desligamento` (papel `p_dp`, grupos de T
 
 ### Vagas (checklist completo)
 
-Ver [checklist_deploy_vagas.md](../checklist_deploy_vagas.md) — **13 de 33** publicados na última atualização.
+Ver [checklist_deploy.md](./checklist_deploy.md) — **13 de 33** publicados na última atualização.
 
 ### Desligamento
 
