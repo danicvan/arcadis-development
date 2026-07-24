@@ -2,13 +2,13 @@
 
 Processos: `wkf_app_desligamento` | `wkf_app_abertura_vagas`
 
-Use no **ambiente de homologação**. Pré-requisitos: [referencia/implantacao.md](./referencia/implantacao.md).
+Use no **ambiente de homologação**. Pré-requisitos: [mit045/implantacao.md](./mit045/implantacao.md).
 
 ---
 
 ## 0. Antes de testar
 
-- [ ] Concluir [checklist_deploy_vagas.md](./checklist_deploy_vagas.md) (datasets 33/33)
+- [ ] Concluir [mit045/checklist_deploy.md](./mit045/checklist_deploy.md) (datasets 33/33)
 - [ ] Confirmar `ENV=HML` nos scripts de e-mail
 - [ ] fluig-integrator respondendo no domínio HML
 - [ ] RM de teste acessível
@@ -78,4 +78,4 @@ Preencher após call de 24/07:
 
 - [cronograma/entrega.md](./cronograma/entrega.md)
 - [pendencias.md](./pendencias.md)
-- [referencia/manual_tecnico_vagas.md](./referencia/manual_tecnico_vagas.md)
+- [mit045/manual_tecnico.md](./mit045/manual_tecnico.md)

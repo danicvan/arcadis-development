@@ -1,8 +1,8 @@
 id: cutover
 title: Plano de cutover
 type: reference
-location: docs/cronograma/cutover.md
-checklist_derivado: docs/checklist_cutover.md
+location: doc/cronograma/cutover.md
+checklist_derivado: doc/checklist_cutover.md
 go_live: "2026-08-01"
 origem: homologacao
 destino: producao

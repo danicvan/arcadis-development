@@ -1,7 +1,7 @@
 id: endpoints
 title: Endpoints e ambientes
 type: environment_config
-location: docs/endpoints/
+location: doc/endpoints/
 sensitive: true
 rules:
   - urls_versionadas_no_repo

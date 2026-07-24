@@ -1,27 +1,25 @@
 # Cronograma de Entrega — Desligamento e Vagas
 
 **Go-live (virada):** 01/08 (sábado) — ambos os processos
-**Data-base desta atualização:** 24/07 (sexta)
-
-Formato: uma linha por atividade, com data única (data-alvo de conclusão).
+**Data-base desta atualização:** 24/07 (sexta) — status validado com o time
 
 ## Onde estamos (24/07)
 
 | Marco | Status |
 |-------|--------|
-| Subida Vagas em HML (22/07) | Em andamento — 13/33 datasets |
-| Definição owners + escopo campos (23/07) | **Atrasado / pendente** |
-| **Triagem rodada 1 + docs validadas (24/07 — hoje)** | **Em curso** |
+| Subida Vagas em HML (22/07) | Migração **OK** — datasets **13/33** |
+| Centro de custo gestor (23/07) | **In Progress** (Jeanzola) |
+| Definição owners + escopo campos (23/07) | Pendente |
+| Prints Desligamento (23/07) | **Recebidos** — 2 itens fora do escopo na consultoria |
+| **Triagem rodada 1 + docs (24/07 — hoje)** | **Em curso** |
 | Reteste Vagas (29/07) | Próximo |
 | Go-live (01/08) | 8 dias |
-
-**Foco de hoje (24/07):** call de validação da documentação + triagem da rodada 1 (bloqueante/importante/cosmético). Itens de 23/07 (owners, centro de custo, teste widget→PS) precisam de status — se não concluídos, entram como risco na triagem.
 
 ## Status resumido
 
 | Processo | Situação | O que falta |
 |---|---|---|
-| Solicitação de Desligamento | Em fechamento | Reenvio dos prints por e-mail + OK por e-mail + virada |
+| Solicitação de Desligamento | Em fechamento | OK formal + virada (prints recebidos) |
 | Solicitação de Vagas | Em homologação (concentra o risco) | Subida de datasets, testes, pendências funcionais, docs, prints + OK, virada |
 
 Critério de conclusão de cada processo: **OK formal por e-mail** + virada em produção concluída.
@@ -31,7 +29,7 @@ Critério de conclusão de cada processo: **OK formal por e-mail** + virada em p
 | Data | Atividade | Responsável | Status |
 |---|---|---|---|
 | 21/07 (seg) | Reforçar pedido dos prints por cenário | Você → usuária | Concluído |
-| 23/07 (qui) | Reenvio dos prints por e-mail | Usuária | Recebidos por Teams; aguardando reenvio por e-mail |
+| 23/07 (qui) | Reenvio dos prints por e-mail | Usuária | **Concluído** (+ 2 itens fora do escopo → consultoria) |
 | 30/07 (qua) | OK formal por e-mail do Desligamento | Usuária | Pendente |
 | 01/08 (sáb) | Virada em produção + smoke test | Dev | Pendente |
 
@@ -43,8 +41,8 @@ Antes da virada: confirmar RM (SOAP `wsDataServer`) e o microserviço `fluig-int
 | Data | Atividade | Responsável | Status |
 |---|---|---|---|
 | 22/07 (qua) | Subir widget + datasets/artefatos em homologação | Jeanzola | Em andamento (13/33) |
-| 22/07 (qua) | Migração do projeto para homologação | Jeanzola | Em andamento |
-| 23/07 (qui) | Listar centro de custo do gestor | Jeanzola | Pendente (atrasado) |
+| 22/07 (qua) | Migração do projeto para homologação | Jeanzola | **Concluído** |
+| 23/07 (qui) | Listar centro de custo do gestor | Jeanzola | **In Progress** |
 | 23/07 (qui) | Testar alteração de dados via widget até o Processo Seletivo | Tapis | Pendente (atrasado) |
 | 24/07 (sex) | Finalizar validação da documentação na call | Jeanzola | **Hoje** |
 | 24/07 (sex) | Triagem da rodada 1 (bloqueante/importante/cosmético) | Você | **Hoje** |

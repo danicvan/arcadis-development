@@ -1,7 +1,7 @@
 id: pendencias
 title: Pendências do projeto
 type: living_document
-location: docs/pendencias.md
+location: doc/pendencias.md
 refresh: on_task_change
 fields:
   - owner

@@ -24,8 +24,8 @@ Owner **Tapis**:
 
 Owner **Jeanzola**:
 - Finalizar validação da documentação com a call - **To Do**
-- Migração do projeto para homologação - **In Progress**
-- Listar centro de custo do gestor - **To Do**
+- Migração do projeto para homologação - **Done**
+- Listar centro de custo do gestor - **In Progress**
 
 Sem owner (definir dono na call):
 - Definir funcionalidades que aparecem na widget conforme o papel do usuário - **To Do** - *Go-live (config UI/permissão)*

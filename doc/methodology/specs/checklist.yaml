@@ -1,7 +1,7 @@
 id: checklist
 title: Checklists operacionais
 type: checklist_collection
-location: docs/
+location: doc/
 naming: checklist_{tema}.md
 instances:
   - file: checklist_homologacao.md

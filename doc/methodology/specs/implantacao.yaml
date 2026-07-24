@@ -1,7 +1,7 @@
 id: implantacao
 title: Guia de implantação
 type: reference
-location: docs/referencia/implantacao.md
+location: doc/mit045/implantacao.md
 sections:
   - conteudo_repositorio
   - ordem_publicacao_tds

@@ -23,7 +23,7 @@ Two main products (Fluig processes) live here:
 - `forms/*` — form definitions (HTML + client JS + CSS + `.properties` i18n).
 - `workflow/` — BPMN process diagrams (`.process`), process definitions (`.ecm30.xml`), and event scripts (`workflow/scripts/*.js`).
 - `wcm/widget/wdg_app_abertura_vagas/` — a Java/FreeMarker widget. A pre-built `target/wdg_app_abertura_vagas.war` is committed, but there is **no `pom.xml`**, so it cannot be rebuilt from this repo.
-- `docs/` — documentação do spoke. **Comece por** `docs/methodology/INDEX.md`.
+- `doc/` — documentação. **Comece por** `doc/methodology/INDEX.md`.
 
 ### There is no local build / run / test system
 

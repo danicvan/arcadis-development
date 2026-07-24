@@ -1,7 +1,7 @@
 id: field_map
 title: Mapa de campos dos formulários
 type: reference
-location: docs/referencia/field-map.md
+location: doc/mit045/field-map.md
 forms:
   - "391 - frm_app_desligamento"
   - "516 - frm_app_abertura_vagas"

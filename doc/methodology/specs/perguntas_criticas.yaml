@@ -1,0 +1,10 @@
+id: perguntas_criticas
+title: Perguntas críticas em aberto
+type: decision_log
+location: doc/mit###/
+naming: perguntas_criticas.md
+instances:
+  - mit: mit045
+    theme: vagas_go_live
+  - mit: mit041
+    theme: desligamento_go_live

@@ -1,0 +1,6 @@
+id: mit045
+title: Solicitação de Vagas e Processo Seletivo
+process: wkf_app_abertura_vagas
+form: 516
+widget: wdg_app_abertura_vagas
+location: doc/mit045/
