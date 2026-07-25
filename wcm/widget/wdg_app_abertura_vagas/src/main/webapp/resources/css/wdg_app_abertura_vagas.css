@@ -415,3 +415,59 @@
     margin-top: 4px;
     margin-bottom: 4px;
 }
+
+.wdg-atalhos-bar {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #ddd;
+}
+
+.wdg-atalhos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.wdg-atalhos-itens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.wdg-atalho-btn {
+    width: 110px;
+    min-height: 92px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    text-align: center;
+    padding: 10px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wdg-atalho-btn:hover,
+.wdg-atalho-btn.is-active {
+    border-color: #eb5900;
+    box-shadow: 0 0 0 1px #eb5900;
+    color: #eb5900;
+}
+
+.wdg-atalho-btn i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 6px;
+    color: #eb5900;
+}
+
+.wdg-atalho-btn span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+#divProcessoSeletivo {
+    border-top: 2px solid #eb5900;
+}

@@ -46,7 +46,7 @@ function createDataset(fields, constraints, sortFields) {
             throw "Não foi possível identificar a atividade atual.";
         }
 
-        var permissao = consultarPermissao(processId, atividade);
+        var permissao = consultarPermissao(processId, atividade, dadosProcesso.processInstanceId);
 
         if (String(permissao.canEdit) != "true") {
             throw "Usuário " + userCode + " não possui permissão para editar este card na atividade " + atividade + ".";
@@ -257,13 +257,15 @@ function buscarCardData(documentId) {
     return data;
 }
 
-function consultarPermissao(processId, atividade) {
+function consultarPermissao(processId, atividade, processInstanceId) {
     var retorno = {
         canView: "true",
         canEdit: "false",
         canAct: "false",
         message: "Sem permissão de edição."
     };
+
+    atividade = String(atividade || "").replace(/\.0+$/, "").replace(/^\s+|\s+$/g, "");
 
     var c1 = DatasetFactory.createConstraint(
         "PROCESS_ID",
@@ -279,7 +281,14 @@ function consultarPermissao(processId, atividade) {
         ConstraintType.MUST
     );
 
-    var dsPerm = DatasetFactory.getDataset("ds_workflow_permission", null, [c1, c2], null);
+    var c3 = DatasetFactory.createConstraint(
+        "PROCESS_INSTANCE_ID",
+        String(processInstanceId || ""),
+        String(processInstanceId || ""),
+        ConstraintType.MUST
+    );
+
+    var dsPerm = DatasetFactory.getDataset("ds_workflow_permission", null, [c1, c2, c3], null);
 
     if (!dsPerm || dsPerm.rowsCount == 0) {
         return retorno;

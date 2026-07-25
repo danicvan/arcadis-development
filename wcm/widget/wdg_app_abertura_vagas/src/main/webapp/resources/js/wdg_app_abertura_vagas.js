@@ -557,6 +557,12 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
 
     requiredFieldsAtual: [],
 
+    atalhosDataset: "ds_wdg_abertura_vagas_atalhos",
+    atalhosDisponiveis: [],
+    atalhoAtivo: null,
+    regraAtalhoAtual: null,
+    contextoUiAtual: null,
+
     fields: [
         "hd_wk_num_state",
         "hd_mat_gestor",
@@ -648,6 +654,39 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
         "chk_exp_especifica",
         "chk_conh_tec_req",
         "txt_outros_req",
+        "dt_inicio_processo",
+        "ztxt_resp_processo_sl",
+        "sl_tipo_req",
+        "nr_curriculos_fem",
+        "nr_curriculos_masc",
+        "nr_curriculos_total",
+        "dt_entrevista_rh",
+        "dt_entrevista_gestor",
+        "txt_obs_ps",
+        "sl_genero_aprovado",
+        "dt_fechamento",
+        "nr_total_dias",
+        "rd_standby",
+        "dt_inicio_standby",
+        "dt_fim_standby",
+        "txt_id_oracle",
+        "txt_tel_cand_estag",
+        "txt_sup_cand_estag",
+        "txt_email_sup_cand_estag",
+        "txt_cpf_sup_cand_estag",
+        "txt_form_sup_cand_estag",
+        "txt_cargo_sup_cand_estag",
+        "txt_tmp_ctr_cand_estag",
+        "dt_data_inicio_estag",
+        "txt_atividade_estag",
+        "txt_atividade_estag_2",
+        "txt_atividade_estag_3",
+        "ztxt_colaborador",
+        "txt_cargo_aprovado",
+        "txt_secao",
+        "txt_cidade_estado",
+        "txt_horario",
+        "txt_obs_movimentacao",
     ],
 
     bindings: {
@@ -668,6 +707,7 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
         this.bindCalculoCompetencias();
         this.aplicarPermissaoInicial();
         this.carregarUiRulesInicial();
+        this.carregarAtalhosUsuario();
         this.preencherPorParametrosUrl();
     },
 
@@ -693,6 +733,12 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
             .on("click", function () {
                 console.log("clicou salvar e enviar");
                 that.salvarEEnviar();
+            });
+
+        $("#btn_atalho_voltar_" + this.instanceId)
+            .off("click")
+            .on("click", function () {
+                that.desativarAtalho();
             });
     },
 
@@ -1079,11 +1125,13 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
             return;
         }
 
-        var payload = this.coletarCampos();
+        var payload = this.atalhoAtivo ? this.coletarCamposAtalho() : this.coletarCampos();
 
-        payload.hd_created_via = "WIDGET";
-        payload.hd_status_vaga = payload.hd_status_vaga || "ABERTA";
-        payload.hd_payload_vaga = JSON.stringify(payload);
+        if (!this.atalhoAtivo) {
+            payload.hd_created_via = "WIDGET";
+            payload.hd_status_vaga = payload.hd_status_vaga || "ABERTA";
+            payload.hd_payload_vaga = JSON.stringify(payload);
+        }
 
         this.loading(true);
 
@@ -1470,6 +1518,10 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
     },
 
     atualizarCardData: function (documentId, payload, validateRequired) {
+        if (this.atalhoAtivo) {
+            return this.salvarPorAtalho(documentId, payload);
+        }
+
         validateRequired =
             validateRequired === true ||
             String(validateRequired || "").toLowerCase() === "true";
@@ -1515,7 +1567,13 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
         var canView = ctx.canView === "true" || ctx.canView === true;
         var canEdit = ctx.canEdit === "true" || ctx.canEdit === true;
 
-        this.requiredFieldsAtual = uiRules.requiredFields || [];
+        this.contextoUiAtual = {
+            ctx: ctx,
+            uiRules: uiRules || {},
+            canEdit: canEdit,
+        };
+
+        this.requiredFieldsAtual = (uiRules && uiRules.requiredFields) ? uiRules.requiredFields : [];
 
         if (!canView) {
             this.bloquearTudo();
@@ -1529,10 +1587,17 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
                 "Você não possui permissão para visualizar esta solicitação.",
                 "warning",
             );
+            this.renderizarBarraAtalhos();
             return;
         }
 
-        this.aplicarUiRules(uiRules, canEdit);
+        if (this.atalhoAtivo) {
+            this.aplicarModoAtalho();
+        } else {
+            this.aplicarUiRules(uiRules, canEdit);
+        }
+
+        this.renderizarBarraAtalhos();
     },
 
     aplicarUiRules: function (uiRules, canEdit) {
@@ -1984,6 +2049,7 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
             "painelDadosAdicionais",
             "painelPerfilCandidato",
             "painelCompetencias",
+            "painelProcessoSeletivo",
         ];
     },
 
@@ -2867,6 +2933,303 @@ var wdg_app_abertura_vagas = SuperWidget.extend({
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    },
+
+    carregarAtalhosUsuario: function () {
+        var that = this;
+
+        return this.chamarDataset(this.atalhosDataset, [
+            {
+                _field: "SOMENTE_USUARIO",
+                _initialValue: "true",
+                _finalValue: "true",
+                _type: 1,
+            },
+        ])
+            .then(function (rows) {
+                that.atalhosDisponiveis = rows || [];
+                that.renderizarBarraAtalhos();
+                return that.atalhosDisponiveis;
+            })
+            .catch(function () {
+                that.atalhosDisponiveis = [];
+                that.renderizarBarraAtalhos();
+                return [];
+            });
+    },
+
+    renderizarBarraAtalhos: function () {
+        var atalhos = this.atalhosDisponiveis || [];
+        var $bar = $("#wdg_atalhos_bar_" + this.instanceId);
+        var $itens = $("#wdg_atalhos_itens_" + this.instanceId);
+        var $voltar = $("#btn_atalho_voltar_" + this.instanceId);
+        var that = this;
+
+        $itens.empty();
+
+        if (!atalhos.length) {
+            $bar.addClass("fs-display-none");
+            $voltar.addClass("fs-display-none");
+            return;
+        }
+
+        $bar.removeClass("fs-display-none");
+
+        for (var i = 0; i < atalhos.length; i++) {
+            (function (atalho) {
+                var icone = atalho.icone || "flaticon-settings";
+                var $btn = $(
+                    '<button type="button" class="wdg-atalho-btn" title="' +
+                    that.escapeHtml(atalho.descricao || atalho.titulo || "") +
+                    '"><i class="flaticon ' +
+                    icone +
+                    '"></i><span>' +
+                    that.escapeHtml(atalho.titulo || atalho.atalhoId || "") +
+                    "</span></button>",
+                );
+
+                if (that.atalhoAtivo && that.atalhoAtivo.atalhoId === atalho.atalhoId) {
+                    $btn.addClass("is-active");
+                }
+
+                $btn.on("click", function () {
+                    that.ativarAtalho(atalho.atalhoId);
+                });
+
+                $itens.append($btn);
+            })(atalhos[i]);
+        }
+
+        if (this.atalhoAtivo) {
+            $voltar.removeClass("fs-display-none");
+        } else {
+            $voltar.addClass("fs-display-none");
+        }
+    },
+
+    ativarAtalho: function (atalhoId) {
+        var that = this;
+        var documentId = $.trim($("#wdg_document_id_" + this.instanceId).val() || "");
+        var numProcesso = $.trim($("#wdg_num_processo_" + this.instanceId).val() || "");
+
+        if (!documentId && !numProcesso) {
+            this.toast(
+                "Atenção",
+                "Carregue uma solicitação antes de usar os atalhos.",
+                "warning",
+            );
+            return;
+        }
+
+        var atalho = null;
+
+        for (var i = 0; i < this.atalhosDisponiveis.length; i++) {
+            if (String(this.atalhosDisponiveis[i].atalhoId) === String(atalhoId)) {
+                atalho = this.atalhosDisponiveis[i];
+                break;
+            }
+        }
+
+        if (!atalho) {
+            this.toast("Erro", "Atalho não disponível para seu usuário.", "danger");
+            return;
+        }
+
+        this.chamarDataset("ds_workflow_ui_rules", [
+            this.constraint("PROCESS_ID", this.processId),
+            this.constraint("ATIVIDADE", atalho.atividadeRegra),
+        ])
+            .then(function (rows) {
+                var row = rows && rows[0] ? rows[0] : null;
+
+                if (!row) {
+                    throw "Regra UI não encontrada para atividade " + atalho.atividadeRegra;
+                }
+
+                that.atalhoAtivo = atalho;
+                that.regraAtalhoAtual = that.normalizarUiRulesRow(row);
+                that.aplicarModoAtalho();
+                that.renderizarBarraAtalhos();
+
+                that.msg(
+                    "Modo atalho: " +
+                    atalho.titulo +
+                    ". Regra da atividade " +
+                    atalho.atividadeRegra +
+                    ".",
+                    "info",
+                );
+
+                var $painel = $("#painelProcessoSeletivo");
+                if ($painel.length && $painel.offset()) {
+                    $("html, body").animate(
+                        {
+                            scrollTop: $painel.offset().top - 80,
+                        },
+                        300,
+                    );
+                }
+            })
+            .catch(function (err) {
+                that.toast("Erro", that.getErrorMessage(err), "danger");
+            });
+    },
+
+    desativarAtalho: function () {
+        this.atalhoAtivo = null;
+        this.regraAtalhoAtual = null;
+
+        if (this.contextoUiAtual) {
+            this.aplicarUiRules(
+                this.contextoUiAtual.uiRules,
+                this.contextoUiAtual.canEdit,
+            );
+        } else {
+            this.bloquearTudo();
+        }
+
+        this.renderizarBarraAtalhos();
+        this.msg("Visualização completa da solicitação restaurada.", "info");
+    },
+
+    aplicarModoAtalho: function () {
+        var atalho = this.atalhoAtivo;
+        var uiRules = this.regraAtalhoAtual;
+        var allPanels = this.getAllPanelIds();
+        var i;
+
+        if (!atalho || !uiRules) {
+            return;
+        }
+
+        for (i = 0; i < allPanels.length; i++) {
+            $("#" + allPanels[i]).hide();
+        }
+
+        $("#painelAcompanhamento_" + this.instanceId).hide();
+
+        var visiblePanels = uiRules.visiblePanels || [];
+        var editablePanels = uiRules.editablePanels || [];
+
+        for (i = 0; i < visiblePanels.length; i++) {
+            $("#" + visiblePanels[i]).show();
+        }
+
+        this.bloquearTudo();
+
+        $("#wdg_num_processo_" + this.instanceId).prop("disabled", false);
+        $("#btn_carregar_" + this.instanceId).prop("disabled", false).show();
+
+        for (i = 0; i < editablePanels.length; i++) {
+            this.habilitarPainelPorId(editablePanels[i]);
+        }
+
+        this.aplicarReadonlyFields(uiRules.readonlyFields || []);
+        this.aplicarHiddenFields(uiRules.hiddenFields || []);
+
+        if (atalho.permiteSalvar === "true" || atalho.permiteSalvar === true) {
+            $("#btn_salvar_" + this.instanceId).show().prop("disabled", false);
+        } else {
+            $("#btn_salvar_" + this.instanceId).hide().prop("disabled", true);
+        }
+
+        $("#btn_salvar_enviar_" + this.instanceId).hide().prop("disabled", true);
+    },
+
+    coletarCamposAtalho: function () {
+        var data = {};
+        var root = $(this.formId);
+        var fields =
+            this.regraAtalhoAtual && this.regraAtalhoAtual.editableFields
+                ? this.regraAtalhoAtual.editableFields
+                : [];
+        var i;
+        var name;
+        var el;
+        var type;
+
+        for (i = 0; i < fields.length; i++) {
+            name = fields[i];
+            el = root.find('[name="' + name + '"]');
+
+            if (!el.length) {
+                continue;
+            }
+
+            type = (el.first().attr("type") || "").toLowerCase();
+
+            if (type === "radio") {
+                data[name] = root.find('[name="' + name + '"]:checked').val() || "";
+            } else if (type === "checkbox") {
+                data[name] = el.is(":checked") ? "S" : "N";
+            } else {
+                data[name] = el.val() || "";
+            }
+        }
+
+        return data;
+    },
+
+    salvarPorAtalho: function (documentId, payload) {
+        var atalho = this.atalhoAtivo;
+        var dados = payload || this.coletarCamposAtalho();
+
+        if (!atalho) {
+            return Promise.reject("Nenhum atalho ativo.");
+        }
+
+        return this.chamarDataset(this.saveDataset, [
+            {
+                _field: "DOCUMENT_ID",
+                _initialValue: documentId,
+                _finalValue: documentId,
+                _type: 1,
+            },
+            {
+                _field: "PAYLOAD",
+                _initialValue: JSON.stringify(dados),
+                _finalValue: JSON.stringify(dados),
+                _type: 1,
+            },
+            {
+                _field: "PROCESS_ID",
+                _initialValue: this.processId,
+                _finalValue: this.processId,
+                _type: 1,
+            },
+            {
+                _field: "VALIDATE_REQUIRED",
+                _initialValue: "false",
+                _finalValue: "false",
+                _type: 1,
+            },
+            {
+                _field: "MODO_ATALHO",
+                _initialValue: "true",
+                _finalValue: "true",
+                _type: 1,
+            },
+            {
+                _field: "ATIVIDADE_REGRA",
+                _initialValue: atalho.atividadeRegra,
+                _finalValue: atalho.atividadeRegra,
+                _type: 1,
+            },
+            {
+                _field: "GRUPO_ATALHO",
+                _initialValue: atalho.grupo,
+                _finalValue: atalho.grupo,
+                _type: 1,
+            },
+        ]).then(function (rows) {
+            var row = rows && rows[0] ? rows[0] : {};
+
+            if (row.ok !== "true" && row.ok !== true) {
+                throw row.message || "Falha ao salvar via atalho.";
+            }
+
+            return row;
+        });
     },
 
     carregarUiRulesInicial: function () {

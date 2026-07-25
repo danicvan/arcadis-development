@@ -14,9 +14,14 @@ function createDataset(fields, constraints, sortFields) {
         var processId = getConstraintValue(constraints, "PROCESS_ID");
         var atividade = getConstraintValue(constraints, "ATIVIDADE");
         var userCode = getConstraintValue(constraints, "USER_CODE");
-        
+        var processInstanceId = getConstraintValue(constraints, "PROCESS_INSTANCE_ID");
+
         if (!userCode) {
             userCode = String(getValue("WKUser") || "");
+        }
+
+        if (!processInstanceId) {
+            processInstanceId = String(getValue("WKNumProces") || "");
         }
 
         var rulesDataset = "ds_workflow_rules";
@@ -25,15 +30,14 @@ function createDataset(fields, constraints, sortFields) {
             throw "Constraint PROCESS_ID é obrigatória.";
         }
 
-        if (!atividade) {
-            atividade = "";
-        }
+        atividade = normalizarAtividade(atividade);
 
         var podeEditar = usuarioPodeEditar(
             userCode,
             processId,
             atividade,
-            rulesDataset
+            rulesDataset,
+            processInstanceId
         );
 
         ds.addRow([
@@ -65,12 +69,21 @@ function createDataset(fields, constraints, sortFields) {
     return ds;
 }
 
-function usuarioPodeEditar(userCode, processId, atividade, rulesDataset) {
+function usuarioPodeEditar(userCode, processId, atividade, rulesDataset, processInstanceId) {
     log.info("[ds_workflow_permission] usuarioPodeEditar INÍCIO");
     log.info("[ds_workflow_permission] userCode=" + userCode);
     log.info("[ds_workflow_permission] processId=" + processId);
     log.info("[ds_workflow_permission] atividade=" + atividade);
+    log.info("[ds_workflow_permission] processInstanceId=" + processInstanceId);
     log.info("[ds_workflow_permission] rulesDataset=" + rulesDataset);
+
+    if (
+        processInstanceId &&
+        usuarioResponsavelTarefaProcesso(userCode, processInstanceId, atividade, processId)
+    ) {
+        log.info("[ds_workflow_permission] Permissão concedida por responsável da tarefa aberta.");
+        return true;
+    }
 
     var c1 = DatasetFactory.createConstraint(
         "PROCESS_ID",
@@ -94,7 +107,7 @@ function usuarioPodeEditar(userCode, processId, atividade, rulesDataset) {
     log.info("[ds_workflow_permission] Total de regras retornadas: " + ds.rowsCount);
 
     for (var i = 0; i < ds.rowsCount; i++) {
-        var regraAtividade = String(ds.getValue(i, "atividade") || "").trim();
+        var regraAtividade = normalizarAtividade(ds.getValue(i, "atividade"));
         var grupo = String(ds.getValue(i, "grupo") || "").trim();
         var papel = String(ds.getValue(i, "papel") || "").trim();
         var colleague = String(ds.getValue(i, "colleague") || "").trim();
@@ -107,11 +120,7 @@ function usuarioPodeEditar(userCode, processId, atividade, rulesDataset) {
             " colleague=" + colleague
         );
 
-        if (
-            regraAtividade != "" &&
-            regraAtividade != "*" &&
-            regraAtividade != String(atividade)
-        ) {
+        if (!regraCompativelComAtividade(regraAtividade, atividade, processId)) {
             log.info("[ds_workflow_permission] Regra ignorada por atividade diferente.");
             continue;
         }
@@ -154,6 +163,125 @@ function usuarioPodeEditar(userCode, processId, atividade, rulesDataset) {
     return false;
 }
 
+function regraCompativelComAtividade(regraAtividade, atividadeAtual, processId) {
+    regraAtividade = normalizarAtividade(regraAtividade);
+    atividadeAtual = normalizarAtividade(atividadeAtual);
+
+    if (!regraAtividade || regraAtividade == "*") {
+        return true;
+    }
+
+    if (regraAtividade == atividadeAtual) {
+        return true;
+    }
+
+    var equivalentes = listarAtividadesEquivalentes(processId, atividadeAtual);
+
+    for (var i = 0; i < equivalentes.length; i++) {
+        if (regraAtividade == equivalentes[i]) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function listarAtividadesEquivalentes(processId, atividade) {
+    var lista = [];
+    var vistos = {};
+    var fila = [normalizarAtividade(atividade)];
+    var aliases = getMapaAliasesAtividade(processId);
+
+    while (fila.length > 0) {
+        var atual = fila.shift();
+
+        if (!atual || vistos[atual]) {
+            continue;
+        }
+
+        vistos[atual] = true;
+        lista.push(atual);
+
+        if (aliases[atual] && !vistos[aliases[atual]]) {
+            fila.push(aliases[atual]);
+        }
+    }
+
+    return lista;
+}
+
+function getMapaAliasesAtividade(processId) {
+    if (String(processId) != "wkf_app_abertura_vagas") {
+        return {};
+    }
+
+    return {
+        "7": "5",
+        "21": "11",
+        "28": "26",
+        "32": "30",
+        "42": "37",
+        "52": "48",
+        "62": "60",
+        "117": "115"
+    };
+}
+
+function usuarioResponsavelTarefaProcesso(userCode, processInstanceId, atividade, processId) {
+    userCode = String(userCode || "").trim();
+    processInstanceId = String(processInstanceId || "").trim();
+    atividade = normalizarAtividade(atividade);
+
+    if (!userCode || !processInstanceId) {
+        return false;
+    }
+
+    var equivalentes = listarAtividadesEquivalentes(processId, atividade);
+    var c1 = DatasetFactory.createConstraint(
+        "processTaskPK.processInstanceId",
+        processInstanceId,
+        processInstanceId,
+        ConstraintType.MUST
+    );
+    var c2 = DatasetFactory.createConstraint(
+        "processTaskPK.colleagueId",
+        userCode,
+        userCode,
+        ConstraintType.MUST
+    );
+    var c3 = DatasetFactory.createConstraint(
+        "active",
+        true,
+        true,
+        ConstraintType.MUST
+    );
+
+    var ds = DatasetFactory.getDataset("processTask", null, [c1, c2, c3], null);
+
+    if (!ds || ds.rowsCount == 0) {
+        log.info("[ds_workflow_permission] Nenhuma tarefa ativa para o usuário na solicitação " + processInstanceId);
+        return false;
+    }
+
+    for (var i = 0; i < ds.rowsCount; i++) {
+        var state = normalizarAtividade(ds.getValue(i, "stateSequence"));
+
+        for (var j = 0; j < equivalentes.length; j++) {
+            if (state == equivalentes[j]) {
+                log.info(
+                    "[ds_workflow_permission] Tarefa ativa encontrada stateSequence=" +
+                    state +
+                    " para atividade=" + atividade
+                );
+                return true;
+            }
+        }
+    }
+
+    log.info("[ds_workflow_permission] Usuário tem tarefa aberta, mas em atividade diferente da atual.");
+    return false;
+}
+
 function usuarioEstaNoGrupo(userCode, groupId) {
     var c1 = DatasetFactory.createConstraint(
         "colleagueGroupPK.colleagueId",
@@ -192,6 +320,12 @@ function usuarioTemPapel(userCode, roleId) {
     var ds = DatasetFactory.getDataset("workflowColleagueRole", null, [c1, c2], null);
 
     return ds && ds.rowsCount > 0;
+}
+
+function normalizarAtividade(atividade) {
+    return String(atividade == null || atividade == undefined ? "" : atividade)
+        .replace(/\.0+$/, "")
+        .replace(/^\s+|\s+$/g, "");
 }
 
 function getConstraintValue(constraints, field) {
