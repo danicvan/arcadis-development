@@ -84,6 +84,16 @@
                         <div class="alert alert-info wdg-msg fs-display-none" id="wdg_msg_${instanceId}">
                             Informe a solicitação ou o documentId do card e clique em carregar.
                         </div>
+
+                        <div id="wdg_atalhos_bar_${instanceId}" class="wdg-atalhos-bar fs-display-none">
+                            <div class="wdg-atalhos-header">
+                                <strong>Atalhos por perfil</strong>
+                                <button type="button" id="btn_atalho_voltar_${instanceId}" class="btn btn-link btn-sm fs-display-none">
+                                    Ver solicitação completa
+                                </button>
+                            </div>
+                            <div id="wdg_atalhos_itens_${instanceId}" class="wdg-atalhos-itens"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -587,6 +597,172 @@
                             <div class="form-group col-md-12"><label for="txt_outros_req">Outros -
                                     Especificar</label><input class="form-control" id="txt_outros_req"
                                     name="txt_outros_req" type="text" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-group fs-display-none" id="painelProcessoSeletivo">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <i class="flaticon flaticon-search-person icon-md"></i>
+                        <a data-toggle="collapse" href="#divProcessoSeletivo">Dados do Processo Seletivo</a>
+                    </h4>
+                </div>
+                <div class="panel-collapse collapse in" id="divProcessoSeletivo">
+                    <div class="panel-body">
+                        <div class="panel panel-default" id="painelProcessoSeletivoInterno">
+                            <div class="panel-heading"><strong>Processo Seletivo</strong></div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>Início Processo Seletivo</label>
+                                        <input type="date" class="form-control" id="dt_inicio_processo" name="dt_inicio_processo" readonly />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Responsável Processo Seletivo</label>
+                                        <input type="zoom" class="form-control" name="ztxt_resp_processo_sl" id="ztxt_resp_processo_sl"
+                                            data-zoom="{'displayKey':'colleagueName','datasetId':'colleague','fields':[{'field':'colleagueName','label':'Nome'}]}" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Tipo da Requisição de Pessoa</label>
+                                        <select class="form-control" id="sl_tipo_req" name="sl_tipo_req">
+                                            <option value="">Selecione</option>
+                                            <option>Efetivação</option>
+                                            <option>Indicação</option>
+                                            <option>Início de Carreira</option>
+                                            <option>Mapeamento</option>
+                                            <option>Processo Interno</option>
+                                            <option>Processo Misto</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Quant. Currículos Femininos</label>
+                                        <input type="number" class="form-control" id="nr_curriculos_fem" name="nr_curriculos_fem" value="0" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>Quant. Currículos Masculinos</label>
+                                        <input type="number" class="form-control" id="nr_curriculos_masc" name="nr_curriculos_masc" value="0" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Total de Currículos triados</label>
+                                        <input type="number" class="form-control" id="nr_curriculos_total" name="nr_curriculos_total" value="0" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Data Entrevista RH</label>
+                                        <input type="date" class="form-control" id="dt_entrevista_rh" name="dt_entrevista_rh" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Data Entrevista com Gestor</label>
+                                        <input type="date" class="form-control" id="dt_entrevista_gestor" name="dt_entrevista_gestor" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label>Observações</label>
+                                        <textarea class="form-control" rows="3" id="txt_obs_ps" name="txt_obs_ps"></textarea>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Gênero Candidato Aprovado</label>
+                                        <select class="form-control" id="sl_genero_aprovado" name="sl_genero_aprovado">
+                                            <option value="">Selecione</option>
+                                            <option value="F">Feminino</option>
+                                            <option value="M">Masculino</option>
+                                            <option value="O">Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Data Fechamento Processo</label>
+                                        <input type="date" class="form-control" id="dt_fechamento" name="dt_fechamento" readonly />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>Total de dias</label>
+                                        <input type="number" class="form-control" id="nr_total_dias" name="nr_total_dias" value="0" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Stand By</label>
+                                        <div class="radio">
+                                            <label><input type="radio" name="rd_standby" value="sim" /> Sim</label>
+                                            <label><input type="radio" name="rd_standby" value="nao" checked /> Não</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Data Início Stand By</label>
+                                        <input type="date" class="form-control" id="dt_inicio_standby" name="dt_inicio_standby" />
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Data Fim Stand By</label>
+                                        <input type="date" class="form-control" id="dt_fim_standby" name="dt_fim_standby" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>Id Vaga Oracle</label>
+                                        <input type="text" class="form-control" id="txt_id_oracle" name="txt_id_oracle" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-default" id="painelDadosEstagiarios">
+                            <div class="panel-heading"><strong>Dados Estagiários</strong></div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label>Telefone Candidato Estágio</label>
+                                        <input class="form-control" id="txt_tel_cand_estag" name="txt_tel_cand_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Supervisor</label>
+                                        <input class="form-control" id="txt_sup_cand_estag" name="txt_sup_cand_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>E-mail Supervisor</label>
+                                        <input class="form-control" id="txt_email_sup_cand_estag" name="txt_email_sup_cand_estag" type="text" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label>CPF Supervisor</label>
+                                        <input class="form-control" id="txt_cpf_sup_cand_estag" name="txt_cpf_sup_cand_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Formação Supervisor</label>
+                                        <input class="form-control" id="txt_form_sup_cand_estag" name="txt_form_sup_cand_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Cargo Supervisor</label>
+                                        <input class="form-control" id="txt_cargo_sup_cand_estag" name="txt_cargo_sup_cand_estag" type="text" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label>Tempo Contrato Estágio</label>
+                                        <input class="form-control" id="txt_tmp_ctr_cand_estag" name="txt_tmp_ctr_cand_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Data Início Estágio</label>
+                                        <input type="date" class="form-control" id="dt_data_inicio_estag" name="dt_data_inicio_estag" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label>Atividade Estágio 1</label>
+                                        <input class="form-control" id="txt_atividade_estag" name="txt_atividade_estag" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Atividade Estágio 2</label>
+                                        <input class="form-control" id="txt_atividade_estag_2" name="txt_atividade_estag_2" type="text" />
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Atividade Estágio 3</label>
+                                        <input class="form-control" id="txt_atividade_estag_3" name="txt_atividade_estag_3" type="text" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
